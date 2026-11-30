@@ -1,7 +1,7 @@
 ---
 title: "sync"
 date: "2026-11-26T12:13:20Z"
-weight: 20
+weight: 21
 summary: "Sync snapshots between Plakar stores."
 ---
 
