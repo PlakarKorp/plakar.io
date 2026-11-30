@@ -1,7 +1,7 @@
 ---
 title: "store"
 date: "2026-11-26T12:13:20Z"
-weight: 19
+weight: 20
 summary: "Manage Plakar stores."
 ---
 

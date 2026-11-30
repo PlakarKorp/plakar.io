@@ -1,7 +1,7 @@
 ---
 title: "secret_provider"
 date: "2026-11-26T12:13:20Z"
-weight: 18
+weight: 19
 summary: "Manage Plakar secret providers."
 ---
 
