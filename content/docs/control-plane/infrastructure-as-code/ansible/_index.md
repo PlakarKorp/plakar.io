@@ -11,7 +11,7 @@ summary:
 
 The `plakarkorp.plakar` collection drives Plakar Control Plane (PCP) from
 Ansible playbooks. It triggers backups, restores, syncs, checks and prunes,
-reads job state, and declares the stores, connectors, inventories and
+reads job state, and declares the schedules, stores, connectors, inventories and
 organizations those operations run against.
 
 Every module talks HTTPS to the PCP API. Nothing is installed on or run against
@@ -90,6 +90,7 @@ tenant beneath the key's own organization without re-scoping.
 | `check`              | Verify the integrity of a store's snapshots.          |
 | `prune`              | Prune a store's snapshots by retention rule.          |
 | `job_info`           | Read job state, one job or a filtered list.           |
+| `schedule`           | Declare recurring backups, checks, syncs and prunes.  |
 | `store`              | Declare stores, initialized on creation.              |
 | `connector`          | Declare source and destination connectors.            |
 | `inventory`          | Declare inventories, managed or self-managed.         |
