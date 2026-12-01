@@ -72,7 +72,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-10-21T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-11-30T10:06:40+03:00">
+    <meta property="article:modified_time" content="2026-12-01T10:50:23+03:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -239,12 +239,12 @@
     "dateCreated": "2026-10-21T00:00:00\u002b00:00",
     "datePublished": "2026-10-21T00:00:00\u002b00:00",
     
-    "dateModified": "2026-11-30T10:06:40\u002b03:00",
+    "dateModified": "2026-12-01T10:50:23\u002b03:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/control-plane/resources/compute/openstack/",
-    "wordCount":  681 
+    "wordCount":  753 
   }]
   </script>
 
@@ -9475,12 +9475,14 @@ cannot be set up by a self-managed inventory.</p>
     </button>
   
 </h2>
-<p>A backup snapshots the root disk and each attached volume, and copies them
-through Glance without stopping the server. The disks are captured one after
-another rather than at the same instant, so they can reflect slightly different
-points in time. Every disk must fit within the Glance image size limit of the
-cloud. The limit is 1 TiB by default but it can be raised by the operator of the
-cloud.</p>
+<p>A backup snapshots the root disk and each attached volume without stopping the
+server. The disks are captured one after another rather than at the same
+instant, so they can reflect slightly different points in time. The root disk is
+copied through Glance. Each attached volume is read through an attachment or
+through Glance, as set by <strong>Openstack Transfer</strong> and described in
+<a href="../../block-storage/openstack#transfer-modes" >transfer modes</a>. Every disk that
+goes through Glance must fit within the Glance image size limit of the cloud.
+The limit is 1 TiB by default but it can be raised by the operator of the cloud.</p>
 <p>Servers that boot from a volume are not supported. Their root disk is a Cinder
 volume rather than a Nova disk, and the backup refuses them.</p>
 <p>A restore onto an existing server creates a new Cinder volume for every
@@ -9524,6 +9526,7 @@ flowchart TD
   subgraph OpenStack["OpenStack Project"]
     Server["Nova server"]
     Volumes["Attached Cinder volumes"]
+    Temp["Temporary volumes"]
     Images["Glance images"]
   end
 
@@ -9537,7 +9540,9 @@ flowchart TD
   Source -->|"uses OpenStack APIs"| Server
   Server --> Volumes
   Server -->|"root disk snapshot"| Images
-  Volumes -->|"volume snapshots"| Images
+  Volumes -->|"volume snapshots"| Temp
+  Temp -->|"attach"| Backup
+  Temp -->|"glance"| Images
   Images -->|"read disks"| Backup
   Backup --> Store
 </pre>
@@ -9624,6 +9629,30 @@ is given by name. Defaults to <code>Default</code>.</li>
 </ul>
 
 
+<h2 id="source-configuration" class="group pr-8">Source configuration
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="source-configuration"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<p>The following setting is available on source apps only.</p>
+<ul>
+<li><strong>Openstack Transfer</strong>: How attached volumes are read, one of <code>auto</code>, <code>attach</code>
+or <code>glance</code>. Defaults to <code>auto</code>. See
+<a href="../../block-storage/openstack#transfer-modes" >transfer modes</a> and
+<a href="../../block-storage/openstack#running-openstack-tasks-on-an-edge" >running OpenStack tasks on an edge</a>.</li>
+</ul>
+
+
 <h2 id="permissions" class="group pr-8">Permissions
     <button
       type="button"
@@ -9705,7 +9734,7 @@ Consult the documentation of the provider for the equivalent roles.</p>
   
   <div class="flex items-center justify-between text-xs text-neutral-400">
     
-      <span>Last updated: November 30, 2026</span>
+      <span>Last updated: December 1, 2026</span>
     
     
       <a href="https://github.com/PlakarKorp/plakar.io/issues/new" target="_blank" class="hover:text-primary-500 transition-colors">
@@ -9725,7 +9754,7 @@ Consult the documentation of the provider for the equivalent roles.</p>
   <nav class="toc docs-font text-sm">
     <p class="text-xs font-semibold text-neutral-400 uppercase tracking-wide mb-3">On this page</p>
     <div class="toc-content text-neutral-600">
-      <ul><li><a href="#inventory-management">Inventory Management</a></li><li><a href="#backup-and-restore">Backup and restore</a><ul><ul><li><a href="#backup-flow">Backup flow</a></li><li><a href="#restore-flow">Restore flow</a></li></ul></li></ul></li><li><a href="#shared-configuration">Shared configuration</a></li><li><a href="#permissions">Permissions</a></li></ul>
+      <ul><li><a href="#inventory-management">Inventory Management</a></li><li><a href="#backup-and-restore">Backup and restore</a><ul><ul><li><a href="#backup-flow">Backup flow</a></li><li><a href="#restore-flow">Restore flow</a></li></ul></li></ul></li><li><a href="#shared-configuration">Shared configuration</a></li><li><a href="#source-configuration">Source configuration</a></li><li><a href="#permissions">Permissions</a></li></ul>
     </div>
 
     

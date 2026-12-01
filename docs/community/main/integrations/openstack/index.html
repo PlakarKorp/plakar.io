@@ -72,7 +72,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-10-21T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-11-30T10:06:40+03:00">
+    <meta property="article:modified_time" content="2026-12-01T10:50:23+03:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -239,12 +239,12 @@
     "dateCreated": "2026-10-21T00:00:00\u002b00:00",
     "datePublished": "2026-10-21T00:00:00\u002b00:00",
     
-    "dateModified": "2026-11-30T10:06:40\u002b03:00",
+    "dateModified": "2026-12-01T10:50:23\u002b03:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/community/main/integrations/openstack/",
-    "wordCount":  1464 
+    "wordCount":  1705 
   }]
   </script>
 
@@ -4748,14 +4748,30 @@ in <a href="/docs/community/main/integrations/openstack/#permissions" >permissio
     </button>
   
 </h2>
-<p>OpenStack exposes the content of a disk through Glance, so every disk a backup
-reads is first snapshotted and copied to a temporary Glance image. The temporary
-snapshots, volumes and images are deleted once the disk has been read. Disks are
-read while they are in use, so a backup is crash-consistent.</p>
-<p>Because every disk passes through Glance, it must fit within the Glance image
-size limit of the cloud. The limit is 1 TiB by default and can be raised by the
-operator of the cloud. Every backup copies the whole disk, so its duration grows
-with the size of the disk.</p>
+<p>A backup snapshots each Cinder volume it reads and creates a temporary volume
+from the snapshot. Plakar then reads the temporary volume in one of two ways:</p>
+<ul>
+<li><strong>Attachment</strong>: when Plakar runs on a Nova server in the same cloud, project
+and region, the volume is attached to that server and read as a block device.
+Nothing goes through Glance. Reading a block device requires running Plakar as
+root or as a user in the <code>disk</code> group.</li>
+<li><strong>Glance</strong>: the volume is copied to a temporary Glance image, which Plakar
+reads. The disk must fit within the Glance image size limit of the cloud. The
+limit is 1 TiB by default and can be raised by the operator of the cloud.</li>
+</ul>
+<p>The <code>openstack_transfer</code> option sets which one is used. <code>auto</code>, the default,
+uses attachment when Plakar runs on a suitable server, and Glance otherwise or
+when the attachment fails. <code>attach</code> uses attachment only, and the backup fails
+when it is not possible. <code>glance</code> always uses Glance. The root disk of a Nova
+server always goes through Glance.</p>
+<p>The temporary snapshots, volumes and images are deleted once the disk has been
+read. Disks are read while they are in use, so a backup is crash-consistent.
+Every backup copies the whole disk, so its duration grows with the size of the
+disk.</p>
+<p>A volume restored with the <code>openstack-block</code> protocol is written to a new volume
+attached to the server Plakar runs on when the backup was taken by attachment
+and <code>openstack_transfer</code> allows it. Other disks, including every disk restored
+with the <code>openstack-instance</code> protocol, go through a temporary Glance image.</p>
 
 
 <h2 id="authentication" class="group pr-8">Authentication
@@ -4871,8 +4887,11 @@ flowchart LR
 
 subgraph OpenStack["OpenStack Project"]
   Server["Server and<br/>attached volumes"]
+  Volumes["Temporary<br/>volumes"]
   Images["Temporary<br/>Glance images"]
-  Server -->|"snapshot"| Images
+  Server -->|"snapshot"| Volumes
+  Server -->|"root disk<br/>snapshot"| Images
+  Volumes -->|"glance"| Images
 end
 
 Plakar["Plakar"]
@@ -4881,6 +4900,7 @@ Transform["Encrypt & deduplicate"]
 
 Store["Kloset Store"]
 
+Volumes -->|"attach"| Plakar
 Images --> Plakar --> Transform --> Store
 </pre>
 
@@ -5031,6 +5051,11 @@ Store --> Plakar --> Transform --> Images
 					<td><code>location</code></td>
 					<td>Yes</td>
 					<td><code>openstack-instance://&lt;server-id&gt;</code>, the server to back up.</td>
+			</tr>
+			<tr>
+					<td><code>openstack_transfer</code></td>
+					<td>No</td>
+					<td>How the disks are read: <code>auto</code>, <code>attach</code> or <code>glance</code>. Defaults to <code>auto</code>. See <a href="/docs/community/main/integrations/openstack/#how-backups-work" >how backups work</a>.</td>
 			</tr>
 	</tbody>
 </table>
@@ -5199,8 +5224,10 @@ flowchart LR
 
 subgraph OpenStack["OpenStack Project"]
   Volume["Cinder volume"]
+  Temp["Temporary<br/>volume"]
   Image["Temporary<br/>Glance image"]
-  Volume -->|"snapshot"| Image
+  Volume -->|"snapshot"| Temp
+  Temp -->|"glance"| Image
 end
 
 Plakar["Plakar"]
@@ -5209,6 +5236,7 @@ Transform["Encrypt & deduplicate"]
 
 Store["Kloset Store"]
 
+Temp -->|"attach"| Plakar
 Image --> Plakar --> Transform --> Store
 </pre>
 
@@ -5246,7 +5274,9 @@ subgraph OpenStack["OpenStack Project"]
   Image --> Volume
 end
 
-Store --> Plakar --> Transform --> Image
+Store --> Plakar --> Transform
+Transform -->|"glance"| Image
+Transform -->|"attach"| Volume
 </pre>
 
 <!-- prettier-ignore-end -->
@@ -5359,6 +5389,11 @@ Store --> Plakar --> Transform --> Image
 					<td>Yes</td>
 					<td><code>openstack-block://&lt;volume-id&gt;</code>, the volume to back up.</td>
 			</tr>
+			<tr>
+					<td><code>openstack_transfer</code></td>
+					<td>No</td>
+					<td>How the volume is read: <code>auto</code>, <code>attach</code> or <code>glance</code>. Defaults to <code>auto</code>. See <a href="/docs/community/main/integrations/openstack/#how-backups-work" >how backups work</a>.</td>
+			</tr>
 	</tbody>
 </table>
 
@@ -5392,6 +5427,11 @@ Store --> Plakar --> Transform --> Image
 					<td><code>location</code></td>
 					<td>Yes</td>
 					<td><code>openstack-block://</code> or <code>openstack-block://spawn</code>, both creating a new, detached volume.</td>
+			</tr>
+			<tr>
+					<td><code>openstack_transfer</code></td>
+					<td>No</td>
+					<td>How the volume is written: <code>auto</code>, <code>attach</code> or <code>glance</code>. Defaults to <code>auto</code>. See <a href="/docs/community/main/integrations/openstack/#how-backups-work" >how backups work</a>.</td>
 			</tr>
 	</tbody>
 </table>
@@ -5596,7 +5636,7 @@ Store --> Plakar --> Transform --> Image
   
   <div class="flex items-center justify-between text-xs text-neutral-400">
     
-      <span>Last updated: November 30, 2026</span>
+      <span>Last updated: December 1, 2026</span>
     
     
       <a href="https://github.com/PlakarKorp/plakar.io/issues/new" target="_blank" class="hover:text-primary-500 transition-colors">

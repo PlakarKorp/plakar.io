@@ -114,6 +114,11 @@
 
 ## [OpenStack](https://www.plakar.io/changelog/openstack/index.md)
 
+- [OpenStack v1.1.7](index.md): Adds the <code>openstack_transfer</code> option and logs every resource created during a backup or restore.
+- [OpenStack v1.1.6](index.md): Fixes stale instance backups and finds attached volumes on virtio-scsi servers.
+- [OpenStack v1.1.5](index.md): Backs up and restores volumes through a direct attachment when plakar runs on a Nova server of the cloud.
+- [OpenStack v1.1.4](index.md): Fixes volume backups on Cinder 2025.1 and older, and adds endpoint attributes to the inventory.
+- [OpenStack v1.1.3](index.md): Updates dependencies.
 - [OpenStack v1.1.2](index.md): Restores Nova servers onto an existing server, keeps the encryption key of restored volumes, and drops Glance images from the inventory.
 - [OpenStack v1.1.1](index.md): Adds block storage and Nova instance backup and restore, and fixes encrypted volume handling.
 - [OpenStack v1.1.0](index.md): First release. Backs up and restores Nova, Cinder, Swift, Trove, and Glance resources.
