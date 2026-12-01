@@ -111,10 +111,9 @@ uses attachment when the job can, and Glance otherwise or when the attachment
 fails. `attach` uses attachment only, and the job fails when it is not possible.
 `glance` always uses Glance.
 
-A backup taken through an attachment stores the disk raw, and a backup taken
-through Glance stores it as qcow2. Only a raw disk can be restored through an
-attachment. A qcow2 disk is restored through Glance, and a destination app set
-to `attach` fails on it.
+A restore writes the volume through an attachment when the backup was taken by
+attachment and **Openstack Transfer** allows it. Otherwise it goes through a
+temporary Glance image.
 
 ## Running OpenStack tasks on an edge
 
