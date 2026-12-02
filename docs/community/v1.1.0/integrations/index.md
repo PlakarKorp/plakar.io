@@ -166,4 +166,8 @@ Below is a list of links to the documentation for each supported integration.
 
 
 
+## [HashiCorp Vault](https://www.plakar.io/docs/community/v1.1.0/integrations/vault/index.md)
+
+
+
 

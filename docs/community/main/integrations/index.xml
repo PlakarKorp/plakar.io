@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Tue, 01 Dec 2026 11:01:58 +0300</lastBuildDate><atom:link href="https://www.plakar.io/docs/community/main/integrations/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 02 Dec 2026 11:30:26 +0300</lastBuildDate><atom:link href="https://www.plakar.io/docs/community/main/integrations/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>S3</title>
@@ -386,6 +386,16 @@
       
       <guid>https://www.plakar.io/docs/community/main/integrations/ptar/</guid>
       <description>Package data into a single portable Kloset archive and read it back with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>HashiCorp Vault</title>
+      <link>https://www.plakar.io/docs/community/main/integrations/vault/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/community/main/integrations/vault/</guid>
+      <description>Back up and restore a HashiCorp Vault cluster with Plakar.</description>
       
     </item>
     

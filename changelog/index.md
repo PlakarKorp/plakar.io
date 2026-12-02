@@ -19,6 +19,12 @@
 - [Plakar Operator v0.0.2](index.md): Adds Destination, task, and multi-group CRDs, a Helm chart, and a full regression test suite backed by a fake control plane.
 
 
+## [HashiCorp Vault](https://www.plakar.io/changelog/vault/index.md)
+
+- [HashiCorp Vault v1.1.13](index.md): Restores now fail when the snapshot cannot be staged locally.
+- [HashiCorp Vault v1.1.11](index.md): Keeps TLS on with <code>insecure=false</code>, parses <code>force</code> as a boolean, and checks the Vault server when a secret provider is configured.
+
+
 ## [MongoDB](https://www.plakar.io/changelog/mongodb/index.md)
 
 - [MongoDB v1.1.2](index.md): Backs up a single database, sets the authentication database, and fixes backups and restores that failed with an empty error.

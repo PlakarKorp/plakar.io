@@ -72,7 +72,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-08-24T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-01T11:01:58+03:00">
+    <meta property="article:modified_time" content="2026-12-02T11:30:26+03:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -239,12 +239,12 @@
     "dateCreated": "2026-08-24T00:00:00\u002b00:00",
     "datePublished": "2026-08-24T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-01T11:01:58\u002b03:00",
+    "dateModified": "2026-12-02T11:30:26\u002b03:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/control-plane/resources/security/vault/",
-    "wordCount":  437 
+    "wordCount":  456 
   }]
   </script>
 
@@ -9429,10 +9429,9 @@
     </button>
   
 </h1>
-<p>HashiCorp Vault resources back up the unseal keys of a Vault server. Plakar
-Control Plane connects to the Vault server, reads the unseal keys from its
-snapshot backup, and stores them in the Kloset store. During restore, Plakar
-Control Plane writes the unseal keys back to a Vault server.</p>
+<p>HashiCorp Vault resources back up a Vault cluster. Plakar Control Plane takes a
+Raft snapshot of the cluster, which holds all of its data, and stores it in the
+Kloset store. A restore loads the snapshot back into a Vault cluster.</p>
 <p>This is the same Vault integration used to
 <a href="../../../secret-providers/vault" >reference Vault as a secret provider</a>, used
 here with its importer and exporter capabilities instead of its secrets manager
@@ -9482,6 +9481,9 @@ subclass. For the endpoint, use the Vault server&rsquo;s URL, for example
 more information on how to set up resources on a self-managed inventory.</p>
 <p>A resource represents a single Vault cluster. Backing up multiple Vault clusters
 requires registering a separate resource for each cluster.</p>
+<p>The cluster must use integrated storage (Raft). The token needs access to
+<code>sys/storage/raft/snapshot</code>, and to <code>sys/storage/raft/snapshot-force</code> when
+<strong>Force</strong> is enabled.</p>
 
 
 <h4 id="backup-flow" class="group pr-8">Backup flow
@@ -9503,7 +9505,7 @@ requires registering a separate resource for each cluster.</p>
 <pre class="not-prose mermaid">
 flowchart TD
   subgraph Vault["HashiCorp Vault Server (source)"]
-    Keys["Unseal Keys"]
+    Data["Integrated storage"]
   end
 
   subgraph Plakar["Plakar Control Plane"]
@@ -9513,8 +9515,8 @@ flowchart TD
 
   Store["Kloset Store"]
 
-  Source -->|"read unseal keys"| Keys
-  Keys --> Backup
+  Source -->|"take Raft snapshot"| Data
+  Data --> Backup
   Backup --> Store
 </pre>
 
@@ -9547,12 +9549,12 @@ flowchart TD
   end
 
   subgraph Vault["HashiCorp Vault Server (destination)"]
-    Keys["Unseal Keys"]
+    Data["Integrated storage"]
   end
 
   Store --> Restore
   Destination --> Restore
-  Restore -->|"write unseal keys"| Keys
+  Restore -->|"restore Raft snapshot"| Data
 </pre>
 
 <!-- prettier-ignore-end -->
@@ -9601,8 +9603,8 @@ with the Vault server.</li>
 </h2>
 <p>The following extra settings are available when configuring a destination app.</p>
 <ul>
-<li><strong>Force</strong>: Overwrite existing unseal keys with those stored in the Vault
-snapshot backup.</li>
+<li><strong>Force</strong>: Restore a snapshot whose unseal keys differ from those of the
+destination cluster.</li>
 </ul>
 <p>Restoring a snapshot resets the destination Vault cluster to the state it was in
 when the snapshot was taken, including its auto-unseal or Shamir unseal keys. By
@@ -9618,8 +9620,8 @@ keys differ from those in the snapshot, requires enabling <strong>Force</strong>
         <div class="grow">
           Warning
         </div>
-      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>Enabling <strong>Force</strong> overwrites the destination cluster&rsquo;s unseal keys with those
-from the snapshot.</p></div></div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>A forced restore replaces the data and the unseal keys of the destination
+cluster with those from the snapshot.</p></div></div>
       </article>
       <footer class="mt-12 flex flex-col gap-6 docs-font border-t border-neutral-200 pt-6">
 
@@ -9660,7 +9662,7 @@ from the snapshot.</p></div></div>
   
   <div class="flex items-center justify-between text-xs text-neutral-400">
     
-      <span>Last updated: December 1, 2026</span>
+      <span>Last updated: December 2, 2026</span>
     
     
       <a href="https://github.com/PlakarKorp/plakar.io/issues/new" target="_blank" class="hover:text-primary-500 transition-colors">

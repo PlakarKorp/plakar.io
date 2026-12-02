@@ -78,6 +78,7 @@ through `v1.1.8`.
 - [LDAP](https://www.plakar.io/docs/community/v1.1.0/integrations/ldap/index.md): Back up an LDAP directory with Plakar.
 - [Filesystem](https://www.plakar.io/docs/community/v1.1.0/integrations/fs/index.md): Back up and restore local or mounted filesystems, and keep Kloset stores on them, with Plakar.
 - [PTAR](https://www.plakar.io/docs/community/v1.1.0/integrations/ptar/index.md): Package data into a single portable Kloset archive and read it back with Plakar.
+- [HashiCorp Vault](https://www.plakar.io/docs/community/v1.1.0/integrations/vault/index.md): Back up and restore a HashiCorp Vault cluster with Plakar.
 
 
 ## [Explanations](https://www.plakar.io/docs/community/v1.1.0/explanations/index.md)
