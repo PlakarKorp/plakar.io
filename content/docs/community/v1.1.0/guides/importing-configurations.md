@@ -49,11 +49,12 @@ For example, to import store configurations, create a file like
 `my-stores.yaml`:
 
 ```yaml
-minio:
-  access_key: minioadmin
-  location: s3://localhost:9000/kloset
+garage:
+  access_key: <access-key>
+  location: s3://localhost:3900/kloset
   passphrase: superpassphrase
-  secret_access_key: minioadmin
+  region: garage
+  secret_access_key: <secret-key>
   use_tls: "false"
 ```
 
