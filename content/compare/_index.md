@@ -2,7 +2,8 @@
 title: "Compare Plakar with other backup tools"
 description:
   "How Plakar compares with Veeam, Rubrik, Cohesity, Commvault, restic, Borg,
-  Kopia and rclone. Built from vendor documentation, with dated sources."
+  Kopia, rclone and Velero. Built from vendor documentation, with dated
+  sources."
 lede:
   "Plakar is open source backup with an open data format, encryption keys only
   you hold, and connectors for VMs, Kubernetes and databases. Here is how it
