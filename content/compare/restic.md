@@ -12,8 +12,8 @@ plakar_product: "Plakar"
 plakar_version: "Plakar 1.1.8"
 competitor: "restic"
 competitor_short: "restic"
-competitor_version: "0.19.1"
-verified: "2026-10-21"
+competitor_version: "0.20.0"
+verified: "2026-12-03"
 secondary_cta_label: "Install Plakar"
 secondary_cta_url: "/download/"
 verdict:
@@ -134,7 +134,8 @@ table:
             status: "yes",
             note:
               "AES-256-CTR with Poly1305-AES, keys derived from your password
-              with scrypt. Several keys per repository.",
+              with scrypt. Several keys per repository. Filippo Valsorda
+              reviewed the design in 2017, in his words not an audit.",
           }
       - capability: "Immutability"
         plakar:
@@ -166,6 +167,38 @@ table:
             note:
               "One repository password with optional extra keys. rest-server can
               run append-only. No roles, MFA or audit log.",
+          }
+      - capability: "Portable single-file archive"
+        hint: "One encrypted file you can carry offline"
+        plakar:
+          {
+            status: "yes",
+            note:
+              "plakar ptar packs stores or paths into one compressed, encrypted
+              .ptar file that lists, checks and restores like a store.",
+          }
+        competitor:
+          {
+            status: "no",
+            note:
+              "A repository is a directory of files. restic dump writes restored
+              files as a tar or zip archive.",
+          }
+      - capability: "Copy between repositories"
+        plakar:
+          {
+            status: "yes",
+            note:
+              "plakar sync copies snapshots to, from or both ways with another
+              store, selected by ID or query. Each store keeps its own key.",
+          }
+        competitor:
+          {
+            status: "yes",
+            note:
+              "restic copy moves snapshots from one repository into another that
+              already exists. Initialize it with the same chunker parameters to
+              keep deduplication.",
           }
   - section: "Workloads and integrations"
     rows:
@@ -221,7 +254,8 @@ table:
             status: "partial",
             note:
               "PostgreSQL, MySQL/MariaDB, MongoDB and etcd (open). SQL Server
-              free in Plakar Community. No Oracle.",
+              free in Plakar Community. No Oracle. The vendor client tools must
+              be on the host.",
           }
         competitor:
           {
@@ -246,20 +280,38 @@ table:
               "Not supported as sources. Only what you first sync to a local
               disk.",
           }
+      - capability: "Object storage as a source"
+        hint: "Back up the contents of a bucket, not just store backups in one"
+        plakar:
+          {
+            status: "yes",
+            note:
+              "The S3 connector backs up an S3-compatible bucket and restores
+              into a bucket.",
+          }
+        competitor:
+          {
+            status: "no",
+            note:
+              "S3 holds the repository only. Copy or mount the bucket locally
+              first, for example with rclone.",
+          }
       - capability: "Storage targets"
         plakar:
           {
             status: "yes",
             note:
-              "S3 and any S3-compatible, Azure Blob, Google Cloud Storage, SFTP,
-              FTP, NFS, SMB, WebDAV, OCI registry, rclone.",
+              "Local disk, HTTP and ptar built in. S3 and compatibles, Azure
+              Blob, GCS, SFTP, FTP, NFS, SMB, WebDAV, OCI registry and rclone
+              are packages: a free login to install, or build from source.",
           }
         competitor:
           {
             status: "yes",
             note:
               "Local, SFTP, rest-server, S3 and S3-compatible, OpenStack Swift,
-              Backblaze B2, Azure Blob, Google Cloud Storage, rclone.",
+              Backblaze B2, Azure Blob, Google Cloud Storage, rclone. All built
+              into the binary, no login.",
           }
   - section: "Automation and restore"
     rows:
@@ -309,6 +361,21 @@ table:
               "Restore to a local path with include and exclude filters, or dump
               to tar and zip. No other destination types.",
           }
+      - capability: "Restore into a database"
+        plakar:
+          {
+            status: "yes",
+            note:
+              "restore -to a PostgreSQL, MySQL/MariaDB or MongoDB connector runs
+              pg_restore and psql, mysql or mongorestore against the target.",
+          }
+        competitor:
+          {
+            status: "partial",
+            note:
+              "Stream the dump file out with restic dump and pipe it into the
+              database client yourself.",
+          }
       - capability: "Verify without restoring"
         plakar:
           {
@@ -336,6 +403,21 @@ table:
           {
             status: "yes",
             note: "FUSE mount on Linux, macOS and FreeBSD, ls, find and dump.",
+          }
+      - capability: "Compare snapshots"
+        plakar:
+          {
+            status: "yes",
+            note:
+              "plakar diff shows file changes as a unified diff, recursively over
+              directories, with optional highlighting.",
+          }
+        competitor:
+          {
+            status: "partial",
+            note:
+              "restic diff lists added, removed and changed paths with byte
+              totals. No line-level diff.",
           }
       - capability: "Built-in UI"
         plakar:
@@ -415,7 +497,7 @@ sections:
         Task Scheduler"
   - heading: "Where restic is ahead today"
     competitor_text:
-      "restic has 36,700 GitHub stars and about 400 contributors. Its repository
+      "restic has about 37,700 GitHub stars and about 400 contributors. Its repository
       format is documented, and rustic, a separate project written in Rust,
       reads and writes the same repositories. That is a real exit path: two
       independent implementations of one format. Backrest gives restic users a
@@ -423,9 +505,10 @@ sections:
       fake-snapshot attack on --keep-last. For plain file backups, restic is the
       safe default."
     plakar_text:
-      "Plakar has about 2,100 stars and 43 contributors. Only the Plakar
+      "Plakar has about 2,500 stars and 46 contributors. Only the Plakar
       toolchain reads a Kloset store today. Five connectors are closed source,
-      free in Plakar Community. Plakar has no scheduler and no UI-based
+      free in Plakar Community, and pre-built packages, S3 and SFTP included,
+      need a free login (or a build from source). Plakar has no scheduler and no UI-based
       scheduling either. If you only back up files and you value a long
       community track record, restic is the lower-risk choice."
 choose_competitor:
@@ -436,6 +519,8 @@ choose_competitor:
   - "You already use Backrest, resticprofile or autorestic and your scheduling
     is solved."
   - "You want the tool with the largest community in this category."
+  - "You want every storage backend built into one binary, with no login or
+    package step."
 choose_plakar:
   - "Your data lives in VMs, Kubernetes, OpenStack or databases and you want
     connectors, not dump scripts."
@@ -445,6 +530,8 @@ choose_plakar:
     project."
   - "You want encryption on by default with an independently reviewed
     cryptography."
+  - "You want to restore a database straight into a running server, or carry
+    a backup offline as one encrypted file."
 faq:
   - q: "Is Plakar a replacement for restic?"
     a:
@@ -475,13 +562,16 @@ faq:
       published an independent cryptographic audit in 2025."
   - q: "Can I restore Plakar backups without a Plakar account?"
     a:
-      "Yes. Open source Plakar lists, verifies and restores every snapshot. An
-      account is only needed to download the five closed connectors."
+      "Yes. Open source Plakar lists, verifies and restores every snapshot, and
+      local, HTTP and ptar stores need nothing else. Pre-built packages (S3,
+      SFTP, database and other connectors) need a free login to install;
+      open source ones can be built from source with plakar pkg build
+      instead. The five closed connectors need the login."
   - q: "How mature is Plakar compared with restic?"
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May
       2025, after an independent review of its cryptography in February 2025,
-      with five stable releases between June and October 2026. restic has a
+      with nine stable releases between June and October 2026. restic has a
       longer public track record and more users, and if that is your first
       criterion it is the safer pick today. Plakar's answer is verifiability:
       plakar check verifies every snapshot without restoring, and the code is
@@ -507,10 +597,22 @@ sources:
     url: "https://restic.readthedocs.io/en/stable/075_scripting.html"
   - label: "restic docs, references (repository format, encryption)"
     url: "https://restic.readthedocs.io/en/stable/100_references.html"
+  - label: "restic 0.20.0 release notes"
+    url: "https://github.com/restic/restic/releases/tag/v0.20.0"
+  - label: "restic docs, working with repositories (copy)"
+    url: "https://restic.readthedocs.io/en/stable/045_working_with_repos.html#copying-snapshots-between-repositories"
+  - label: "restic cryptography, Filippo Valsorda (2017)"
+    url: "https://words.filippo.io/restic-cryptography/"
   - label: "rustic, independent Rust implementation of the restic format"
     url: "https://github.com/rustic-rs/rustic"
   - label: "Backrest, third-party web UI and scheduler for restic"
     url: "https://github.com/garethgeorge/backrest"
+  - label: "plakar ptar, diff and sync reference"
+    url: "https://www.plakar.io/docs/community/main/references/commands/plakar-ptar/"
+  - label: "Plakar S3 integration (bucket as source)"
+    url: "https://www.plakar.io/docs/community/main/integrations/s3/"
+  - label: "Plakar PostgreSQL integration (restore with pg_restore)"
+    url: "https://www.plakar.io/docs/community/main/integrations/postgres/"
   - label: "Plakar integrations list"
     url: "https://www.plakar.io/integrations/"
   - label: "Plakar repository on GitHub (licence, stars, releases)"
