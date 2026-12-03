@@ -437,7 +437,7 @@ sections:
       All docs and changelogs are public."
     bullets:
       - "OpenStack connector 1.1.1 released October 2026"
-      - "Kubernetes connector 1.1.11 with KubeVirt VMs, namespace remapping and
+      - "Kubernetes connector 1.1.14 with KubeVirt VMs, namespace remapping and
         mTLS"
       - "Integration pages list licence, stage and author for every connector"
   - heading: "Where Rubrik is ahead today"
