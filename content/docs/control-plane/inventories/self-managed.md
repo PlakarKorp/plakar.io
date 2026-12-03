@@ -13,7 +13,7 @@ aliases:
 
 A self-managed inventory is a manually maintained inventory that acts as a
 container for resources you define yourself. It is useful when your
-infrastructure is not covered by a managed inventory, such as a local MinIO
+infrastructure is not covered by a managed inventory, such as a local Garage
 instance, a self-hosted PostgreSQL database, or any other resource supported by
 Plakar integrations.
 
