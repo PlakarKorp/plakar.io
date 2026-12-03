@@ -72,7 +72,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-03-11T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-02T11:30:26+03:00">
+    <meta property="article:modified_time" content="2026-12-03T10:31:04+03:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -234,12 +234,12 @@
     "dateCreated": "2026-03-11T00:00:00\u002b00:00",
     "datePublished": "2026-03-11T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-02T11:30:26\u002b03:00",
+    "dateModified": "2026-12-03T10:31:04\u002b03:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/community/main/quickstart/synchronize-copies/",
-    "wordCount":  1171 
+    "wordCount":  1249 
   }]
   </script>
 
@@ -4831,11 +4831,38 @@ installed successfully:</p>
     </button>
   
 </h2>
-<p>For this quickstart, we will use a local MinIO instance as our S3-compatible
-storage service. If you have access to an actual S3-compatible service (such as
-AWS S3, Wasabi, Backblaze B2, etc.), you can skip this step and use the
-credentials provided by your service provider instead.</p>
-<p>Run the following command to start a MinIO instance using Docker:</p>
+<p>For this quickstart, we will use a local
+<a href="https://garagehq.deuxfleurs.fr/"  target="_blank" rel="noreferrer">Garage</a> instance as our S3-compatible storage
+service. If you have access to an actual S3-compatible service (such as AWS S3,
+Wasabi, Backblaze B2, etc.), you can skip this step and use the credentials
+provided by your service provider instead.</p>
+<p>Garage reads its settings from a configuration file. Create a minimal
+<code>garage.toml</code> in the current directory, and set <code>rpc_secret</code> to the output of
+<code>openssl rand -hex 32</code>:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">TOML</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="nx">metadata_dir</span> <span class="p">=</span> <span class="s2">&#34;/var/lib/garage/meta&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">data_dir</span> <span class="p">=</span> <span class="s2">&#34;/var/lib/garage/data&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">db_engine</span> <span class="p">=</span> <span class="s2">&#34;sqlite&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">replication_factor</span> <span class="p">=</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl"><span class="nx">rpc_bind_addr</span> <span class="p">=</span> <span class="s2">&#34;[::]:3901&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">rpc_secret</span> <span class="p">=</span> <span class="s2">&#34;&lt;output of openssl rand -hex 32&gt;&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">s3_api</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">s3_region</span> <span class="p">=</span> <span class="s2">&#34;garage&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">api_bind_addr</span> <span class="p">=</span> <span class="s2">&#34;[::]:3900&#34;</span></span></span></code></pre></div></div>
+<p>Then start a Garage instance using Docker. Replace <code>&lt;access-key&gt;</code> and
+<code>&lt;secret-key&gt;</code> with credentials of your choice. The secret key must be at least
+16 characters long.</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
     <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
@@ -4847,10 +4874,14 @@ credentials provided by your service provider instead.</p>
       <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
 </span></span>
     </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ docker run -d --name minio -p 9000:9000 -p 9001:9001 quay.io/minio/minio server /data --console-address <span class="s2">&#34;:9001&#34;</span></span></span></code></pre></div></div>
-<p>This command starts a MinIO server accessible at <code>http://localhost:9000</code>, with a
-web interface available at <code>http://localhost:9001</code>. The default access key is
-<code>minioadmin</code> and the secret key is also <code>minioadmin</code>.</p>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ docker run -d --name garage -p 3900:3900 <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -v <span class="s2">&#34;</span><span class="nv">$PWD</span><span class="s2">/garage.toml:/etc/garage.toml:ro&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -e <span class="nv">GARAGE_DEFAULT_ACCESS_KEY</span><span class="o">=</span>&lt;access-key&gt; <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -e <span class="nv">GARAGE_DEFAULT_SECRET_KEY</span><span class="o">=</span>&lt;secret-key&gt; <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -e <span class="nv">GARAGE_DEFAULT_BUCKET</span><span class="o">=</span>mybucket <span class="se">\
+</span></span></span><span class="line"><span class="cl">  dxflrs/garage:v2.6.0 /garage server --single-node --default-bucket</span></span></code></pre></div></div>
+<p>This command starts a Garage server accessible at <code>http://localhost:3900</code>, with
+your access key and an empty bucket named <code>mybucket</code>.</p>
 </div>
 
 
@@ -4886,14 +4917,16 @@ We will call this store <code>s3-backups</code>.</p>
 </span></span>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar store add s3-backups <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="nv">location</span><span class="o">=</span>s3://localhost:9000/mybucket <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="nv">access_key</span><span class="o">=</span>minioadmin <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="nv">secret_access_key</span><span class="o">=</span>minioadmin <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">location</span><span class="o">=</span>s3://localhost:3900/mybucket <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">region</span><span class="o">=</span>garage <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">access_key</span><span class="o">=</span>&lt;access-key&gt; <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">secret_access_key</span><span class="o">=</span>&lt;secret-key&gt; <span class="se">\
 </span></span></span><span class="line"><span class="cl">  <span class="nv">use_tls</span><span class="o">=</span>false</span></span></code></pre></div></div>
 <p>This command creates a new store named <code>s3-backups</code> that points to the
-<code>mybucket</code> bucket on the MinIO server running at <code>localhost:9000</code>. It uses the
-access key and secret key provided above. The <code>use_tls=false</code> option is
-specified because we are connecting to a local server without TLS.</p>
+<code>mybucket</code> bucket on the Garage server running at <code>localhost:3900</code>. It uses the
+access key and secret key provided above, and the region set as <code>s3_region</code> in
+<code>garage.toml</code>. The <code>use_tls=false</code> option is specified because we are connecting
+to a local server without TLS.</p>
 <p><em><code>use_tls</code> should be omitted or set to <code>true</code> when connecting to production
 S3-compatible services that use TLS.</em></p>
 </div>
@@ -4916,8 +4949,8 @@ S3-compatible services that use TLS.</em></p>
     </button>
   
 </h2>
-<p>For now, the Kloset Store points to a bucket that does not exist yet. We need to
-create it by initializing the store:</p>
+<p>For now, the Kloset Store points to an empty bucket. We need to create the store
+by initializing it:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
     <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
@@ -4931,7 +4964,7 @@ create it by initializing the store:</p>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar at <span class="s2">&#34;@s3-backups&#34;</span> create</span></span></code></pre></div></div>
 <p>This command initializes the Kloset Store at the S3 location, creating the
-necessary bucket and structure to hold the backups.</p>
+necessary structure to hold the backups.</p>
 <p>Note the <code>@</code> symbol before the store name. This is an alias, which indicates
 that we are referencing a Kloset Store from the configuration. Without the <code>@</code>,
 <strong>Plakar</strong> would interpret <code>s3-backups</code> as a filesystem path.</p>
@@ -5033,9 +5066,9 @@ Kloset Store we just created.</p>
 </span></span>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar at <span class="nv">$HOME</span>/backups sync to <span class="s2">&#34;@s3-backups&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="nf">info:</span> Synchronizing snapshot 772fba5f575272ba8742e63c6ec1878623900d158c5de4b20b854a0aa15a7b47 from fs:///Users/niluje/backups to s3://localhost:9000/mybucket
+</span></span><span class="line"><span class="cl"><span class="nf">info:</span> Synchronizing snapshot 772fba5f575272ba8742e63c6ec1878623900d158c5de4b20b854a0aa15a7b47 from fs:///Users/niluje/backups to s3://localhost:3900/mybucket
 </span></span><span class="line"><span class="cl"><span class="nf">info:</span> Synchronization of 772fba5f575272ba8742e63c6ec1878623900d158c5de4b20b854a0aa15a7b47 finished
-</span></span><span class="line"><span class="cl"><span class="nf">info:</span> sync: synchronization from fs:///Users/niluje/backups to s3://localhost:9000/mybucket completed: <span class="m">1</span> snapshots synchronized</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="cl"><span class="nf">info:</span> sync: synchronization from fs:///Users/niluje/backups to s3://localhost:3900/mybucket completed: <span class="m">1</span> snapshots synchronized</span></span></code></pre></div></div>
 <p>The command transfers all the snapshots from the local Kloset Store to the S3
 Kloset Store.</p>
 <p>To verify that the synchronization was successful, you can list the snapshots in
@@ -5071,7 +5104,7 @@ store.</p>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar at <span class="nv">$HOME</span>/backups sync to <span class="s2">&#34;@s3-backups&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nf">destination</span> store passphrase:
-</span></span><span class="line"><span class="cl"><span class="nf">info:</span> sync: synchronization from fs:///Users/niluje/backups to s3://localhost:9000/mybucket completed: <span class="m">0</span> snapshots synchronized</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="cl"><span class="nf">info:</span> sync: synchronization from fs:///Users/niluje/backups to s3://localhost:3900/mybucket completed: <span class="m">0</span> snapshots synchronized</span></span></code></pre></div></div>
 <p>In production, you would typically run this command periodically to ensure that
 the S3 Kloset Store remains up-to-date with the local Kloset Store. If there are
 no new snapshots to transfer, the command will complete quickly without
@@ -5126,9 +5159,9 @@ local one:</p>
 </h2>
 <p>You have successfully created a second copy of your Kloset Store on
 S3-compatible storage. Your backups are now stored in two independent locations.</p>
-<p>In this example, we used a local MinIO instance for demonstration purposes. In a
-real-world scenario, you would use a reliable S3-compatible service to have your
-backups stored offsite.</p>
+<p>In this example, we used a local Garage instance for demonstration purposes. In
+a real-world scenario, you would use a reliable S3-compatible service to have
+your backups stored offsite.</p>
 <p>With <strong>Plakar</strong>, hosting your backups on S3 is as easy as hosting them locally.
 In addition, many more <a href="/integrations/" >store integrations</a> are available for
 hosting your backups in other locations.</p>
@@ -5211,7 +5244,7 @@ create a backup for your non-filesystem data.</li>
   
   <div class="flex items-center justify-between text-xs text-neutral-400">
     
-      <span>Last updated: December 2, 2026</span>
+      <span>Last updated: December 3, 2026</span>
     
     
       <a href="https://github.com/PlakarKorp/plakar.io/issues/new" target="_blank" class="hover:text-primary-500 transition-colors">

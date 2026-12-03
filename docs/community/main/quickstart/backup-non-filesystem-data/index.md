@@ -36,19 +36,22 @@ Before we can back up an S3 bucket, we need to have one with some data in it. If
 you already have an S3 bucket you want to back up, you can skip this step.
 
 If, instead, you followed the previous part of this quickstart and set up a
-local MinIO instance, you can use it to create a test bucket.
+local Garage instance, you can use it to create a test bucket named `mydata` and
+give the access key read and write access to it:
 
-Open your browser and navigate to `http://localhost:9001`. Log in with the
-default credentials `minioadmin` / `minioadmin`.
+```bash
+$ docker exec garage /garage bucket create mydata
+$ docker exec garage /garage bucket allow --read --write mydata --key <access-key>
+```
 
-Click on the "Create bucket" button, and enter `mydata` as the bucket name.
+Then upload a file of your choice to the bucket. Any S3 client works. For
+example, with `curl`:
 
-![Create bucket on MinIO](../images/minio-create-bucket.png)
-
-Then, click on the "Upload" button, and upload a few files of your choice to the
-bucket.
-
-![Upload files on MinIO](../images/minio-upload.png)
+```bash
+$ curl --aws-sigv4 "aws:amz:garage:s3" \
+  --user "<access-key>:<secret-key>" \
+  -T Makefile http://localhost:3900/mydata/Makefile
+```
 
 {{< /step >}}
 
@@ -64,14 +67,15 @@ Run the following command to create the new **source**:
 
 ```bash
 $ plakar source add mydata \
-  location=s3://localhost:9000/mydata \
-  access_key=minioadmin \
-  secret_access_key=minioadmin \
+  location=s3://localhost:3900/mydata \
+  region=garage \
+  access_key=<access-key> \
+  secret_access_key=<secret-key> \
   use_tls=false
 ```
 
 This command creates a new source named `mydata` that points to the `mydata`
-bucket on the MinIO server running at `localhost:9000`. It uses the access key
+bucket on the Garage server running at `localhost:3900`. It uses the access key
 and secret key provided above. The `use_tls=false` option is specified because
 we are connecting to a local server without TLS.
 
@@ -120,9 +124,10 @@ To do so, first configure a new **destination**:
 
 ```bash
 $ plakar destination add mydata \
-  location=s3://localhost:9000/mydata \
-  access_key=minioadmin \
-  secret_access_key=minioadmin \
+  location=s3://localhost:3900/mydata \
+  region=garage \
+  access_key=<access-key> \
+  secret_access_key=<secret-key> \
   use_tls=false
 ```
 

@@ -72,7 +72,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-03-11T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-02T11:30:26+03:00">
+    <meta property="article:modified_time" content="2026-12-03T10:31:04+03:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -229,12 +229,12 @@
     "dateCreated": "2026-03-11T00:00:00\u002b00:00",
     "datePublished": "2026-03-11T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-02T11:30:26\u002b03:00",
+    "dateModified": "2026-12-03T10:31:04\u002b03:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/community/v1.0.6/quickstart/backup-non-filesystem-data/",
-    "wordCount":  715 
+    "wordCount":  737 
   }]
   </script>
 
@@ -4081,7 +4081,9 @@ various connectors.</p>
 file under the name <code>s3-backups</code> (see
 <a href="../synchronize-copies" >Part 2 of this quickstart</a>).</li>
 </ul>
+<div class="steps">
 
+<div class="step">
 
 <h2 id="initialize-the-s3-bucket-with-some-data" class="group pr-8">Initialize the S3 bucket with some data
     <button
@@ -4101,37 +4103,41 @@ file under the name <code>s3-backups</code> (see
 <p>Before we can back up an S3 bucket, we need to have one with some data in it. If
 you already have an S3 bucket you want to back up, you can skip this step.</p>
 <p>If, instead, you followed the previous part of this quickstart and set up a
-local MinIO instance, you can use it to create a test bucket.</p>
-<p>Open your browser and navigate to <code>http://localhost:9001</code>. Log in with the
-default credentials <code>minioadmin</code> / <code>minioadmin</code>.</p>
-<p>Click on the &ldquo;Create bucket&rdquo; button, and enter <code>mydata</code> as the bucket name.</p>
-<figure><img
-    class="my-0 rounded-md"
-    loading="lazy"
-    decoding="async"
-    fetchpriority="auto"
-    alt="Create bucket on MinIO"
-    width="864"
-    height="213"
-    src="/docs/community/v1.0.6/quickstart/images/minio-create-bucket_hu_2d900f4c9f9a955f.webp"
-    srcset="/docs/community/v1.0.6/quickstart/images/minio-create-bucket_hu_2d900f4c9f9a955f.webp 400w, /docs/community/v1.0.6/quickstart/images/minio-create-bucket_hu_ebe36922f666ff09.webp 800w, /docs/community/v1.0.6/quickstart/images/minio-create-bucket_hu_f1ccde294b541902.webp 864w"
-    sizes="(min-width: 768px) 50vw, 65vw"
-    data-zoom-src="/docs/community/v1.0.6/quickstart/images/minio-create-bucket_hu_f1ccde294b541902.webp"></figure>
-<p>Then, click on the &ldquo;Upload&rdquo; button, and upload a few files of your choice to the
-bucket.</p>
-<figure><img
-    class="my-0 rounded-md"
-    loading="lazy"
-    decoding="async"
-    fetchpriority="auto"
-    alt="Upload files on MinIO"
-    width="1929"
-    height="351"
-    src="/docs/community/v1.0.6/quickstart/images/minio-upload_hu_5f7555d5b606d0de.webp"
-    srcset="/docs/community/v1.0.6/quickstart/images/minio-upload_hu_5f7555d5b606d0de.webp 400w, /docs/community/v1.0.6/quickstart/images/minio-upload_hu_d0abdb3c223059a7.webp 800w, /docs/community/v1.0.6/quickstart/images/minio-upload_hu_33c0aca21e4de23a.webp 1200w"
-    sizes="(min-width: 768px) 50vw, 65vw"
-    data-zoom-src="/docs/community/v1.0.6/quickstart/images/minio-upload_hu_279ced4c14f8f303.webp"></figure>
+local Garage instance, you can use it to create a test bucket named <code>mydata</code> and
+give the access key read and write access to it:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Shell</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ docker <span class="nb">exec</span> garage /garage bucket create mydata
+</span></span><span class="line"><span class="cl">$ docker <span class="nb">exec</span> garage /garage bucket allow --read --write mydata --key &lt;access-key&gt;</span></span></code></pre></div></div>
+<p>Then upload a file of your choice to the bucket. Any S3 client works. For
+example, with <code>curl</code>:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Shell</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ curl --aws-sigv4 <span class="s2">&#34;aws:amz:garage:s3&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --user <span class="s2">&#34;&lt;access-key&gt;:&lt;secret-key&gt;&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -T Makefile http://localhost:3900/mydata/Makefile</span></span></code></pre></div></div>
+</div>
 
+
+<div class="step">
 
 <h2 id="configure-the-s3-source-in-plakar" class="group pr-8">Configure the S3 source in plakar
     <button
@@ -4164,17 +4170,21 @@ know about the S3 source we want to back up.</p>
 </span></span>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar <span class="nb">source</span> add mydata <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="nv">location</span><span class="o">=</span>s3://localhost:9000/mydata <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="nv">access_key</span><span class="o">=</span>minioadmin <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="nv">secret_access_key</span><span class="o">=</span>minioadmin <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">location</span><span class="o">=</span>s3://localhost:3900/mydata <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">region</span><span class="o">=</span>garage <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">access_key</span><span class="o">=</span>&lt;access-key&gt; <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">secret_access_key</span><span class="o">=</span>&lt;secret-key&gt; <span class="se">\
 </span></span></span><span class="line"><span class="cl">  <span class="nv">use_tls</span><span class="o">=</span>false</span></span></code></pre></div></div>
 <p>This command creates a new source named <code>mydata</code> that points to the <code>mydata</code>
-bucket on the MinIO server running at <code>localhost:9000</code>. It uses the access key
+bucket on the Garage server running at <code>localhost:3900</code>. It uses the access key
 and secret key provided above. The <code>use_tls=false</code> option is specified because
 we are connecting to a local server without TLS.</p>
 <p><em><code>use_tls</code> should be omitted or set to <code>true</code> when connecting to production
 S3-compatible services that use TLS.</em></p>
+</div>
 
+
+<div class="step">
 
 <h2 id="create-the-backup" class="group pr-8">Create the backup
     <button
@@ -4227,7 +4237,10 @@ in the local Kloset Store:</p>
 filesystem. It is perfectly possible to back up S3 data directly to another S3
 location, or any other supported store, using
 <code>plakar at &quot;@store-name&quot; backup &quot;@source-name&quot;</code>.</p>
+</div>
 
+
+<div class="step">
 
 <h2 id="restore-the-backup" class="group pr-8">Restore the backup
     <button
@@ -4258,9 +4271,10 @@ location, or any other supported store, using
 </span></span>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar destination add mydata <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="nv">location</span><span class="o">=</span>s3://localhost:9000/mydata <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="nv">access_key</span><span class="o">=</span>minioadmin <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="nv">secret_access_key</span><span class="o">=</span>minioadmin <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">location</span><span class="o">=</span>s3://localhost:3900/mydata <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">region</span><span class="o">=</span>garage <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">access_key</span><span class="o">=</span>&lt;access-key&gt; <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">secret_access_key</span><span class="o">=</span>&lt;secret-key&gt; <span class="se">\
 </span></span></span><span class="line"><span class="cl">  <span class="nv">use_tls</span><span class="o">=</span>false</span></span></code></pre></div></div>
 <p><em><code>use_tls</code> should be omitted or set to <code>true</code> when connecting to production
 S3-compatible services that use TLS.</em></p>
@@ -4283,6 +4297,11 @@ S3-compatible services that use TLS.</em></p>
 </span></span><span class="line"><span class="cl"><span class="nf">info:</span> restore: restoration of 842de8b1:/ at @mydata completed successfully</span></span></code></pre></div></div>
 <p>For the <code>restore</code> command, we used the alias again with <code>@mydata</code> which
 references the S3 destination we just configured.</p>
+</div>
+
+
+</div>
+
 
 
 <h2 id="congratulations" class="group pr-8">Congratulations!
@@ -4379,7 +4398,7 @@ what to try next:</p>
   
   <div class="flex items-center justify-between text-xs text-neutral-400">
     
-      <span>Last updated: December 2, 2026</span>
+      <span>Last updated: December 3, 2026</span>
     
     
       <a href="https://github.com/PlakarKorp/plakar.io/issues/new" target="_blank" class="hover:text-primary-500 transition-colors">

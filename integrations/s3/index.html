@@ -73,7 +73,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="integrations">
     <meta property="article:published_time" content="2026-03-23T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-02T11:30:26+03:00">
+    <meta property="article:modified_time" content="2026-12-03T10:31:04+03:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -230,12 +230,12 @@
     "dateCreated": "2026-03-23T00:00:00\u002b00:00",
     "datePublished": "2026-03-23T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-02T11:30:26\u002b03:00",
+    "dateModified": "2026-12-03T10:31:04\u002b03:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/integrations/s3/",
-    "wordCount":  2953 
+    "wordCount":  2954 
   }]
   </script>
 
@@ -3420,7 +3420,7 @@ the last one and adds a verified, encrypted history.</p>
 
 <div class="lp-column prose max-w-none"><p>The Plakar CLI is free and open source. Install the S3 package, create a store,
 add the bucket as a source, then restore a prefix into a bucket on another
-endpoint, here a MinIO lab.</p>
+endpoint, here a Garage lab.</p>
 <p>The <a href="/docs/community/main/integrations/s3/" >S3 CLI documentation</a> covers every
 option, including addressing styles, ambient credentials and SSE-C.</p>
 </div>
@@ -3446,10 +3446,10 @@ option, including addressing styles, ambient credentials and SSE-C.</p>
 </span></span><span class="line"><span class="cl">$ plakar at /var/backups backup <span class="s2">&#34;@prod-assets&#34;</span>
 </span></span><span class="line"><span class="cl">$ plakar at /var/backups check
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">$ plakar destination add minio-restore <span class="se">\
-</span></span></span><span class="line"><span class="cl">    s3://minio.lab.internal:9000/acme-assets-restore <span class="se">\
-</span></span></span><span class="line"><span class="cl">    <span class="nv">access_key</span><span class="o">=</span>... <span class="nv">secret_access_key</span><span class="o">=</span>...
-</span></span><span class="line"><span class="cl">$ plakar at /var/backups restore -to <span class="s2">&#34;@minio-restore&#34;</span> &lt;snapshot_id&gt;:/exports</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="cl">$ plakar destination add garage-restore <span class="se">\
+</span></span></span><span class="line"><span class="cl">    s3://garage.lab.internal:3900/acme-assets-restore <span class="se">\
+</span></span></span><span class="line"><span class="cl">    <span class="nv">region</span><span class="o">=</span>garage <span class="nv">access_key</span><span class="o">=</span>... <span class="nv">secret_access_key</span><span class="o">=</span>...
+</span></span><span class="line"><span class="cl">$ plakar at /var/backups restore -to <span class="s2">&#34;@garage-restore&#34;</span> &lt;snapshot_id&gt;:/exports</span></span></code></pre></div></div>
 </div>
 
 
