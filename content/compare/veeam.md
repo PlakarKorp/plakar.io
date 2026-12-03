@@ -396,7 +396,7 @@ sections:
       Operator adds CRDs for cluster-native scheduling."
     bullets:
       - "OpenStack connector 1.1.1 released October 2026"
-      - "Kubernetes connector 1.1.11 with KubeVirt VMs, namespace remapping and
+      - "Kubernetes connector 1.1.14 with KubeVirt VMs, namespace remapping and
         mTLS"
       - "Proxmox connector built with a partner on top of vzdump"
   - heading: "Where Veeam is ahead today"

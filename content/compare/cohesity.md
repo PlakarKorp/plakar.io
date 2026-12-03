@@ -403,7 +403,7 @@ sections:
     bullets:
       - "Operator CRDs: Source, Store, Destination, ScheduleBackup,
         ScheduleSync, ScheduleCheck, Restore"
-      - "Kubernetes connector 1.1.11 with KubeVirt VMs, namespace remapping and
+      - "Kubernetes connector 1.1.14 with KubeVirt VMs, namespace remapping and
         mTLS"
       - "OpenStack connector 1.1.1 released October 2026, Proxmox connector
         built with a partner on top of vzdump"

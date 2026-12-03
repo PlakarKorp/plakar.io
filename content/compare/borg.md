@@ -427,7 +427,7 @@ sections:
       - "Borg create accepts paths, stdin and raw devices with read-special"
       - "borgmatic database hooks: PostgreSQL, MySQL/MariaDB, MongoDB, SQLite,
         InfluxDB, OpenLDAP"
-      - "Plakar Kubernetes connector 1.1.11: CSI snapshots, PVCs, KubeVirt VMs,
+      - "Plakar Kubernetes connector 1.1.14: CSI snapshots, PVCs, KubeVirt VMs,
         namespace remapping"
   - heading: "Append-only is not immutable, for either of us"
     competitor_text:

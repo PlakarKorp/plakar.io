@@ -391,7 +391,7 @@ sections:
     bullets:
       - "Kopia: default uploader in Velero, engine in OADP and Kasten, nothing
         of its own"
-      - "Plakar: Kubernetes connector 1.1.11 with KubeVirt VMs, namespace
+      - "Plakar: Kubernetes connector 1.1.14 with KubeVirt VMs, namespace
         remapping and mTLS"
       - "Neither open source tool offers CRDs; Plakar's Operator is a Control
         Plane component"
@@ -517,9 +517,11 @@ sources:
   - label: "Kopia v0.23.1 compression algorithms"
     url: "https://github.com/kopia/kopia/tree/v0.23.1/repo/compression"
   - label: "Velero v1.12.0 release notes (Kopia default uploader)"
-    url: "https://github.com/vmware-tanzu/velero/releases/tag/v1.12.0"
-  - label: "Velero 1.18 CSI snapshot data movement"
-    url: "https://velero.io/docs/v1.18/csi-snapshot-data-movement/"
+    url: "https://github.com/velero-io/velero/releases/tag/v1.12.0"
+  - label: "Velero 1.19 file system backup (performance limits)"
+    url: "https://velero.io/docs/v1.19/file-system-backup/"
+  - label: "Velero 1.19 CSI snapshot data movement"
+    url: "https://velero.io/docs/v1.19/csi-snapshot-data-movement/"
   - label: "Red Hat OADP Data Mover (OKD 4.20)"
     url: "https://docs.okd.io/4.20/backup_and_restore/application_backup_and_restore/installing/about-oadp-data-mover.html"
   - label: "Veeam Kasten storage repositories API"
