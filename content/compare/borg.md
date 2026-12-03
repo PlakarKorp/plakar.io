@@ -105,7 +105,7 @@ table:
           {
             status: "partial",
             note:
-              "Repository since March 2021, version 1.0 in May 2025, five stable
+              "Repository since March 2021, version 1.0 in May 2025, nine stable
               releases between June and October 2026.",
           }
         competitor:
@@ -528,7 +528,7 @@ faq:
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May
       2025, after an independent review of its cryptography in February 2025,
-      with five stable releases between June and October 2026. Borg has a longer
+      with nine stable releases between June and October 2026. Borg has a longer
       public track record and more users, and if that is your first criterion it
       is the safer pick today. Plakar's answer is that you can check it
       yourself: plakar check on every snapshot, open code, and a public
