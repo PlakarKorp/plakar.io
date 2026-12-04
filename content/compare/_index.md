@@ -127,7 +127,8 @@ matrix_note:
   connectors (Windows VSS, SQL Server, Active Directory, VMware, Scaleway) are
   free in Plakar Community. Plakar Control Plane access control: 20 roles, 2FA
   you can enforce per organization, an audit log, webhooks to your SIEM, legal
-  hold and data residency. It has no single sign-on yet. Each comparison page
+  hold and data residency. Single sign-on works with OpenID Connect providers,
+  not SAML yet. Each comparison page
   explains every cell and lists its sources."
 questions_title: "Six questions to ask any backup vendor"
 questions_intro:
@@ -236,8 +237,8 @@ faq:
       open source Plakar can restore without any licence. Policies can be
       managed from Terraform, Ansible or Kubernetes. The suites cover more
       workloads today, including Hyper-V, Nutanix AHV, Microsoft 365 mailboxes
-      and Salesforce, and add ransomware detection and single sign-on, which
-      Plakar does not have yet."
+      and Salesforce, and add ransomware detection and SAML single sign-on,
+      which Plakar does not have yet."
   - q: "How is Plakar different from restic, Borg and Kopia?"
     a:
       "All four encrypt on the client and deduplicate. Plakar adds native
@@ -248,7 +249,7 @@ faq:
   - q: "When is Plakar not the right choice?"
     a:
       "When you need Hyper-V, Nutanix AHV, Oracle, SAP HANA, Microsoft 365
-      mailboxes, SharePoint or Salesforce backup, tape, single sign-on or
+      mailboxes, SharePoint or Salesforce backup, tape, SAML single sign-on or
       built-in ransomware detection today. In those cases an enterprise suite
       covers more. Microsoft 365 support is coming soon."
   - q: "How do you keep these comparisons accurate?"
