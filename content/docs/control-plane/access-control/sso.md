@@ -179,12 +179,6 @@ URI of every address. The provider then issues a client id and a client secret.
 
 {{< children page="/docs/control-plane/guides/single-sign-on" description="true" >}}
 
-### Google
-
-In the Google Cloud console, create an OAuth client ID of the type **Web
-application**, and add the redirect URI to its authorized redirect URIs. Use
-`https://accounts.google.com` as the issuer.
-
 ### Okta
 
 In the Okta admin console, create an OIDC app integration of the type **Web
