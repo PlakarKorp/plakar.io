@@ -148,8 +148,8 @@ table:
           {
             status: "partial",
             note:
-              "Org-scoped RBAC with 20 roles, enforceable TOTP 2FA, audit log,
-              webhooks to SIEM. No SSO or SAML yet.",
+              "Org-scoped RBAC with 20 roles, enforceable TOTP 2FA, OIDC single
+              sign-on, audit log, webhooks to SIEM. No SAML yet.",
           }
         competitor:
           {
@@ -418,8 +418,8 @@ sections:
       are mature."
     plakar_text:
       "Control Plane verifies snapshots with scheduled check tasks but does not
-      boot them in a clean room. There is no anomaly detection, no SSO and no
-      ISO or SOC certification yet. Hyper-V, Nutanix, Oracle, SAP and tape are
+      boot them in a clean room. There is no anomaly detection, no SAML single
+      sign-on and no ISO or SOC certification yet. Hyper-V, Nutanix, Oracle, SAP and tape are
       not covered, and Microsoft 365 is coming soon. If those are must-haves,
       Commvault is the safer choice today."
 choose_competitor:

@@ -164,8 +164,8 @@ table:
           {
             status: "partial",
             note:
-              "Org-scoped RBAC with 20 roles, enforceable TOTP 2FA, audit log,
-              webhooks to SIEM. No SSO or SAML yet.",
+              "Org-scoped RBAC with 20 roles, enforceable TOTP 2FA, OIDC single
+              sign-on, audit log, webhooks to SIEM. No SAML yet.",
           }
         competitor:
           {
@@ -452,8 +452,8 @@ sections:
       coverage Plakar does not."
     plakar_text:
       "Control Plane verifies snapshots with scheduled check tasks but does not
-      run recovery drills. There is no anomaly detection, no SSO and no
-      published ISO or SOC certification yet. Deduplication is per store.
+      run recovery drills. There is no anomaly detection, no SAML single sign-on
+      and no published ISO or SOC certification yet. Deduplication is per store.
       Hyper-V, Nutanix, Oracle, SAP, Db2 and SaaS applications are not covered.
       If those are must-haves, Rubrik is the safer choice today."
 choose_competitor:

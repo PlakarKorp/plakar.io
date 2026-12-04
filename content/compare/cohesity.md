@@ -149,8 +149,8 @@ table:
           {
             status: "partial",
             note:
-              "Org-scoped RBAC with 20 roles, enforceable TOTP 2FA, audit log,
-              webhooks to SIEM. No SSO or SAML yet.",
+              "Org-scoped RBAC with 20 roles, enforceable TOTP 2FA, OIDC single
+              sign-on, audit log, webhooks to SIEM. No SAML yet.",
           }
         competitor:
           {
@@ -420,8 +420,8 @@ sections:
       Kubernetes operator with OpenShift Virtualization (KubeVirt) VMs."
     plakar_text:
       "Control Plane deduplicates within a store, not across stores. There is no
-      anomaly detection, no clean room, no SSO and no ISO or SOC certification
-      yet. Oracle, SAP HANA, Hyper-V, Nutanix AHV and tape are not covered, and
+      anomaly detection, no clean room, no SAML single sign-on and no ISO or SOC
+      certification yet. Oracle, SAP HANA, Hyper-V, Nutanix AHV and tape are not covered, and
       Microsoft 365 is coming soon. If those are must-haves, Cohesity is the
       safer choice today."
 choose_competitor:
