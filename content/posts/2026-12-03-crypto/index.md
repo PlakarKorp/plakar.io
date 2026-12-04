@@ -177,8 +177,8 @@ The purpose of this audit is not simply to establish whether our cryptography is
 still secure today (it is), but to reassess whether the choices we made in the
 past remain the best ones for protecting data over the coming decades.
 
-The [audit results](/posts/2025-02-28/audit-of-plakar-cryptography/) will be
-published on this blog, as we did with our previous audit.
+The audit results will be published on this blog, as we did with
+[our previous audit](/posts/2025-02-28/audit-of-plakar-cryptography/).
 
 We have a few cryptography-related R&D topics in our roadmap for 2027, they will
 also be reviewed by the cryptographer in view of the recent publications as they
