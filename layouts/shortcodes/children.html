@@ -1,7 +1,9 @@
 {{- $style := .Get "style" | default "" }}
 {{- $showhidden := .Get "showhidden" | default false }}
 {{- $withDescription := eq (.Get "description") "true" }}
-{{- $pages := .Page.Pages }}
+{{- $source := .Page }}
+{{- with .Get "page" }}{{ $source = site.GetPage . }}{{ end }}
+{{- $pages := $source.Pages }}
 
 {{- if not $showhidden }}
   {{- $pages = where $pages "Params.hidden" "ne" true }}
