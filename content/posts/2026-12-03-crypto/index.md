@@ -139,12 +139,15 @@ solution, we rely on asymmetric cryptography in several areas of our ecosystem,
 including TLS communications, software and integration signing, licensing and
 authentication.
 
-These are the areas where we are currently focusing our efforts. Our objective
-is to strengthen the security of the entire Plakar ecosystem without
-**unnecessarily** disrupting existing deployments or requiring users to
-re-encrypt their backups because being paranoid and cautious is a thing but it
-should not lead to stupid decisions that affects every users out of generalized
-hysteria over rumors.
+These are the areas where we are currently focusing our efforts.
+
+Our objective is to strengthen the security of the entire Plakar ecosystem
+without **unnecessarily** disrupting existing deployments or requiring users to
+re-encrypt their backups.
+
+Being cautious is one thing, but caution should not lead to disproportionate
+decisions that impact all our users based on speculation rather than established
+facts.
 
 ## What are we doing about it?
 
