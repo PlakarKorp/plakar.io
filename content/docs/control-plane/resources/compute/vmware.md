@@ -4,7 +4,6 @@ date: "2026-07-17T00:00:00Z"
 weight: 2
 summary: "How to configure a VMware compute resource in Plakar Control Plane."
 aliases:
-  - /docs/control-plane/guides/vmware/
   - /docs/control-plane/guides/vmware/nbd-server-setup/
 ---
 

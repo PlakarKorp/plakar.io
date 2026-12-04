@@ -11,13 +11,20 @@ The standalone edge is currently built from source. The source code is available
 in the [PlakarKorp/plakar-edge](https://github.com/PlakarKorp/plakar-edge)
 repository.
 
-Build it with:
+Clone the repository, check out a release tag, and build it:
 
 ```sh
+$ git clone https://github.com/PlakarKorp/plakar-edge.git
+$ cd plakar-edge
+$ git checkout tags/<version>
 $ make
 # OR
 $ go build -o plakar-edge .
 ```
+
+Replace `<version>` with the latest tag from the
+[plakar-edge releases](https://github.com/PlakarKorp/plakar-edge/releases), such
+as `v1.1.8`.
 
 ## Enroll the edge
 

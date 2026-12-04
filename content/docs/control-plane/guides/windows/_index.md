@@ -1,7 +1,7 @@
 ---
 title: "Windows"
 date: "2026-07-28T00:00:00Z"
-weight: 8
+weight: 10
 summary:
   "Guides and tutorials for configuring Windows hosts for use with Plakar."
 ---
