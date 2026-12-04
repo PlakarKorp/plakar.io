@@ -4,6 +4,10 @@
 
 
 
+## [Recent advances in cryptanalysis: what it means for Plakar](https://www.plakar.io/posts/2026-12-03/recent-advances-in-cryptanalysis-what-it-means-for-plakar/index.md)
+
+
+
 ## [Backup for Freedom: OVHcloud Backup Center runs on Plakar](https://www.plakar.io/posts/2026-11-20/ovhcloud-backup-center-plakar/index.md)
 
 
