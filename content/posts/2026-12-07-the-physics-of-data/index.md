@@ -18,8 +18,6 @@ featured-scope:
 
 First, a big thank you to the Tech.Rocks team for organizing yet another fantastic event. Ten editions in, the Summit is still the place where French CTOs and engineering leaders come to talk shop.
 
-![The Plakar booth at Tech.Rocks Summit 2026, Théâtre de Paris](00-techrocks-booth.jpg)
-
 I gave a talk on the main stage at the Théâtre de Paris, and several of you asked for the slides. Slides without the voice-over are not worth much, so here is the voice-over in written form. We'll make sure to include the video once available.
 
 As you may know, I spent a good part of my career as CPTO of a large European e-commerce group called Veepee where make or buy, renegotiate or migrate questions were a key part of my role. That experience helped strengthen my convictions on the topic of sovereignty or what I prefer to call [strategic autonomy](/solutions/strategic-autonomy/).
