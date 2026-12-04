@@ -1,7 +1,7 @@
 ---
 title: "The physics of data: who controls your center of gravity?"
 slug: "the-physics-of-data"
-date: 2026-12-09T10:00:00+0100
+date: 2026-12-07T10:00:00+0100
 authors:
   - "jmangeard"
 summary:
