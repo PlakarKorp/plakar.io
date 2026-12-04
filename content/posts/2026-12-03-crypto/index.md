@@ -12,7 +12,6 @@ tags:
   - plakar
 featured-scope:
   - header
-draft: true
 ---
 
 Over the past few days, several announcements from AI research laboratories, government agencies and major technology companies have raised concerns about the future of modern cryptography.
