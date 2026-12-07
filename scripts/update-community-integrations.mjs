@@ -5,7 +5,8 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const HUB = "PlakarKorp/hub";
-const TIER = "community";
+// Tiers read in order. A name already listed from an earlier tier is skipped.
+const TIERS = ["community", "devel"];
 const OUTPUT = fileURLToPath(
   new URL("../data/community-integrations.json", import.meta.url),
 );
@@ -23,8 +24,8 @@ const CATEGORIES = {
 
 // Whether the dist holds a package of this version for at least one platform.
 // Recipes without one cannot be installed with `plakar pkg add`.
-const isBuilt = async (version, name, pkgVersion) => {
-  const res = await fetch(`${DIST}/${TIER}/${version}/${name}/`);
+const isBuilt = async (tier, version, name, pkgVersion) => {
+  const res = await fetch(`${DIST}/${tier}/${version}/${name}/`);
   if (res.status === 404) return false;
   if (!res.ok)
     throw new Error(`failed to check package ${name}: HTTP ${res.status}`);
@@ -34,9 +35,10 @@ const isBuilt = async (version, name, pkgVersion) => {
 const gh = (path) =>
   JSON.parse(execFileSync("gh", ["api", path], { encoding: "utf8" }));
 
-const raw = (repo, path) => {
+const raw = (repo, path, ref) => {
   try {
-    const file = gh(`repos/${repo}/contents/${path}`);
+    const query = ref ? `?ref=${encodeURIComponent(ref)}` : "";
+    const file = gh(`repos/${repo}/contents/${path}${query}`);
     return Buffer.from(file.content, "base64").toString("utf8");
   } catch {
     return "";
@@ -66,54 +68,64 @@ const newest = (a, b) => {
   return 0;
 };
 
-const versions = gh(`repos/${HUB}/contents/${TIER}`)
-  .filter((e) => e.type === "dir")
-  .map((e) => e.name)
-  .sort(newest);
-const latest = versions.at(-1);
-if (!latest) throw new Error(`no ${TIER} recipes found in ${HUB}`);
-
-const recipes = gh(`repos/${HUB}/contents/${TIER}/${latest}`).filter(
-  (e) => e.type === "dir",
-);
-
 const integrations = [];
-for (const { name } of recipes) {
-  const path = `${TIER}/${latest}/${name}/recipe.yaml`;
-  const recipe = raw(HUB, path);
-  if (!recipe) throw new Error(`failed to read recipe ${path} from ${HUB}`);
-  const maintainer = field(recipe, "maintainer");
-  if (!maintainer || SKIP_MAINTAINERS.includes(maintainer)) continue;
+for (const tier of TIERS) {
+  const versions = gh(`repos/${HUB}/contents/${tier}`)
+    .filter((e) => e.type === "dir")
+    .map((e) => e.name)
+    .sort(newest);
+  const latest = versions.at(-1);
+  if (!latest) throw new Error(`no ${tier} recipes found in ${HUB}`);
 
-  const version = field(recipe, "version");
-  if (!(await isBuilt(latest, name, version))) {
-    console.log(`${name}: no package built for ${version}, skipped`);
-    continue;
+  const recipes = gh(`repos/${HUB}/contents/${tier}/${latest}`).filter(
+    (e) => e.type === "dir",
+  );
+
+  for (const { name } of recipes) {
+    if (integrations.some((i) => i.name === name)) continue;
+    const path = `${tier}/${latest}/${name}/recipe.yaml`;
+    const recipe = raw(HUB, path);
+    if (!recipe) throw new Error(`failed to read recipe ${path} from ${HUB}`);
+    const maintainer = field(recipe, "maintainer");
+    if (!maintainer || SKIP_MAINTAINERS.includes(maintainer)) continue;
+
+    // In a monorepo, the version is a tag prefixed with the integration name,
+    // and the integration lives in a directory of that name at the tag.
+    const tag = field(recipe, "version");
+    const monorepo = tag.startsWith(`${name}/`);
+    const version = monorepo ? tag.slice(name.length + 1) : tag;
+    if (!(await isBuilt(tier, latest, name, version))) {
+      console.log(`${name}: no package built for ${version}, skipped`);
+      continue;
+    }
+
+    const repoUrl = field(recipe, "repository");
+    const repo = repoUrl.replace(/^https:\/\/github\.com\//, "");
+    const manifest = monorepo
+      ? raw(repo, `${name}/manifest.yaml`, tag)
+      : raw(repo, "manifest.yaml");
+    const repository = monorepo ? `${repoUrl}/tree/${tag}/${name}` : repoUrl;
+    const info = gh(`repos/${repo}`);
+    const [commit] = gh(`repos/${HUB}/commits?path=${path}&per_page=1`);
+
+    integrations.push({
+      name,
+      title: field(manifest, "display_name") || name,
+      description: field(manifest, "description") || info.description || "",
+      version,
+      repository,
+      maintainer,
+      categories: [
+        ...new Set(
+          connectorTypes(manifest)
+            .map((t) => CATEGORIES[t])
+            .filter(Boolean),
+        ),
+      ],
+      date: commit?.commit?.committer?.date || "",
+    });
+    console.log(`${name} (${maintainer}, ${tier})`);
   }
-
-  const repository = field(recipe, "repository");
-  const repo = repository.replace(/^https:\/\/github\.com\//, "");
-  const manifest = raw(repo, "manifest.yaml");
-  const info = gh(`repos/${repo}`);
-  const [commit] = gh(`repos/${HUB}/commits?path=${path}&per_page=1`);
-
-  integrations.push({
-    name,
-    title: field(manifest, "display_name") || name,
-    description: field(manifest, "description") || info.description || "",
-    version,
-    repository,
-    maintainer,
-    categories: [
-      ...new Set(
-        connectorTypes(manifest)
-          .map((t) => CATEGORIES[t])
-          .filter(Boolean),
-      ),
-    ],
-    date: commit?.commit?.committer?.date || "",
-  });
-  console.log(`${name} (${maintainer})`);
 }
 
 integrations.sort((a, b) => a.name.localeCompare(b.name));

@@ -1,5 +1,75 @@
 [
   {
+    "name": "android",
+    "title": "Android (USB)",
+    "description": "Back up and restore the shared storage of Android phones and tablets over USB debugging (adb).",
+    "version": "v1.1.0-rc.1",
+    "repository": "https://github.com/poolpOrg/plakar-integrations/tree/android/v1.1.0-rc.1/android",
+    "maintainer": "poolpOrg",
+    "categories": ["source", "destination"],
+    "date": "2026-11-13T13:38:13Z"
+  },
+  {
+    "name": "flipper",
+    "title": "Flipper Zero",
+    "description": "Back up, restore and store klosets on a Flipper Zero over its USB RPC.",
+    "version": "v1.1.0-rc.1",
+    "repository": "https://github.com/poolpOrg/plakar-integrations/tree/flipper/v1.1.0-rc.1/flipper",
+    "maintainer": "poolpOrg",
+    "categories": ["source", "destination", "storage"],
+    "date": "2026-11-16T11:48:41Z"
+  },
+  {
+    "name": "homeassistant",
+    "title": "Home Assistant",
+    "description": "Back up and restore a Home Assistant instance through its backup API.",
+    "version": "v1.1.0-rc.1",
+    "repository": "https://github.com/poolpOrg/plakar-integrations/tree/homeassistant/v1.1.0-rc.1/homeassistant",
+    "maintainer": "poolpOrg",
+    "categories": ["source", "destination"],
+    "date": "2026-11-13T13:38:13Z"
+  },
+  {
+    "name": "iphone",
+    "title": "iPhone and iPad",
+    "description": "Back up and restore iPhones and iPads over USB through Apple's backup service, using libimobiledevice.",
+    "version": "v1.1.0-rc.1",
+    "repository": "https://github.com/poolpOrg/plakar-integrations/tree/iphone/v1.1.0-rc.1/iphone",
+    "maintainer": "poolpOrg",
+    "categories": ["source", "destination"],
+    "date": "2026-11-13T13:38:13Z"
+  },
+  {
+    "name": "minecraft",
+    "title": "Minecraft Server",
+    "description": "Back up and restore a Minecraft server, pausing world saves over RCON while the backup runs.",
+    "version": "v1.1.0-rc.1",
+    "repository": "https://github.com/poolpOrg/plakar-integrations/tree/minecraft/v1.1.0-rc.1/minecraft",
+    "maintainer": "poolpOrg",
+    "categories": ["source", "destination"],
+    "date": "2026-11-13T13:38:13Z"
+  },
+  {
+    "name": "n8n",
+    "title": "n8n",
+    "description": "Backup and restore of an n8n instance through its public REST API — workflows, tags, variables, projects, users and optionally executions.",
+    "version": "v1.1.0-rc.1",
+    "repository": "https://github.com/poolpOrg/plakar-integrations/tree/n8n/v1.1.0-rc.1/n8n",
+    "maintainer": "poolpOrg",
+    "categories": ["source", "destination"],
+    "date": "2026-11-13T13:27:21Z"
+  },
+  {
+    "name": "nextcloud",
+    "title": "Nextcloud",
+    "description": "backup and restore the files of a Nextcloud user, with its trash bin and file versions",
+    "version": "v1.1.0-rc.1",
+    "repository": "https://github.com/poolpOrg/plakar-integrations/tree/nextcloud/v1.1.0-rc.1/nextcloud",
+    "maintainer": "poolpOrg",
+    "categories": ["source", "destination"],
+    "date": "2026-11-13T13:38:13Z"
+  },
+  {
     "name": "pcloud",
     "title": "pCloud",
     "description": "Integration providing storage, import, and export capabilities to and from pCloud (US and EU regions).",
