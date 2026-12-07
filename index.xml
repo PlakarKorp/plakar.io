@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 22:42:09 +0100</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 07 Dec 2026 22:44:29 +0100</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Microsoft Entra ID</title>
@@ -786,6 +786,16 @@
       
       <guid>https://www.plakar.io/docs/control-plane/backup-and-restore/restore/</guid>
       <description>Restore a whole restore point, or a single file or folder from it.</description>
+      
+    </item>
+    
+    <item>
+      <title>Managing OpenStack Application Credentials</title>
+      <link>https://www.plakar.io/docs/control-plane/guides/ovhcloud/openstack-application-credentials/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/guides/ovhcloud/openstack-application-credentials/</guid>
+      <description>How to create an OpenStack application credential on OVHcloud Public Cloud for the OpenStack Compute and Block Storage apps.</description>
       
     </item>
     
@@ -4360,6 +4370,26 @@
     </item>
     
     <item>
+      <title>OVHcloud</title>
+      <link>https://www.plakar.io/docs/community/main/integrations/ovhcloud/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/community/main/integrations/ovhcloud/</guid>
+      <description>Back up and restore OVHcloud Public Cloud instances and Block Storage volumes with the OpenStack integration.</description>
+      
+    </item>
+    
+    <item>
+      <title>OVHcloud</title>
+      <link>https://www.plakar.io/docs/community/v1.1.0/integrations/ovhcloud/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/ovhcloud/</guid>
+      <description>Back up and restore OVHcloud Public Cloud instances and Block Storage volumes with the OpenStack integration.</description>
+      
+    </item>
+    
+    <item>
       <title>HashiCorp Vault</title>
       <link>https://www.plakar.io/docs/community/main/integrations/vault/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
@@ -4870,6 +4900,16 @@
     </item>
     
     <item>
+      <title>OVHcloud v1.1.0-beta.9</title>
+      <link></link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Moves to version 1.1.5 of the Plakar integration SDK.</description>
+      
+    </item>
+    
+    <item>
       <title>Scaleway v1.1.14</title>
       <link></link>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
@@ -5066,6 +5106,16 @@
       
       <guid></guid>
       <description>Fixes volume backups on Cinder 2025.1 and older, and adds endpoint attributes to the inventory.</description>
+      
+    </item>
+    
+    <item>
+      <title>OVHcloud v1.1.0-beta.8</title>
+      <link></link>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Removes the instance and block storage connectors in favour of the OpenStack integration, and fixes the Secret Manager connection test.</description>
       
     </item>
     

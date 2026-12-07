@@ -72,7 +72,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-10-21T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-07T22:42:09+01:00">
+    <meta property="article:modified_time" content="2026-12-07T22:44:29+01:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -239,12 +239,12 @@
     "dateCreated": "2026-10-21T00:00:00\u002b00:00",
     "datePublished": "2026-10-21T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-07T22:42:09\u002b01:00",
+    "dateModified": "2026-12-07T22:44:29\u002b01:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/control-plane/resources/block-storage/openstack/",
-    "wordCount":  893 
+    "wordCount":  919 
   }]
   </script>
 
@@ -4218,6 +4218,8 @@
   
     
   
+    
+  
   
 
   
@@ -4231,6 +4233,15 @@
          class="block px-2 py-1.5 rounded-lg text-neutral-600 hover:text-primary-500 hover:bg-neutral-100
          ">
         Managing API Applications and Credentials
+      </a>
+    
+  
+    
+    
+      <a href="/docs/control-plane/guides/ovhcloud/openstack-application-credentials/"
+         class="block px-2 py-1.5 rounded-lg text-neutral-600 hover:text-primary-500 hover:bg-neutral-100
+         ">
+        Managing OpenStack Application Credentials
       </a>
     
   
@@ -9082,6 +9093,8 @@
   
     
   
+    
+  
   
 
   
@@ -9095,6 +9108,15 @@
          class="block px-2 py-1.5 rounded-lg text-neutral-600 hover:text-primary-500 hover:bg-neutral-100
          ">
         Managing API Applications and Credentials
+      </a>
+    
+  
+    
+    
+      <a href="/docs/control-plane/guides/ovhcloud/openstack-application-credentials/"
+         class="block px-2 py-1.5 rounded-lg text-neutral-600 hover:text-primary-500 hover:bg-neutral-100
+         ">
+        Managing OpenStack Application Credentials
       </a>
     
   
@@ -10593,7 +10615,10 @@ Plane, one of <code>auto</code>, <code>attach</code> or <code>glance</code>. Def
 volumes in the project, so the credentials need the <code>reader</code> and <code>member</code> roles
 on it. See
 <a href="../../../guides/openstack/users-and-application-credentials" >Managing Users and Application Credentials</a>
-for how to create a user and an application credential with those roles.</p>
+for how to create a user and an application credential with those roles. On
+OVHcloud Public Cloud, you assign OVHcloud roles to the user instead, and they
+grant it the OpenStack roles it needs. See
+<a href="../../../guides/ovhcloud/openstack-application-credentials" >Managing OpenStack Application Credentials</a>.</p>
 <p>Role names depend on how the OpenStack cloud is configured. The <code>reader</code> and
 <code>member</code> roles are default Keystone roles, but some providers define their own.
 Consult the documentation of the provider for the equivalent roles.</p>

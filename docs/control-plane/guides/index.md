@@ -46,6 +46,7 @@ tutorials related to Plakar and supported platforms.
 ## [OVHcloud](https://www.plakar.io/docs/control-plane/guides/ovhcloud/index.md)
 
 - [Managing API Applications and Credentials](https://www.plakar.io/docs/control-plane/guides/ovhcloud/api-keys/index.md): How to generate OVHcloud API credentials for use with Plakar Control Plane.
+- [Managing OpenStack Application Credentials](https://www.plakar.io/docs/control-plane/guides/ovhcloud/openstack-application-credentials/index.md): How to create an OpenStack application credential on OVHcloud Public Cloud for the OpenStack Compute and Block Storage apps.
 
 
 ## [OpenStack](https://www.plakar.io/docs/control-plane/guides/openstack/index.md)

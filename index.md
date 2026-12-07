@@ -178,6 +178,7 @@
 - [Notion](https://www.plakar.io/changelog/notion/index.md)
 - [HashiCorp Vault](https://www.plakar.io/changelog/vault/index.md)
 - [NFS](https://www.plakar.io/changelog/nfs/index.md)
+- [OVHcloud](https://www.plakar.io/changelog/ovhcloud/index.md)
 - [MongoDB](https://www.plakar.io/changelog/mongodb/index.md)
 - [SMB](https://www.plakar.io/changelog/smb/index.md)
 - [OpenShift](https://www.plakar.io/changelog/openshift/index.md)

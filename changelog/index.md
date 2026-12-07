@@ -44,6 +44,12 @@
 - [NFS v1.1.3](index.md): Replaces existing files on restore and keeps directories created by a restore private.
 
 
+## [OVHcloud](https://www.plakar.io/changelog/ovhcloud/index.md)
+
+- [OVHcloud v1.1.0-beta.9](index.md): Moves to version 1.1.5 of the Plakar integration SDK.
+- [OVHcloud v1.1.0-beta.8](index.md): Removes the instance and block storage connectors in favour of the OpenStack integration, and fixes the Secret Manager connection test.
+
+
 ## [MongoDB](https://www.plakar.io/changelog/mongodb/index.md)
 
 - [MongoDB v1.1.2](index.md): Backs up a single database, sets the authentication database, and fixes backups and restores that failed with an empty error.

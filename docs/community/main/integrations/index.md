@@ -170,6 +170,10 @@ Below is a list of links to the documentation for each supported integration.
 
 
 
+## [OVHcloud](https://www.plakar.io/docs/community/main/integrations/ovhcloud/index.md)
+
+
+
 ## [HashiCorp Vault](https://www.plakar.io/docs/community/main/integrations/vault/index.md)
 
 
