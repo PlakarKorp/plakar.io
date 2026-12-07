@@ -2,27 +2,27 @@
 title: "Plakar vs rclone"
 slug: "rclone"
 description:
-  "Plakar vs rclone 1.75.2: rclone syncs files to 59 storage backends. Plakar
+  "Plakar vs rclone 1.76.0: rclone syncs files to 61 storage backends. Plakar
   adds snapshots, deduplication, retention and audited encryption on top. Dated
   facts."
 summary:
-  "rclone syncs files across 59 backends, while Plakar adds snapshots,
+  "rclone syncs files across 61 backends, while Plakar adds snapshots,
   deduplication, retention and encryption on by default."
 track: "oss"
 plakar_product: "Plakar"
 plakar_version: "Plakar 1.1.8"
 competitor: "rclone"
 competitor_short: "rclone"
-competitor_version: "1.75.2"
-verified: "2026-10-23"
+competitor_version: "1.76.0"
+verified: "2026-12-07"
 secondary_cta_label: "Install Plakar"
 secondary_cta_url: "/download/"
 verdict:
-  "rclone is the best tool for moving files between 59 storage backends, and it
+  "rclone is the best tool for moving files between 61 storage backends, and it
   stores plain files, which is a feature. It is not a snapshot backup tool: no
   snapshots, no deduplication, no retention. Plakar adds those, plus encryption
-  on by default and application-aware sources, and it can use your rclone
-  remotes as storage. Pick rclone to mirror or migrate files. Pick Plakar when
+  on by default and application-aware sources, and its rclone connector can
+  use supported remotes as storage. Pick rclone to mirror or migrate files. Pick Plakar when
   you need to restore what a file looked like on a given date."
 highlights:
   - title: "Snapshots, deduplication and retention on top of sync"
@@ -40,9 +40,11 @@ highlights:
       default, with cryptography audited independently in 2025."
   - title: "rclone under Plakar, not instead of it"
     text:
-      "Plakar has an rclone connector. Any rclone remote can be a backup source,
-      a storage backend for a Kloset store, or a restore destination. You keep
-      rclone's reach and add a real backup history."
+      "Plakar has a connector that embeds rclone. Its eight supported providers
+      (Google Drive, Google Photos, OneDrive, Dropbox, OpenDrive, Proton Drive,
+      Koofr and iCloud Drive) can be a backup source, the storage for a Kloset
+      store, or a restore destination. You keep your remotes and add a real
+      backup history."
 table:
   - section: "Architecture and licensing"
     rows:
@@ -90,8 +92,9 @@ table:
           {
             status: "no",
             note:
-              "No snapshots. sync keeps displaced files in a side folder with
-              --backup-dir, or you rely on bucket versioning.",
+              "No snapshots. --backup-dir keeps displaced files, --copy-dest
+              builds dated full copies, and S3 or B2 versioning shows a bucket
+              at a past time, one object at a time.",
           }
   - section: "Storage engine and security"
     rows:
@@ -123,8 +126,8 @@ table:
             status: "partial",
             note:
               "Optional crypt wrapper. File sizes, modtimes and directory
-              structure stay visible. Existing data cannot be re-keyed: a new
-              password means re-uploading everything.",
+              structure stay visible. The password is only lightly obscured in
+              rclone.conf unless config encryption is on.",
           }
       - capability: "Compression"
         plakar: { status: "yes", note: "LZ4 on every chunk, built in." }
@@ -132,8 +135,9 @@ table:
           {
             status: "partial",
             note:
-              "Experimental compress wrapper. Its own docs say things may break
-              and data may be lost.",
+              "Experimental compress wrapper: its own docs say things may break
+              and data may be lost. rclone archive create writes zip or tar
+              archives to a remote.",
           }
       - capability: "Immutability"
         plakar:
@@ -161,7 +165,10 @@ table:
         competitor:
           {
             status: "partial",
-            note: "rc API access is equivalent to shell access, per its docs.",
+            note:
+              "The rc API and GUI are off by default, bind to localhost and
+              require auth since 1.74. Docs equate rc access with shell access.
+              Releases are GPG-signed.",
           }
   - section: "Workloads and integrations"
     rows:
@@ -177,7 +184,7 @@ table:
           {
             status: "no",
             note:
-              "Files and objects only, from any of its 59 backends (local disks,
+              "Files and objects only, from any of its 61 backends (local disks,
               SMB, SFTP, cloud drives, buckets). No mailbox (IMAP) source. No
               VM, database or Kubernetes awareness.",
           }
@@ -194,8 +201,9 @@ table:
           {
             status: "no",
             note:
-              "Aborts with 'source file is being updated' unless you pass
-              --local-no-check-updated. No VSS integration.",
+              "Detects a file modified during transfer and fails that file,
+              unless you pass --local-no-check-updated. No VSS or snapshot
+              integration.",
           }
       - capability: "Kubernetes"
         plakar:
@@ -217,14 +225,15 @@ table:
           {
             status: "yes",
             note:
-              "S3 and compatibles, Azure Blob, GCS, SFTP, FTP, NFS, SMB, WebDAV,
-              OCI registry, plus any rclone remote.",
+              "Stores on local disk, S3 and compatibles, Azure Blob, GCS, SFTP,
+              an OCI registry and supported rclone remotes. FTP, NFS, SMB and
+              WebDAV are source and restore connectors only.",
           }
         competitor:
           {
             status: "yes",
             note:
-              "59 backend types, including S3 (more than 50 named providers),
+              "61 backend types, including S3 (more than 50 named providers),
               Azure, GCS, Swift, B2, SFTP, SMB, WebDAV and Storj. No direct tape
               support, only through an S3 tape gateway.",
           }
@@ -243,6 +252,21 @@ table:
             note:
               "The target is a copy of your files, unless you use the crypt or
               chunker wrappers, which need rclone to read back.",
+          }
+      - capability: "Two-way sync, live mount and serve"
+        plakar:
+          {
+            status: "no",
+            note:
+              "plakar mount exposes snapshots read-only. No two-way sync and no
+              protocol gateway.",
+          }
+        competitor:
+          {
+            status: "yes",
+            note:
+              "bisync, mount, and serve over HTTP, WebDAV, SFTP, FTP, NFS, S3,
+              DLNA and the restic REST protocol.",
           }
   - section: "Automation and restore"
     rows:
@@ -290,7 +314,7 @@ table:
             status: "partial",
             note:
               "Copy back the current tree. Older versions only from --backup-dir
-              folders or bucket versioning with --s3-version-at.",
+              folders or bucket versioning (--s3-version-at, --b2-version-at).",
           }
       - capability: "Restore anywhere"
         hint: "Restore a snapshot into a different kind of destination"
@@ -331,8 +355,9 @@ table:
           {
             status: "partial",
             note:
-              "rclone gui (beta, embedded since 1.74) drives transfers, mounts
-              and remotes. There is no backup history to browse.",
+              "rclone gui (embedded since 1.74, out of beta in 1.76) has a file
+              explorer and drives transfers, mounts and serves. There is no
+              backup history to browse.",
           }
 sections_intro:
   "rclone and Plakar solve different problems. These four points decide what you
@@ -363,8 +388,8 @@ sections:
       "rclone's crypt remote encrypts file content (XSalsa20-Poly1305) and file
       names (AES-256 EME) with a password you hold. Its docs list what it does
       not hide: file sizes, modification times, directory structure and whether
-      two files share a name. The password cannot be changed for existing data:
-      a new password means re-uploading everything. The compress remote is
+      two files share a name. Neither tool changes a password in place: rclone
+      re-uploads the data, Plakar syncs it into a new store. The compress remote is
       marked experimental, with a warning that things may break and data may be
       lost."
     plakar_text:
@@ -379,32 +404,33 @@ sections:
       - "Deduplication means the same chunk is stored once across a whole store"
   - heading: "Use rclone under Plakar"
     competitor_text:
-      "rclone's real strength in backup is reach. It speaks to 59 backend types
+      "rclone's real strength in backup is reach. It speaks to 61 backend types
       from one binary, with published support tiers. The S3 backend alone lists
       more than 50 named providers. That is why restic and kopia use it as a
       transport. If a provider is not on Plakar's native list, rclone probably
       reaches it."
     plakar_text:
-      "Plakar ships an rclone connector. Any configured rclone remote can be a
-      backup source (back up a Google Drive or Proton Drive account), a storage
-      backend for a Kloset store, or a restore destination. You keep your
+      "Plakar ships a connector that embeds rclone. A configured remote for one
+      of its eight supported providers can be a backup source (back up a Google
+      Drive or OneDrive account), the storage for a Kloset store, or a restore
+      destination. Other remotes are not listed as supported. You keep your
       rclone.conf and add snapshots, deduplication, encryption and retention on
       top."
     bullets:
       - "Connector page: /integrations/rclone/"
       - "Source, storage and destination roles use the same remote"
       - "Native Plakar connectors exist for S3, Azure, GCS, SFTP, NFS, SMB and
-        WebDAV without rclone"
+        WebDAV without rclone (NFS, SMB and WebDAV as source and restore only)"
   - heading: "Where rclone is ahead today"
     competitor_text:
-      "rclone reaches 59 backends. The target holds plain files that any client
+      "rclone reaches 61 backends. The target holds plain files that any client
       can read, which is the strongest exit path there is. rclone mount (a live
       remote as a drive), serve (http, webdav, sftp, s3, restic and more) and
-      bisync have no equivalent in plakar. The project has 60,000 GitHub stars,
+      bisync have no equivalent in plakar. The project has more than 61,000 GitHub stars,
       more than a thousand contributors, a full-time maintainer and monthly
       patch releases. Its docs label experimental features honestly."
     plakar_text:
-      "Plakar's community is far smaller (about 2,100 stars), there is no
+      "Plakar's community is far smaller (about 2,500 stars), there is no
       third-party reader for the Kloset format, five connectors are closed
       binaries, and there is no built-in scheduler. Plakar does not do two-way
       sync or serve a remote over another protocol. If you need to mirror or
@@ -431,13 +457,16 @@ choose_plakar:
 faq:
   - q: "Is rclone a backup tool?"
     a:
-      "rclone describes itself as rsync for cloud storage. It copies, syncs,
-      moves and mounts files. It has no snapshots, no deduplication and no
-      retention policy. Its backup story is sync with --backup-dir or bucket
-      versioning. That keeps displaced files, not point-in-time snapshots."
+      "rclone describes itself as rsync for cloud storage, and rclone.org lists
+      backup among its uses. It copies, syncs, moves and mounts files. It has
+      no snapshots, no deduplication and no retention policy. Its backup story
+      is sync with --backup-dir, dated copies with --copy-dest, or bucket
+      versioning. That keeps files, not point-in-time snapshots."
   - q: "Can Plakar use my rclone remotes?"
     a:
-      "Yes. Plakar has an rclone connector. A remote can be a backup source, the
+      "Yes, for the eight providers its rclone connector supports (Google
+      Drive, Google Photos, OneDrive, Dropbox, OpenDrive, Proton Drive, Koofr
+      and iCloud Drive). Such a remote can be a backup source, the
       storage backend for a Kloset store, or a restore destination."
   - q: "Does rclone deduplicate?"
     a:
@@ -450,13 +479,12 @@ faq:
       "It encrypts content and names with a password you hold, which is good.
       Its docs list what stays visible: file sizes, modification times,
       directory structure and name equality. The password is stored lightly
-      obscured in rclone.conf unless you enable config encryption, and it cannot
-      be changed for existing data without re-uploading everything. Plakar hides
-      all of that by default."
+      obscured in rclone.conf unless you enable config encryption. Plakar hides
+      names, sizes and structure by default."
   - q: "What does Plakar not do that rclone does?"
     a:
       "Two-way sync (bisync), mounting a remote as a drive, serving a remote
-      over http, webdav, sftp or s3, and reaching 59 backends natively. Plakar
+      over http, webdav, sftp or s3, and reaching 61 backends natively. Plakar
       has no built-in scheduler, a much smaller community and no third-party
       reader for its format. For the next step up when you need a control plane,
       Plakar Control Plane adds scheduling, roles and a fleet view on top of the
@@ -464,8 +492,8 @@ faq:
   - q: "How mature is Plakar compared with rclone?"
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May
-      2025, after an independent review of its cryptography in February 2025,
-      with nine stable releases between June and October 2026. rclone has a
+      2025, after an independent review of its cryptography in February 2025.
+      Version 1.1 followed in June 2026. rclone has a
       longer public track record and more users, and if that is your first
       criterion it is the safer pick today. Plakar's answer is that every
       snapshot can be verified without restoring, and both the code and the
@@ -511,8 +539,18 @@ sources:
     url: "https://github.com/wunderio/csi-rclone"
   - label: "rclone contributors"
     url: "https://rclone.org/authors/"
-  - label: "rclone donate page, full-time maintainer"
-    url: "https://rclone.org/donate/"
+  - label: "rclone sponsor page, full-time maintainer"
+    url: "https://rclone.org/sponsor/"
+  - label: "rclone changelog, v1.76.0"
+    url: "https://rclone.org/changelog/"
+  - label: "rclone serve"
+    url: "https://rclone.org/commands/rclone_serve/"
+  - label: "rclone docs, --copy-dest"
+    url: "https://rclone.org/docs/"
+  - label: "Plakar rclone connector, supported providers"
+    url: "https://github.com/PlakarKorp/integrations/tree/main/rclone"
+  - label: "Plakar, managing passphrases"
+    url: "https://www.plakar.io/docs/community/main/guides/managing-passphrases/"
   - label: "Kopia repositories, rclone support (experimental)"
     url: "https://kopia.io/docs/repositories/"
   - label: "restic, using rclone as a backend"

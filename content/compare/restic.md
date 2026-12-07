@@ -13,7 +13,7 @@ plakar_version: "Plakar 1.1.8"
 competitor: "restic"
 competitor_short: "restic"
 competitor_version: "0.20.0"
-verified: "2026-12-03"
+verified: "2026-12-07"
 secondary_cta_label: "Install Plakar"
 secondary_cta_url: "/download/"
 verdict:
@@ -34,8 +34,9 @@ highlights:
       PostgreSQL, MySQL, MongoDB, SQL Server, Windows VSS and cloud drives."
   - title: "Restore into any destination"
     text:
-      "A Plakar snapshot restores to any destination connector: a filesystem, an
-      S3 bucket, an SFTP server or another Kubernetes namespace. restic restores
+      "A Plakar snapshot restores through a different connector than its
+      source: a filesystem, an S3 bucket, an SFTP server or another Kubernetes
+      namespace. restic restores
       files to a local path, or dumps them as tar or zip."
   - title: "A UI and a check command built in"
     text:
@@ -52,9 +53,10 @@ table:
           {
             status: "yes",
             note:
-              "One Go binary for Linux, macOS, FreeBSD and Windows (Windows
-              since 1.1, no bare-metal image). Data goes from the client to the
-              storage backend. No agent.",
+              "One Go binary for Linux, macOS, FreeBSD and Windows (no
+              bare-metal image). Data goes from the client to the storage
+              backend. No agent. S3, SFTP and other connectors install as
+              separate packages.",
           }
         competitor:
           {
@@ -86,8 +88,9 @@ table:
           {
             status: "partial",
             note:
-              "plakar ui and plakar server work per store. Plakar Control Plane
-              is the next step up when you need a control plane.",
+              "plakar ui and plakar server work per store. A view across
+              machines needs Plakar Control Plane, a separate commercial
+              product with a free plan.",
           }
         competitor:
           {
@@ -137,6 +140,22 @@ table:
               with scrypt. Several keys per repository. Filippo Valsorda
               reviewed the design in 2017, in his words not an audit.",
           }
+      - capability: "Key management"
+        hint: "Changing a passphrase, several keys per repository"
+        plakar:
+          {
+            status: "partial",
+            note:
+              "One passphrase per store. Changing it means creating a new store
+              and syncing the snapshots into it.",
+          }
+        competitor:
+          {
+            status: "yes",
+            note:
+              "restic key add, remove and passwd. Several keys can open the same
+              repository.",
+          }
       - capability: "Immutability"
         plakar:
           {
@@ -149,8 +168,9 @@ table:
           {
             status: "partial",
             note:
-              "Append-only mode in rest-server, or bucket object lock. Docs warn
-              that a fake-snapshot attack can defeat --keep-last retention.",
+              "Append-only through rest-server or rclone serve restic. Docs warn
+              that fake snapshots can defeat count-based --keep-* rules, and
+              recommend --keep-within.",
           }
       - capability: "Access control and audit log"
         plakar:
@@ -196,7 +216,7 @@ table:
           {
             status: "yes",
             note:
-              "restic copy moves snapshots from one repository into another that
+              "restic copy copies snapshots from one repository into another that
               already exists. Initialize it with the same chunker parameters to
               keep deduplication.",
           }
@@ -245,8 +265,9 @@ table:
           {
             status: "no",
             note:
-              "Nothing native. Velero used restic as a data mover and has
-              replaced it with Kopia.",
+              "Nothing native. The third-party operators K8up and VolSync use
+              restic. Velero used it as a data mover and has replaced it with
+              Kopia.",
           }
       - capability: "Databases"
         plakar:
@@ -302,8 +323,8 @@ table:
             status: "yes",
             note:
               "Local disk, HTTP and ptar built in. S3 and compatibles, Azure
-              Blob, GCS, SFTP, FTP, NFS, SMB, WebDAV, OCI registry and rclone
-              are packages: a free login to install, or build from source.",
+              Blob, GCS, SFTP, OCI registry and rclone are packages: a free
+              login to install, or build from source.",
           }
         competitor:
           {
@@ -328,7 +349,8 @@ table:
             status: "no",
             note:
               "Docs say restic does not have a built-in way of scheduling
-              backups. Use cron, systemd or tools like Backrest.",
+              backups. They point to cron, systemd, Task Scheduler or
+              resticprofile.",
           }
       - capability: "Scripting and JSON output"
         plakar:
@@ -342,7 +364,7 @@ table:
           {
             status: "yes",
             note:
-              "--json on backup, check, diff, find, forget, ls, restore,
+              "--json on backup, check, diff, find, forget, ls, prune, restore,
               snapshots and stats. Documented exit codes.",
           }
       - capability: "Restore anywhere"
@@ -351,8 +373,9 @@ table:
           {
             status: "yes",
             note:
-              "Any snapshot restores to any destination connector: filesystem,
-              S3, SFTP, a Kubernetes namespace.",
+              "A snapshot restores through a different destination connector
+              than its source: a filesystem, S3, SFTP, another Kubernetes
+              namespace.",
           }
         competitor:
           {
@@ -414,10 +437,11 @@ table:
           }
         competitor:
           {
-            status: "partial",
+            status: "yes",
             note:
               "restic diff lists added, removed and changed paths with byte
-              totals. No line-level diff.",
+              totals, plus metadata changes with --metadata. No line-level diff
+              of file contents.",
           }
       - capability: "Built-in UI"
         plakar:
@@ -491,19 +515,20 @@ sections:
     bullets:
       - "plakar ui, plakar check, plakar mount and plakar diff are part of the
         main binary"
-      - "Each snapshot is self-contained, as in restic, so one damaged snapshot
-        does not break the next"
+      - "Neither tool chains incrementals: every snapshot is a full view of the
+        data. Snapshots share deduplicated chunks, which is why both ship a
+        check command"
       - "No built-in scheduler on either side: both rely on cron, systemd or
         Task Scheduler"
   - heading: "Where restic is ahead today"
     competitor_text:
-      "restic has about 37,700 GitHub stars and about 400 contributors. Its repository
+      "restic has about 37,800 GitHub stars and about 400 contributors. Its repository
       format is documented, and rustic, a separate project written in Rust,
       reads and writes the same repositories. That is a real exit path: two
       independent implementations of one format. Backrest gives restic users a
       web UI with scheduling. The docs are honest about limits, down to the
-      fake-snapshot attack on --keep-last. For plain file backups, restic is the
-      safe default."
+      fake-snapshot attack on count-based retention in append-only mode. For
+      plain file backups, restic is the safe default."
     plakar_text:
       "Plakar has about 2,500 stars and 46 contributors. Only the Plakar
       toolchain reads a Kloset store today. Five connectors are closed source,
@@ -528,8 +553,8 @@ choose_plakar:
     cluster, a bucket."
   - "You want a web UI to browse and restore without installing a second
     project."
-  - "You want encryption on by default with an independently reviewed
-    cryptography."
+  - "You want AES-256-GCM-SIV and Argon2id, with the cryptography reviewed
+    independently in 2025."
   - "You want to restore a database straight into a running server, or carry
     a backup offline as one encrypted file."
 faq:
@@ -542,8 +567,9 @@ faq:
   - q: "Can Plakar read a restic repository?"
     a:
       "No. The formats are different. To move, restore from restic to a
-      filesystem and back that up with plakar. Both tools keep the data
-      encrypted, so there is no plaintext copy on the storage side."
+      filesystem and back that up with plakar. That needs local space for the
+      restored files, and it carries over one snapshot at a time, so most
+      people keep the restic repository until its retention runs out."
   - q: "Does Plakar have a built-in scheduler?"
     a:
       "No, and restic does not either. Both document cron, systemd and Task
@@ -552,8 +578,9 @@ faq:
     a:
       "Plakar, the Kloset engine and the SDK are ISC licensed. Most connectors
       are open. Five connectors are closed source, free in Plakar Community:
-      Windows VSS, SQL Server, Active Directory, VMware and Scaleway. restic is
-      BSD-2-Clause with no closed parts."
+      Windows VSS, SQL Server, Active Directory, VMware and Scaleway. In 1.1.8
+      the web UI ships as a compiled build, and its source is on the main
+      branch of the repository. restic is BSD-2-Clause with no closed parts."
   - q: "How does encryption compare?"
     a:
       "Both encrypt on the client with keys derived from your password, and the
@@ -570,8 +597,8 @@ faq:
   - q: "How mature is Plakar compared with restic?"
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May
-      2025, after an independent review of its cryptography in February 2025,
-      with nine stable releases between June and October 2026. restic has a
+      2025, after an independent review of its cryptography in February 2025.
+      Version 1.1 followed in June 2026. restic has a
       longer public track record and more users, and if that is your first
       criterion it is the safer pick today. Plakar's answer is verifiability:
       plakar check verifies every snapshot without restoring, and the code is
@@ -603,6 +630,12 @@ sources:
     url: "https://restic.readthedocs.io/en/stable/045_working_with_repos.html#copying-snapshots-between-repositories"
   - label: "restic cryptography, Filippo Valsorda (2017)"
     url: "https://words.filippo.io/restic-cryptography/"
+  - label: "restic, managing repository keys"
+    url: "https://restic.readthedocs.io/en/stable/070_encryption.html"
+  - label: "Plakar, managing passphrases"
+    url: "https://www.plakar.io/docs/community/main/guides/managing-passphrases/"
+  - label: "K8up, Kubernetes backup operator based on restic"
+    url: "https://github.com/k8up-io/k8up"
   - label: "rustic, independent Rust implementation of the restic format"
     url: "https://github.com/rustic-rs/rustic"
   - label: "Backrest, third-party web UI and scheduler for restic"

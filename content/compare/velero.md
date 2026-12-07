@@ -268,8 +268,8 @@ table:
           {
             status: "yes",
             note:
-              "S3 and compatibles, Azure Blob, Google Cloud Storage, SFTP, FTP,
-              NFS, SMB, WebDAV, OCI registry, rclone, local disk.",
+              "S3 and compatibles, Azure Blob, Google Cloud Storage, SFTP, OCI
+              registry, supported rclone remotes, local disk.",
           }
         competitor:
           {
