@@ -24,7 +24,7 @@ I gave a talk on the main stage at the Théâtre de Paris, and several of you as
 
 As you may know, I spent a good part of my career as CPTO of a large European e-commerce group called Veepee where make or buy, renegotiate or migrate questions were a key part of my role. That experience helped strengthen my convictions on the topic of sovereignty or what I prefer to call [strategic autonomy](/solutions/strategic-autonomy/).
 
-Data is the heaviest dependency, not the only one. For the broader picture, read Philippe Ensarguet's essay [*Operate, Change, Leave*](https://philippe.ensarguet.fr/publications.html), published with Tech.Rocks as editorial partner. It is free, in English, and I had the pleasure of writing its preface.
+Strategic autonomy covers every dependency a company has: vendors, software, skills. For the broader picture, read Philippe Ensarguet's essay [*Operate, Change, Leave*](https://philippe.ensarguet.fr/publications.html), published with Tech.Rocks as editorial partner. It is free, in English, and I had the pleasure of writing its preface. This talk is about the heaviest dependency of all: data.
 
 ## Is your data really yours?
 
@@ -54,7 +54,7 @@ And it is not one company. In 1975, intangible assets were 17% of the S&P 500's 
 
 ## Law 2: mass attracts
 
-Dave McCrory called it "data gravity" back in 2010. Compute needs low latency and high throughput, so it moves toward the data, never the other way around. Apps, services, and now AI models all fall toward the mass, and the bigger it gets, the stronger the pull.
+Mass does not just sit there: it pulls. Dave McCrory called it "data gravity" back in 2010. Compute needs low latency and high throughput, so it moves toward the data, never the other way around. Apps, services, and now AI models all fall toward the mass, and the bigger it gets, the stronger the pull.
 
 We like to think we choose our tools. In practice, they fall toward our data.
 
@@ -82,7 +82,7 @@ A cost, you can budget. A duration, you suffer. And an exit you have never teste
 
 ## Law 6: whoever holds the mass sets the local laws
 
-[The renewal invoice multiplied by ten](/posts/2026-10-08/backing-up-vmware-with-plakar-oss/), overnight. A blog post that changes the license, and your architecture is non-compliant the next morning. An account frozen over a billing dispute or an injunction that was not even aimed at you.
+When you cannot leave, someone else writes the rules. [The renewal invoice multiplied by ten](/posts/2026-10-08/backing-up-vmware-with-plakar-oss/), overnight. A blog post that changes the license, and your architecture is non-compliant the next morning. An account frozen over a billing dispute or an injunction that was not even aimed at you.
 
 Here is the part I always tell CTOs to bring to their CFO. Twenty years ago, those costs were servers and licenses, sitting on the balance sheet and amortized. Today they are subscriptions and cloud bills, so every increase lands straight on EBITDA, the number your company is valued on. You have access, not ownership.
 
@@ -104,7 +104,7 @@ With a single copy, the barycenter sits inside your provider, and his laws apply
 
 ## The strongest pull is the one you do not feel
 
-Three situations everyone in the room recognized.
+Engineering around gravity sounds simple on a slide. In practice, the pull hides where you feel safe. Three traps everyone in the room recognized.
 
 **Managed databases.** The engine is open source, so you feel safe. But storage, replication and snapshots are not, and the exits are throttled. Put the exit in the contract, and run one full-scale export. For Postgres, [a portable dump you keep yourself](/posts/2026-07-17/portable-backups-for-managed-postgres-with-pgdump-and-plakar/) is a good start.
 
@@ -121,6 +121,6 @@ That is why I do not see the copy as insurance. It turns "we cannot leave" into 
 
 [One backup outside the provider](/posts/2026-08-12/independent-backup-reasons/), one restore a year, and you know your time to exit. This works for a ten-person company too. You pay for reversibility a little every month, instead of discovering its price the day the license changes.
 
-Open source helps, with one condition: an open engine and unthrottled access to the data. An open engine behind a throttled exit is just a nicer trap. That is also why I was so happy to see [OVHcloud Backup Center run on the open-source Plakar engine](/posts/2026-11-20/ovhcloud-backup-center-plakar/): the copy stays readable wherever it lives.
+Open source helps here, with one condition: an open engine and unthrottled access to the data. An open engine behind a throttled exit is just a nicer trap. That is also why I was so happy to see [OVHcloud Backup Center run on the open-source Plakar engine](/posts/2026-11-20/ovhcloud-backup-center-plakar/): the copy stays readable wherever it lives.
 
 Ownership of your data is not decreed in a contract. It is built as mass. Build yours.
