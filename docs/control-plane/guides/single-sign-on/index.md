@@ -22,4 +22,8 @@ provider for [single sign-on](../../access-control/sso).
 
 
 
+## [Keycloak](https://www.plakar.io/docs/control-plane/guides/single-sign-on/keycloak/index.md)
+
+
+
 

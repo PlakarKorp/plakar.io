@@ -171,16 +171,6 @@ URI of every address. The provider then issues a client id and a client secret.
 
 {{< children page="/docs/control-plane/guides/single-sign-on" description="true" >}}
 
-### Keycloak
-
-In the realm, create an OpenID Connect client with **Client authentication** on,
-and add the redirect URI to its **Valid redirect URIs**. The client secret is in
-its **Credentials** tab. The issuer is the URL of the realm, such as
-`https://keycloak.example.com/realms/example`.
-
-Keycloak reports for each user whether the email address is verified. Users
-whose email address is not marked as verified cannot sign in.
-
 ### Auth0
 
 In the Auth0 dashboard, create an application of the type **Regular Web

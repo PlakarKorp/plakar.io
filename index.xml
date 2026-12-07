@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 22:44:29 +0100</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 00:49:48 +0300</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Microsoft Entra ID</title>
@@ -26,6 +26,16 @@
       
       <guid>https://www.plakar.io/docs/control-plane/guides/vmware/virt-v2v-edge/</guid>
       <description>Prepare an Ubuntu VM on vSphere as an edge that converts VMware virtual machines with virt-v2v.</description>
+      
+    </item>
+    
+    <item>
+      <title>backup</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/backup/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/backup/</guid>
+      <description>Trigger a Plakar backup.</description>
       
     </item>
     
@@ -770,6 +780,16 @@
     </item>
     
     <item>
+      <title>check</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/check/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/check/</guid>
+      <description>Verify the integrity of Plakar snapshots.</description>
+      
+    </item>
+    
+    <item>
       <title>plakar_data_class</title>
       <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/data-class/</link>
       <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
@@ -1470,6 +1490,16 @@
     </item>
     
     <item>
+      <title>connector</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/connector/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/connector/</guid>
+      <description>Manage Plakar source and destination connectors.</description>
+      
+    </item>
+    
+    <item>
       <title>plakar_environment</title>
       <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/environment/</link>
       <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
@@ -1526,16 +1556,6 @@
       
       <guid>https://www.plakar.io/docs/control-plane/references/openapi/v1/bootstrap/</guid>
       <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Ansible Collection</title>
-      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/</link>
-      <pubDate>Wed, 23 Sep 2026 06:24:18 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/</guid>
-      <description>Option-by-option reference for every module in the plakarkorp.plakar Ansible collection.</description>
       
     </item>
     
@@ -1950,6 +1970,26 @@
     </item>
     
     <item>
+      <title>Keycloak</title>
+      <link>https://www.plakar.io/docs/control-plane/guides/single-sign-on/keycloak/</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/guides/single-sign-on/keycloak/</guid>
+      <description>Create an OpenID Connect client for Plakar Control Plane in a Keycloak realm, and add it as a single sign-on provider.</description>
+      
+    </item>
+    
+    <item>
+      <title>data_class</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/data-class/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/data-class/</guid>
+      <description>Manage the data classes of a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
       <title>plakar_grant</title>
       <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/grant/</link>
       <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
@@ -2290,12 +2330,32 @@
     </item>
     
     <item>
+      <title>environment</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/environment/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/environment/</guid>
+      <description>Manage the environments of a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
       <title>plakar_integration</title>
       <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/integration/</link>
       <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
       
       <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/integration/</guid>
       <description>Arguments and attributes of the plakar_integration resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>Managing Secrets</title>
+      <link>https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/secrets/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/secrets/</guid>
+      <description>Declaring secret providers, and taking store, connector and inventory credentials from them.</description>
       
     </item>
     
@@ -2600,12 +2660,32 @@
     </item>
     
     <item>
+      <title>grant</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/grant/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/grant/</guid>
+      <description>Manage role grants in a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
       <title>plakar_inventory</title>
       <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/inventory/</link>
       <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
       
       <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/inventory/</guid>
       <description>Arguments and attributes of the plakar_inventory resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>Integrations and Classification</title>
+      <link>https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/integrations-and-classification/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/integrations-and-classification/</guid>
+      <description>Installing integrations with the integration module, and declaring environments and data classes.</description>
       
     </item>
     
@@ -2860,6 +2940,26 @@
     </item>
     
     <item>
+      <title>Scheduling</title>
+      <link>https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/scheduling/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/scheduling/</guid>
+      <description>Declaring backup, check, sync and prune schedules with the schedule module.</description>
+      
+    </item>
+    
+    <item>
+      <title>integration</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/integration/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/integration/</guid>
+      <description>Install Plakar integrations from the catalog.</description>
+      
+    </item>
+    
+    <item>
       <title>plakar_inventory_resource</title>
       <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/inventory-resource/</link>
       <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
@@ -2966,6 +3066,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.0.6/guides/logging-in-to-plakar/</guid>
       <description>Log in to unlock optional features like pre-built package installation and alerting.</description>
+      
+    </item>
+    
+    <item>
+      <title>inventory</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory/</guid>
+      <description>Manage Plakar inventories.</description>
       
     </item>
     
@@ -3080,6 +3190,16 @@
     </item>
     
     <item>
+      <title>inventory_info</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-info/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-info/</guid>
+      <description>Read Plakar inventories and their resources.</description>
+      
+    </item>
+    
+    <item>
       <title>plakar_organization</title>
       <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/organization/</link>
       <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
@@ -3186,6 +3306,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/onedrive/</guid>
       <description>Back up and restore your OneDrive with Plakar, and host Kloset stores in OneDrive.</description>
+      
+    </item>
+    
+    <item>
+      <title>inventory_resource</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-resource/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-resource/</guid>
+      <description>Manage resources in a self-managed Plakar inventory.</description>
       
     </item>
     
@@ -3300,6 +3430,16 @@
     </item>
     
     <item>
+      <title>inventory_sync</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-sync/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-sync/</guid>
+      <description>Synchronize a Plakar inventory against its provider.</description>
+      
+    </item>
+    
+    <item>
       <title>plakar_schedule</title>
       <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/schedule/</link>
       <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
@@ -3400,6 +3540,16 @@
     </item>
     
     <item>
+      <title>job_info</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/job-info/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/job-info/</guid>
+      <description>Query Plakar job state.</description>
+      
+    </item>
+    
+    <item>
       <title>plakar_secret_provider</title>
       <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/secret-provider/</link>
       <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
@@ -3490,6 +3640,16 @@
     </item>
     
     <item>
+      <title>member</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/member/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/member/</guid>
+      <description>Manage the members of a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
       <title>plakar_store</title>
       <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/store/</link>
       <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
@@ -3560,6 +3720,16 @@
     </item>
     
     <item>
+      <title>organization</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/organization/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/organization/</guid>
+      <description>Manage Plakar organizations.</description>
+      
+    </item>
+    
+    <item>
       <title>Integrations</title>
       <link>https://www.plakar.io/docs/control-plane/references/openapi/v1/integrations/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3606,6 +3776,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/etcd/</guid>
       <description>Back up etcd clusters with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>organization_info</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/organization-info/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/organization-info/</guid>
+      <description>Read a Plakar organization, its members and its grants.</description>
       
     </item>
     
@@ -3660,6 +3840,16 @@
     </item>
     
     <item>
+      <title>prune</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/prune/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/prune/</guid>
+      <description>Prune snapshots from a Plakar store by retention rule.</description>
+      
+    </item>
+    
+    <item>
       <title>Filesystem</title>
       <link>https://www.plakar.io/docs/community/v1.0.6/integrations/fs/</link>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
@@ -3706,6 +3896,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/mysql/</guid>
       <description>Back up and restore MySQL and MariaDB databases with Plakar using logical dumps from mysqldump and mariadb-dump, including Google Cloud SQL.</description>
+      
+    </item>
+    
+    <item>
+      <title>restore</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/restore/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/restore/</guid>
+      <description>Trigger a Plakar restore.</description>
       
     </item>
     
@@ -3760,6 +3960,16 @@
     </item>
     
     <item>
+      <title>schedule</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/schedule/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/schedule/</guid>
+      <description>Manage scheduled Plakar tasks.</description>
+      
+    </item>
+    
+    <item>
       <title>Bundles</title>
       <link>https://www.plakar.io/docs/control-plane/references/openapi/v1/bundles/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3796,6 +4006,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/gcs/</guid>
       <description>Back up and restore Google Cloud Storage buckets with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>secret_provider</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/secret-provider/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/secret-provider/</guid>
+      <description>Manage Plakar secret providers.</description>
       
     </item>
     
@@ -3840,6 +4060,16 @@
     </item>
     
     <item>
+      <title>store</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/store/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/store/</guid>
+      <description>Manage Plakar stores.</description>
+      
+    </item>
+    
+    <item>
       <title>Environments</title>
       <link>https://www.plakar.io/docs/control-plane/references/openapi/v1/environments/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3876,6 +4106,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/webdav/</guid>
       <description>Back up and restore WebDAV remotes with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>sync</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/sync/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/sync/</guid>
+      <description>Sync snapshots between Plakar stores.</description>
       
     </item>
     
@@ -4417,6 +4657,16 @@
       <guid>https://www.plakar.io/posts/2026-12-03/recent-advances-in-cryptanalysis-what-it-means-for-plakar/</guid>
       <description>As a company building technology designed to protect data for years, decades and, in some cases, a century or more, we take these developments very seriously. With this article, we want to share our understanding of the current situation, explain what it means for Plakar and its users, and outline what we are doing about it.</description>
       <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://www.plakar.io/posts/2026-12-03/recent-advances-in-cryptanalysis-what-it-means-for-plakar/featured.jpeg" />
+    </item>
+    
+    <item>
+      <title>Ansible Collection v0.10.0</title>
+      <link></link>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds schedules, secret providers, integrations, environments and data classes, and supports Plakar Control Plane v0.19.0 and later.</description>
+      
     </item>
     
     <item>
@@ -5810,6 +6060,16 @@
     </item>
     
     <item>
+      <title>Ansible Collection v0.9.3</title>
+      <link></link>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>The store module no longer creates a store that nothing encrypts.</description>
+      
+    </item>
+    
+    <item>
       <title>Filesystem v1.1.8</title>
       <link></link>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
@@ -5877,6 +6137,16 @@
       <guid>https://www.plakar.io/posts/2026-09-08/agentless-vss-sql-server-backup/</guid>
       <description>VSS and SQL Server backups are now free for registered Plakar users: agentless over SSH, encrypted and deduplicated into an open, portable Kloset store. The connectors are closed source, built for Control Plane. Active Directory recovery is a Plakar Control Plane capability.</description>
       <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://www.plakar.io/posts/2026-09-08/agentless-vss-sql-server-backup/featured.png" />
+    </item>
+    
+    <item>
+      <title>Ansible Collection v0.9.1</title>
+      <link></link>
+      <pubDate>Tue, 08 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>First release of the plakarkorp.plakar collection.</description>
+      
     </item>
     
     <item>

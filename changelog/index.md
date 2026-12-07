@@ -27,6 +27,13 @@
 - [Terraform Provider v0.10.0](index.md): Adds organizations, members and grants.
 
 
+## [Ansible Collection](https://www.plakar.io/changelog/ansible-collection/index.md)
+
+- [Ansible Collection v0.10.0](index.md): Adds schedules, secret providers, integrations, environments and data classes, and supports Plakar Control Plane v0.19.0 and later.
+- [Ansible Collection v0.9.3](index.md): The store module no longer creates a store that nothing encrypts.
+- [Ansible Collection v0.9.1](index.md): First release of the plakarkorp.plakar collection.
+
+
 ## [Notion](https://www.plakar.io/changelog/notion/index.md)
 
 - [Notion v1.1.0](index.md): Rewrites the integration on Notion API version 2026-03-11, with files, comments and views, and restores as copies under a page.

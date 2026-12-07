@@ -35,6 +35,27 @@ of the documentation instead.
 
 ## [Ansible Collection](https://www.plakar.io/docs/control-plane/references/ansible-collection/index.md)
 
+- [backup](https://www.plakar.io/docs/control-plane/references/ansible-collection/backup/index.md): Trigger a Plakar backup.
+- [check](https://www.plakar.io/docs/control-plane/references/ansible-collection/check/index.md): Verify the integrity of Plakar snapshots.
+- [connector](https://www.plakar.io/docs/control-plane/references/ansible-collection/connector/index.md): Manage Plakar source and destination connectors.
+- [data_class](https://www.plakar.io/docs/control-plane/references/ansible-collection/data-class/index.md): Manage the data classes of a Plakar organization.
+- [environment](https://www.plakar.io/docs/control-plane/references/ansible-collection/environment/index.md): Manage the environments of a Plakar organization.
+- [grant](https://www.plakar.io/docs/control-plane/references/ansible-collection/grant/index.md): Manage role grants in a Plakar organization.
+- [integration](https://www.plakar.io/docs/control-plane/references/ansible-collection/integration/index.md): Install Plakar integrations from the catalog.
+- [inventory](https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory/index.md): Manage Plakar inventories.
+- [inventory_info](https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-info/index.md): Read Plakar inventories and their resources.
+- [inventory_resource](https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-resource/index.md): Manage resources in a self-managed Plakar inventory.
+- [inventory_sync](https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-sync/index.md): Synchronize a Plakar inventory against its provider.
+- [job_info](https://www.plakar.io/docs/control-plane/references/ansible-collection/job-info/index.md): Query Plakar job state.
+- [member](https://www.plakar.io/docs/control-plane/references/ansible-collection/member/index.md): Manage the members of a Plakar organization.
+- [organization](https://www.plakar.io/docs/control-plane/references/ansible-collection/organization/index.md): Manage Plakar organizations.
+- [organization_info](https://www.plakar.io/docs/control-plane/references/ansible-collection/organization-info/index.md): Read a Plakar organization, its members and its grants.
+- [prune](https://www.plakar.io/docs/control-plane/references/ansible-collection/prune/index.md): Prune snapshots from a Plakar store by retention rule.
+- [restore](https://www.plakar.io/docs/control-plane/references/ansible-collection/restore/index.md): Trigger a Plakar restore.
+- [schedule](https://www.plakar.io/docs/control-plane/references/ansible-collection/schedule/index.md): Manage scheduled Plakar tasks.
+- [secret_provider](https://www.plakar.io/docs/control-plane/references/ansible-collection/secret-provider/index.md): Manage Plakar secret providers.
+- [store](https://www.plakar.io/docs/control-plane/references/ansible-collection/store/index.md): Manage Plakar stores.
+- [sync](https://www.plakar.io/docs/control-plane/references/ansible-collection/sync/index.md): Sync snapshots between Plakar stores.
 
 
 ## [OpenAPI Schema](https://www.plakar.io/docs/control-plane/references/openapi/index.md)

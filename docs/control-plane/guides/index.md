@@ -75,6 +75,7 @@ tutorials related to Plakar and supported platforms.
 - [Microsoft Entra ID](https://www.plakar.io/docs/control-plane/guides/single-sign-on/entra-id/index.md): Register Plakar Control Plane as an application in Microsoft Entra ID, and add it as a single sign-on provider.
 - [Google OAuth](https://www.plakar.io/docs/control-plane/guides/single-sign-on/google/index.md): Create an OAuth client for Plakar Control Plane in Google Cloud, and add it as a single sign-on provider.
 - [Okta OIDC](https://www.plakar.io/docs/control-plane/guides/single-sign-on/okta/index.md): Create an OIDC app integration for Plakar Control Plane in Okta, and add it as a single sign-on provider.
+- [Keycloak](https://www.plakar.io/docs/control-plane/guides/single-sign-on/keycloak/index.md): Create an OpenID Connect client for Plakar Control Plane in a Keycloak realm, and add it as a single sign-on provider.
 
 
 

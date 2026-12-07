@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ansible Collection on Plakar | The Open Standard for Backup and Restore</title>
+    <link>https://www.plakar.io/changelog/ansible-collection/</link>
+    <description>Recent content in Ansible Collection on Plakar | The Open Standard for Backup and Restore</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <copyright>© 2026 PlakarKorp</copyright>
+    <lastBuildDate>Tue, 08 Dec 2026 00:49:48 +0300</lastBuildDate><atom:link href="https://www.plakar.io/changelog/ansible-collection/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Ansible Collection v0.10.0</title>
+      <link></link>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds schedules, secret providers, integrations, environments and data classes, and supports Plakar Control Plane v0.19.0 and later.</description>
+      
+    </item>
+    
+    <item>
+      <title>Ansible Collection v0.9.3</title>
+      <link></link>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>The store module no longer creates a store that nothing encrypts.</description>
+      
+    </item>
+    
+    <item>
+      <title>Ansible Collection v0.9.1</title>
+      <link></link>
+      <pubDate>Tue, 08 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>First release of the plakarkorp.plakar collection.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

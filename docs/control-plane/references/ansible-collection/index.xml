@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ansible Collection on Plakar | The Open Standard for Backup and Restore</title>
+    <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/</link>
+    <description>Recent content in Ansible Collection on Plakar | The Open Standard for Backup and Restore</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <copyright>© 2026 PlakarKorp</copyright>
+    <lastBuildDate>Tue, 08 Dec 2026 00:49:48 +0300</lastBuildDate><atom:link href="https://www.plakar.io/docs/control-plane/references/ansible-collection/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>backup</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/backup/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/backup/</guid>
+      <description>Trigger a Plakar backup.</description>
+      
+    </item>
+    
+    <item>
+      <title>check</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/check/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/check/</guid>
+      <description>Verify the integrity of Plakar snapshots.</description>
+      
+    </item>
+    
+    <item>
+      <title>connector</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/connector/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/connector/</guid>
+      <description>Manage Plakar source and destination connectors.</description>
+      
+    </item>
+    
+    <item>
+      <title>data_class</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/data-class/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/data-class/</guid>
+      <description>Manage the data classes of a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
+      <title>environment</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/environment/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/environment/</guid>
+      <description>Manage the environments of a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
+      <title>grant</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/grant/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/grant/</guid>
+      <description>Manage role grants in a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
+      <title>integration</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/integration/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/integration/</guid>
+      <description>Install Plakar integrations from the catalog.</description>
+      
+    </item>
+    
+    <item>
+      <title>inventory</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory/</guid>
+      <description>Manage Plakar inventories.</description>
+      
+    </item>
+    
+    <item>
+      <title>inventory_info</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-info/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-info/</guid>
+      <description>Read Plakar inventories and their resources.</description>
+      
+    </item>
+    
+    <item>
+      <title>inventory_resource</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-resource/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-resource/</guid>
+      <description>Manage resources in a self-managed Plakar inventory.</description>
+      
+    </item>
+    
+    <item>
+      <title>inventory_sync</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-sync/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/inventory-sync/</guid>
+      <description>Synchronize a Plakar inventory against its provider.</description>
+      
+    </item>
+    
+    <item>
+      <title>job_info</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/job-info/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/job-info/</guid>
+      <description>Query Plakar job state.</description>
+      
+    </item>
+    
+    <item>
+      <title>member</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/member/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/member/</guid>
+      <description>Manage the members of a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
+      <title>organization</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/organization/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/organization/</guid>
+      <description>Manage Plakar organizations.</description>
+      
+    </item>
+    
+    <item>
+      <title>organization_info</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/organization-info/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/organization-info/</guid>
+      <description>Read a Plakar organization, its members and its grants.</description>
+      
+    </item>
+    
+    <item>
+      <title>prune</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/prune/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/prune/</guid>
+      <description>Prune snapshots from a Plakar store by retention rule.</description>
+      
+    </item>
+    
+    <item>
+      <title>restore</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/restore/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/restore/</guid>
+      <description>Trigger a Plakar restore.</description>
+      
+    </item>
+    
+    <item>
+      <title>schedule</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/schedule/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/schedule/</guid>
+      <description>Manage scheduled Plakar tasks.</description>
+      
+    </item>
+    
+    <item>
+      <title>secret_provider</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/secret-provider/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/secret-provider/</guid>
+      <description>Manage Plakar secret providers.</description>
+      
+    </item>
+    
+    <item>
+      <title>store</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/store/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/store/</guid>
+      <description>Manage Plakar stores.</description>
+      
+    </item>
+    
+    <item>
+      <title>sync</title>
+      <link>https://www.plakar.io/docs/control-plane/references/ansible-collection/sync/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/ansible-collection/sync/</guid>
+      <description>Sync snapshots between Plakar stores.</description>
+      
+    </item>
+    
+  </channel>
+</rss>
