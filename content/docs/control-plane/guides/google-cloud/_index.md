@@ -1,7 +1,7 @@
 ---
 title: "Google Cloud"
 date: "2026-06-18T00:00:00Z"
-weight: 5
+weight: 7
 summary:
   "Guides and tutorials for configuring Google Cloud services with Plakar."
 ---
