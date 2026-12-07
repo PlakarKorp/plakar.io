@@ -72,7 +72,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-07-17T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-08T00:49:48+03:00">
+    <meta property="article:modified_time" content="2026-12-08T00:57:07+03:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -239,12 +239,12 @@
     "dateCreated": "2026-07-17T00:00:00\u002b00:00",
     "datePublished": "2026-07-17T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-08T00:49:48\u002b03:00",
+    "dateModified": "2026-12-08T00:57:07\u002b03:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/control-plane/resources/compute/vmware/",
-    "wordCount":  993 
+    "wordCount":  1637 
   }]
   </script>
 
@@ -10985,7 +10985,26 @@ Resources in a VMware inventory are managed by the inventory and cannot be
 created or deleted manually.</p>
 
 
-<h2 id="backup-and-restore" class="group pr-8">Backup and restore
+<h2 id="1-vmware-protocol" class="group pr-8">1. <code>vmware</code> protocol
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="1-vmware-protocol"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<p>The <code>vmware</code> protocol backs up a virtual machine from vSphere and restores it to
+vSphere.</p>
+
+
+<h3 id="backup-and-restore" class="group pr-8">Backup and restore
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
@@ -10999,7 +11018,7 @@ created or deleted manually.</p>
 </span></span>
     </button>
   
-</h2>
+</h3>
 <p>A backup takes a temporary vSphere snapshot of the virtual machine and reads its
 disks from that snapshot, so the virtual machine keeps running during the
 backup. Alongside the disks, it stores the configuration needed to recreate the
@@ -11018,9 +11037,12 @@ started again afterwards. The disks it had before the restore are deleted.</p>
       </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>Restoring onto the existing virtual machine is currently the only restore mode
 available in Plakar Control Plane. This is a limitation of the Plakar Control
 Plane interface only. The VMware integration itself can already restore a
-backup as a new virtual machine. Until the interface supports it, this restore
-mode is available through the
-<a href="/docs/community/main/integrations/vmware/#how-a-restore-works" >community integration</a>.</p></div></div>
+backup as a new virtual machine, and convert it with the
+<a href="/docs/control-plane/resources/compute/vmware/#2-vmwarev2v-protocol" ><code>vmware+v2v</code></a>,
+<a href="/docs/control-plane/resources/compute/vmware/#3-vmwareopenstack-protocol" ><code>vmware+openstack</code></a> and
+<a href="/docs/control-plane/resources/compute/vmware/#4-vmwarescaleway-protocol" ><code>vmware+scaleway</code></a> protocols. Until the interface
+supports them, these restore modes are available through the
+<a href="/docs/community/main/integrations/vmware/" >community integration</a>.</p></div></div>
 
 <h4 id="backup-flow" class="group pr-8">Backup flow
     <button
@@ -11103,7 +11125,7 @@ flowchart TD
 <!-- prettier-ignore-end -->
 
 
-<h2 id="transport-modes" class="group pr-8">Transport modes
+<h3 id="transport-modes" class="group pr-8">Transport modes
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
@@ -11117,7 +11139,7 @@ flowchart TD
 </span></span>
     </button>
   
-</h2>
+</h3>
 <p>A source app transfers disks in one of three modes, and the mode decides the
 format the disks are stored in.</p>
 <table>
@@ -11153,7 +11175,7 @@ otherwise. Selecting <code>hotadd</code> makes the backup fail instead of fallin
 <code>nbd</code>. Restores use <code>hotadd</code> under the same conditions, and <code>nbd</code> otherwise.</p>
 
 
-<h2 id="running-vmware-tasks-on-an-edge" class="group pr-8">Running VMware tasks on an edge
+<h3 id="running-vmware-tasks-on-an-edge" class="group pr-8">Running VMware tasks on an edge
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
@@ -11167,7 +11189,7 @@ otherwise. Selecting <code>hotadd</code> makes the backup fail instead of fallin
 </span></span>
     </button>
   
-</h2>
+</h3>
 <p><code>nbd</code> and <code>nfchttp</code> work wherever a VMware task runs. To use <code>hotadd</code>, tasks
 must run on an <a href="../../../edges" >edge</a> that can attach the disks of the virtual
 machines to itself and read them as local block devices. This keeps disk data
@@ -11189,7 +11211,7 @@ edges. See <a href="../../../edges/running-tasks#selecting-an-edge" >selecting a
 backup uses <code>nbd</code>.</p>
 
 
-<h2 id="shared-configuration" class="group pr-8">Shared configuration
+<h3 id="shared-configuration" class="group pr-8">Shared configuration
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
@@ -11203,7 +11225,7 @@ backup uses <code>nbd</code>.</p>
 </span></span>
     </button>
   
-</h2>
+</h3>
 <p>The following settings are available when configuring both source and
 destination apps.</p>
 <ul>
@@ -11250,7 +11272,7 @@ read or alter virtual machine disks in transit. Prefer setting <strong>vSphere T
 CA Bundle</strong> for self-signed certificates. The same applies to <strong>NSX Skip
 Verify</strong> for the NSX manager. Never skip verification in production.</p></div></details>
 
-<h2 id="source-configuration" class="group pr-8">Source configuration
+<h3 id="source-configuration" class="group pr-8">Source configuration
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
@@ -11264,7 +11286,7 @@ Verify</strong> for the NSX manager. Never skip verification in production.</p><
 </span></span>
     </button>
   
-</h2>
+</h3>
 <p>The following extra settings are available when configuring a source app.</p>
 <ul>
 <li><strong>Transport Mode</strong>: How disks are transferred and stored, one of <code>auto</code>,
@@ -11288,7 +11310,7 @@ NSX manager. Defaults to <strong>vSphere TLS Skip Verify</strong> when omitted.<
       </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>NSX configuration is backed up only when <strong>NSX URL</strong> is set. Plakar Control
 Plane does not restore NSX configurations.</p></div></div>
 
-<h2 id="destination-configuration" class="group pr-8">Destination configuration
+<h3 id="destination-configuration" class="group pr-8">Destination configuration
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
@@ -11302,7 +11324,7 @@ Plane does not restore NSX configurations.</p></div></div>
 </span></span>
     </button>
   
-</h2>
+</h3>
 <p>The following extra settings are available when configuring a destination app.</p>
 <ul>
 <li><strong>Network Adapter Restore Mode</strong>: How network adapters on the restored virtual
@@ -11321,6 +11343,285 @@ group. Required when Network Adapter Restore Mode is <code>disconnected</code>.<
       </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p><strong>Network Adapter Restore Mode</strong> and <strong>Network Recovery Port Group</strong> only
 apply to a restore as a new virtual machine. They are not used by a restore
 onto the existing virtual machine.</p></div></div>
+
+<h2 id="2-vmwarev2v-protocol" class="group pr-8">2. <code>vmware+v2v</code> protocol
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="2-vmwarev2v-protocol"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<p>The <code>vmware+v2v</code> protocol restores a VMware backup as QCOW2 disk images that run
+on KVM. The edge running the restore writes the disks and configuration of the
+virtual machine to <strong>V2v Workdir</strong>, then converts them with virt-v2v. The
+converted images stay in <strong>V2v Workdir</strong> after the restore.</p>
+<p>The conversion runs with the virt-v2v installed on the edge executing the
+restore, which also needs KVM. See
+<a href="../../../guides/vmware/virt-v2v-edge" >Setting up a virt-v2v edge</a>.</p>
+
+
+<h4 id="restore-flow-1" class="group pr-8">Restore flow
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="restore-flow-1"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h4>
+<!-- prettier-ignore-start -->
+<pre class="not-prose mermaid">
+flowchart TD
+  Store["Kloset Store"]
+
+  subgraph Edge["Edge"]
+    Restore["Restore process"]
+    Workdir["V2v Workdir"]
+    V2V["virt-v2v"]
+    Images["QCOW2 images"]
+  end
+
+  Store --> Restore
+  Restore -->|"disks and configuration"| Workdir
+  Workdir --> V2V
+  V2V --> Images
+</pre>
+
+<!-- prettier-ignore-end -->
+
+
+<h3 id="destination-configuration-1" class="group pr-8">Destination configuration
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="destination-configuration-1"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>The following settings are available on a destination app using this protocol.</p>
+<ul>
+<li><strong>V2v Workdir</strong>: The directory on the edge that holds the staged virtual
+machine and the converted images.</li>
+<li><strong>V2v Block Driver</strong>: <code>virtio-blk</code> or <code>virtio-scsi</code>, the disk bus of the
+converted virtual machine. Leave it unset to use the virt-v2v default.</li>
+<li><strong>V2v Verbose</strong>: Add virt-v2v tracing to the task output. Defaults to <code>false</code>.</li>
+</ul>
+
+
+<h2 id="3-vmwareopenstack-protocol" class="group pr-8">3. <code>vmware+openstack</code> protocol
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="3-vmwareopenstack-protocol"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<p>The <code>vmware+openstack</code> protocol converts a VMware backup as <code>vmware+v2v</code> does,
+then creates an OpenStack server from it. Each converted disk becomes a volume.
+The server is named after the virtual machine and boots from the volume of the
+first disk, and the other volumes are attached to it.</p>
+
+
+<h4 id="restore-flow-2" class="group pr-8">Restore flow
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="restore-flow-2"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h4>
+<!-- prettier-ignore-start -->
+<pre class="not-prose mermaid">
+flowchart TD
+  Store["Kloset Store"]
+
+  subgraph Edge["Edge"]
+    Restore["Restore process"]
+    V2V["virt-v2v"]
+  end
+
+  subgraph OpenStack["OpenStack Project"]
+    Images["Temporary images"]
+    Volumes["New volumes"]
+    Server["New server"]
+  end
+
+  Store --> Restore
+  Restore --> V2V
+  V2V -->|"converted disks"| Images
+  Images --> Volumes
+  Volumes --> Server
+</pre>
+
+<!-- prettier-ignore-end -->
+
+
+<h3 id="destination-configuration-2" class="group pr-8">Destination configuration
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="destination-configuration-2"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>A destination app using this protocol accepts the <strong>V2v</strong> settings of
+<a href="/docs/control-plane/resources/compute/vmware/#2-vmwarev2v-protocol" ><code>vmware+v2v</code></a>, and the following settings.</p>
+<ul>
+<li><strong>Openstack Auth Url</strong>: Required. The Keystone authentication URL.</li>
+<li><strong>Openstack User Domain Name</strong> and <strong>Openstack Project Domain Name</strong>:
+Required. The domains of the user and of the project, for example <code>Default</code>.</li>
+<li><strong>Openstack Tenant Id</strong> and <strong>Openstack Tenant Name</strong>: Required. The ID and
+name of the project.</li>
+<li><strong>Openstack Username</strong> and <strong>Openstack Password</strong>: Required. The credentials
+of an OpenStack user.</li>
+<li><strong>Openstack Flavor</strong>: Required. The flavor of the new server, by name or ID.</li>
+<li><strong>Openstack Region Name</strong>: The region used to select the service endpoints.</li>
+<li><strong>Openstack Network</strong>: The network to attach the server to, by name or ID.</li>
+<li><strong>Openstack Security Groups</strong>: A comma-separated list of security groups for
+the server.</li>
+</ul>
+
+
+<h2 id="4-vmwarescaleway-protocol" class="group pr-8">4. <code>vmware+scaleway</code> protocol
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="4-vmwarescaleway-protocol"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<p>The <code>vmware+scaleway</code> protocol converts a VMware backup as <code>vmware+v2v</code> does,
+then restores it to Scaleway. It configures the system disk to run on Scaleway,
+which requires a Linux guest that uses deb or rpm packages. Each converted disk
+is uploaded to <strong>Scaleway Bucket</strong>, imported as a snapshot, and turned into a
+volume. Plakar then creates and starts a new instance named after the virtual
+machine, or attaches the volumes to an existing instance.</p>
+
+
+<h4 id="restore-flow-3" class="group pr-8">Restore flow
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="restore-flow-3"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h4>
+<!-- prettier-ignore-start -->
+<pre class="not-prose mermaid">
+flowchart TD
+  Store["Kloset Store"]
+
+  subgraph Edge["Edge"]
+    Restore["Restore process"]
+    V2V["virt-v2v"]
+  end
+
+  subgraph Scaleway["Scaleway Project"]
+    Bucket["Object Storage bucket"]
+    Snapshots["Snapshots"]
+    Volumes["New volumes"]
+    Instance["New or existing<br/>instance"]
+  end
+
+  Store --> Restore
+  Restore --> V2V
+  V2V -->|"converted disks"| Bucket
+  Bucket --> Snapshots
+  Snapshots --> Volumes
+  Volumes --> Instance
+</pre>
+
+<!-- prettier-ignore-end -->
+
+
+<h3 id="destination-configuration-3" class="group pr-8">Destination configuration
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-neutral-500 hover:bg-neutral-200/70 focus-visible:bg-neutral-200/70"
+      data-anchor="destination-configuration-3"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>A destination app using this protocol accepts the <strong>V2v</strong> settings of
+<a href="/docs/control-plane/resources/compute/vmware/#2-vmwarev2v-protocol" ><code>vmware+v2v</code></a>, and the following settings.</p>
+<ul>
+<li><strong>Scaleway Access Key</strong> and <strong>Scaleway Secret Key</strong>: Required. A Scaleway API
+key, used for the API and Object Storage.</li>
+<li><strong>Scaleway Project Id</strong>: Required. The project that receives the snapshots,
+volumes and instance.</li>
+<li><strong>Scaleway Bucket</strong>: Required. The Object Storage bucket used to upload the
+disks.</li>
+<li><strong>Scaleway Zone</strong>: The zone of the instance and volumes, for example
+<code>fr-par-1</code>.</li>
+<li><strong>Scaleway Server Id</strong>: The ID of an existing instance to attach the volumes
+to. Leave it unset, or set it to <code>spawn</code>, to create a new instance.</li>
+<li><strong>Scaleway Commercial Type</strong>: The commercial type of a new instance. Defaults
+to <code>DEV1-S</code>.</li>
+</ul>
+
       </article>
       <footer class="mt-12 flex flex-col gap-6 docs-font border-t border-neutral-200 pt-6">
 
@@ -11398,7 +11699,7 @@ onto the existing virtual machine.</p></div></div>
   <nav class="toc docs-font text-sm">
     <p class="text-xs font-semibold text-neutral-400 uppercase tracking-wide mb-3">On this page</p>
     <div class="toc-content text-neutral-600">
-      <ul><li><a href="#inventory-management">Inventory Management</a></li><li><a href="#backup-and-restore">Backup and restore</a><ul><ul><li><a href="#backup-flow">Backup flow</a></li><li><a href="#restore-flow">Restore flow</a></li></ul></li></ul></li><li><a href="#transport-modes">Transport modes</a></li><li><a href="#running-vmware-tasks-on-an-edge">Running VMware tasks on an edge</a></li><li><a href="#shared-configuration">Shared configuration</a></li><li><a href="#source-configuration">Source configuration</a></li><li><a href="#destination-configuration">Destination configuration</a></li></ul>
+      <ul><li><a href="#inventory-management">Inventory Management</a></li><li><a href="#1-vmware-protocol">1. vmware protocol</a><ul><li><a href="#backup-and-restore">Backup and restore</a><ul><li><a href="#backup-flow">Backup flow</a></li><li><a href="#restore-flow">Restore flow</a></li></ul></li><li><a href="#transport-modes">Transport modes</a></li><li><a href="#running-vmware-tasks-on-an-edge">Running VMware tasks on an edge</a></li><li><a href="#shared-configuration">Shared configuration</a></li><li><a href="#source-configuration">Source configuration</a></li><li><a href="#destination-configuration">Destination configuration</a></li></ul></li><li><a href="#2-vmwarev2v-protocol">2. vmware+v2v protocol</a><ul><ul><li><a href="#restore-flow-1">Restore flow</a></li></ul></li><li><a href="#destination-configuration-1">Destination configuration</a></li></ul></li><li><a href="#3-vmwareopenstack-protocol">3. vmware+openstack protocol</a><ul><ul><li><a href="#restore-flow-2">Restore flow</a></li></ul></li><li><a href="#destination-configuration-2">Destination configuration</a></li></ul></li><li><a href="#4-vmwarescaleway-protocol">4. vmware+scaleway protocol</a><ul><ul><li><a href="#restore-flow-3">Restore flow</a></li></ul></li><li><a href="#destination-configuration-3">Destination configuration</a></li></ul></li></ul>
     </div>
 
     
