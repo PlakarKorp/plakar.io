@@ -203,7 +203,7 @@ Each integration tells Plakar how to interact with a specific storage system in 
 - [IMAP](https://www.plakar.io/docs/community/v1.1.0/integrations/imap/index.md): Mailboxes over IMAP (source, destination).
 - [LDAP](https://www.plakar.io/docs/community/v1.1.0/integrations/ldap/index.md): LDAP directory entries, such as OpenLDAP, stored as LDIF (source).
 - [HashiCorp Vault](https://www.plakar.io/docs/community/v1.1.0/integrations/vault/index.md): HashiCorp Vault clusters on integrated storage, as Raft snapshots (source, destination).
-- [VMware](https://www.plakar.io/docs/community/v1.1.0/integrations/vmware/index.md): VMware vSphere virtual machines (source, destination).
+- [VMware](https://www.plakar.io/docs/community/v1.1.0/integrations/vmware/index.md): VMware vSphere virtual machines, restored to vSphere or converted with virt-v2v to KVM, OpenStack or Scaleway (source, destination).
 - [Proxmox](https://www.plakar.io/docs/community/v1.1.0/integrations/proxmox/index.md): Proxmox VMs and containers via vzdump (source, destination).
 - [Scaleway](https://www.plakar.io/docs/community/v1.1.0/integrations/scaleway/index.md): Scaleway instances, block volumes and Secret Manager secrets (source, destination).
 - [OpenStack](https://www.plakar.io/docs/community/v1.1.0/integrations/openstack/index.md): OpenStack Nova servers and Cinder volumes (source, destination).
@@ -317,7 +317,7 @@ Plakar Control Plane is a self-hosted backup management system built on top of P
 - [Block Storage: OpenStack](https://www.plakar.io/docs/control-plane/resources/block-storage/openstack/index.md): Back up and restore OpenStack Cinder volumes.
 - [Block Storage: OpenShift PVC](https://www.plakar.io/docs/control-plane/resources/block-storage/openshift-pvc/index.md): Back up and restore OpenShift PersistentVolumeClaims, through a CSI snapshot or the live volume.
 - [Compute: Scaleway](https://www.plakar.io/docs/control-plane/resources/compute/scaleway/index.md): Back up and restore Scaleway instances.
-- [Compute: VMware](https://www.plakar.io/docs/control-plane/resources/compute/vmware/index.md): Back up and restore VMware virtual machines.
+- [Compute: VMware](https://www.plakar.io/docs/control-plane/resources/compute/vmware/index.md): Back up and restore VMware virtual machines, and the virt-v2v conversion protocols.
 - [Compute: Windows VSS](https://www.plakar.io/docs/control-plane/resources/compute/vss/index.md): Back up and restore Windows systems through Volume Shadow Copy Service.
 - [Compute: OpenStack](https://www.plakar.io/docs/control-plane/resources/compute/openstack/index.md): Back up OpenStack Nova servers and restore them onto an existing server.
 - [Compute: Kubernetes](https://www.plakar.io/docs/control-plane/resources/compute/kubernetes/index.md): Kubernetes cluster and namespace resources, and KubeVirt virtual machines.

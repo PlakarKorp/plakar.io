@@ -9,11 +9,13 @@ summary:
 
 # Setting Up a virt-v2v Edge
 
-The [vmware+v2v](../../../resources/compute/vmware),
-[vmware+openstack](../../../resources/compute/vmware) and
-[vmware+scaleway](../../../resources/compute/vmware) protocols restore a VMware
-virtual machine by converting it with `virt-v2v`. The conversion runs on the
-edge that executes the restore, so that edge needs `virt-v2v` and KVM.
+The [vmware+v2v](../../../resources/compute/vmware#2-vmwarev2v-protocol),
+[vmware+openstack](../../../resources/compute/vmware#3-vmwareopenstack-protocol)
+and
+[vmware+scaleway](../../../resources/compute/vmware#4-vmwarescaleway-protocol)
+protocols restore a VMware virtual machine by converting it with `virt-v2v`. The
+conversion runs on the edge that executes the restore, so that edge needs
+`virt-v2v` and KVM.
 
 This guide sets up an Ubuntu 26.04 virtual machine on vSphere as such an edge,
 running as a systemd user service.
