@@ -136,6 +136,7 @@
 - [Kubernetes](https://www.plakar.io/docs/control-plane/guides/kubernetes/index.md): Guides and tutorials for using Plakar with Kubernetes.
 - [MTU and Jumbo Frames](https://www.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/index.md): Background on Ethernet MTU, jumbo frames, and TCP MSS, and why they matter for control plane deployments.
 - [Hosting a Package Repository](https://www.plakar.io/docs/control-plane/guides/self-hosted-package-repository/index.md): Set up self-hosted repositories so Plakar Control Plane can fetch integrations and appliance components without reaching plakar.io.
+- [Single Sign-On](https://www.plakar.io/docs/control-plane/guides/single-sign-on/index.md): Guides for setting up an identity provider for single sign-on with Plakar Control Plane.
 
 
 ## [References](https://www.plakar.io/docs/control-plane/references/index.md)

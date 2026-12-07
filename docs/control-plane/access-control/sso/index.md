@@ -169,31 +169,13 @@ to the provider. You can link an identity at a provider to one account only.
 At each provider, register Plakar Control Plane as a client with the redirect
 URI of every address. The provider then issues a client id and a client secret.
 
-### Google
-
-In the Google Cloud console, create an OAuth client ID of the type **Web
-application**, and add the redirect URI to its authorized redirect URIs. Use
-`https://accounts.google.com` as the issuer.
+{{< children page="/docs/control-plane/guides/single-sign-on" description="true" >}}
 
 ### Okta
 
 In the Okta admin console, create an OIDC app integration of the type **Web
 Application**, and add the redirect URI as a sign-in redirect URI. The issuer is
 the URL of the Okta organization, such as `https://example.okta.com`.
-
-### Entra ID
-
-In the Microsoft Entra admin center, register an application with a **Web**
-redirect URI, and create a client secret for it. The client id is the
-application id.
-
-Use the issuer of the tenant,
-`https://login.microsoftonline.com/<tenant id>/v2.0`. PCP does not support the
-`common` endpoint.
-
-By default, Entra ID does not report whether an email address is verified. In
-**Token configuration**, add the optional claim `xms_edov` to the ID token.
-Without it, PCP refuses every sign-in with Entra ID.
 
 ### Keycloak
 
