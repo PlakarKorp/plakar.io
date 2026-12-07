@@ -18,4 +18,8 @@ provider for [single sign-on](../../access-control/sso).
 
 
 
+## [Okta OIDC](https://www.plakar.io/docs/control-plane/guides/single-sign-on/okta/index.md)
+
+
+
 

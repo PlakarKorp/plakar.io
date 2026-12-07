@@ -171,12 +171,6 @@ URI of every address. The provider then issues a client id and a client secret.
 
 {{< children page="/docs/control-plane/guides/single-sign-on" description="true" >}}
 
-### Okta
-
-In the Okta admin console, create an OIDC app integration of the type **Web
-Application**, and add the redirect URI as a sign-in redirect URI. The issuer is
-the URL of the Okta organization, such as `https://example.okta.com`.
-
 ### Keycloak
 
 In the realm, create an OpenID Connect client with **Client authentication** on,
