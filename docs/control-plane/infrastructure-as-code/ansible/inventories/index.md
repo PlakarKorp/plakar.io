@@ -7,10 +7,10 @@ Four modules cover them. `inventory` declares one, `inventory_resource` declares
 what a self-managed one holds, `inventory_sync` re-reads a provider, and
 `inventory_info` reads any of it back.
 
-## Provider-backed inventories
+## Managed inventories
 
-A provider-backed inventory watches a cloud account and fills itself from what
-it finds there. Its `configuration` carries the credentials for that account:
+A managed inventory watches a cloud account and fills itself from what it finds
+there. Its `configuration` carries the credentials for that account:
 
 ```yaml
 - name: Declare the Scaleway inventory

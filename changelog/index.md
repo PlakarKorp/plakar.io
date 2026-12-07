@@ -19,6 +19,14 @@
 - [Plakar Operator v0.0.2](index.md): Adds Destination, task, and multi-group CRDs, a Helm chart, and a full regression test suite backed by a fake control plane.
 
 
+## [Terraform Provider](https://www.plakar.io/changelog/terraform-provider/index.md)
+
+- [Terraform Provider v0.11.0](index.md): Adds secret providers, write-only fields, integrations, environments and data classes, and inventory synchronization.
+- [Terraform Provider v0.11.1](index.md): Stops replacing a store or a connector when its resource is given by URN in one place and by name in another.
+- [Terraform Provider v0.10.1](index.md): Fixes inventory resources lost when created together, and requires a store passphrase.
+- [Terraform Provider v0.10.0](index.md): Adds organizations, members and grants.
+
+
 ## [Notion](https://www.plakar.io/changelog/notion/index.md)
 
 - [Notion v1.1.0](index.md): Rewrites the integration on Notion API version 2026-03-11, with files, comments and views, and restores as copies under a page.
@@ -99,6 +107,8 @@
 
 ## [Scaleway](https://www.plakar.io/changelog/scaleway/index.md)
 
+- [Scaleway v1.1.14](index.md): Deletes temporary snapshots and objects whatever the outcome of a run, waits for restored volumes, and dates snapshot metadata with the backup time.
+- [Scaleway v1.1.12](index.md): Discovers managed MongoDB instances, and accepts a server ID in the instance source location.
 - [Scaleway v1.1.11](index.md): Fixes restores that failed with a double close.
 
 

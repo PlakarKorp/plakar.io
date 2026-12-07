@@ -174,6 +174,7 @@
 
 - [Plakar](https://www.plakar.io/changelog/plakar/index.md)
 - [Plakar Operator](https://www.plakar.io/changelog/plakar-operator/index.md)
+- [Terraform Provider](https://www.plakar.io/changelog/terraform-provider/index.md)
 - [Notion](https://www.plakar.io/changelog/notion/index.md)
 - [HashiCorp Vault](https://www.plakar.io/changelog/vault/index.md)
 - [NFS](https://www.plakar.io/changelog/nfs/index.md)

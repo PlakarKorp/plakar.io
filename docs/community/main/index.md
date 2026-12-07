@@ -40,6 +40,7 @@
 - [S3](https://www.plakar.io/docs/community/main/integrations/s3/index.md): Back up and restore S3 buckets with Plakar.
 - [SFTP / SSH](https://www.plakar.io/docs/community/main/integrations/sftp/index.md): Back up and restore remote directories over SFTP/SSH, and host Kloset stores on remote SFTP servers.
 - [HTTP(S)](https://www.plakar.io/docs/community/main/integrations/http/index.md): Install and configure the HTTP(S) integration for Plakar.
+- [Rclone](https://www.plakar.io/docs/community/main/integrations/rclone/index.md): Back up and restore cloud storage reached through Rclone, and host Kloset stores in it.
 - [Dropbox](https://www.plakar.io/docs/community/main/integrations/dropbox/index.md): Back up and restore your Dropbox with Plakar, and host Kloset stores in Dropbox.
 - [iCloud Drive](https://www.plakar.io/docs/community/main/integrations/iclouddrive/index.md): Back up and restore your iCloud Drive with Plakar, and host Kloset stores in iCloud Drive.
 - [Koofr](https://www.plakar.io/docs/community/main/integrations/koofr/index.md): Back up and restore your Koofr with Plakar, and host Kloset stores in Koofr.
@@ -50,7 +51,6 @@
 - [Proxmox](https://www.plakar.io/docs/community/main/integrations/proxmox/index.md): Back up and restore Proxmox virtual machines and containers with Plakar.
 - [Kubernetes](https://www.plakar.io/docs/community/main/integrations/kubernetes/index.md): Back up and restore Kubernetes resources and persistent volumes with Plakar.
 - [etcd](https://www.plakar.io/docs/community/main/integrations/etcd/index.md): Back up etcd clusters with Plakar.
-- [Notion](https://www.plakar.io/docs/community/main/integrations/notion/index.md): Back up and restore your Notion workspace with Plakar.
 - [PostgreSQL](https://www.plakar.io/docs/community/main/integrations/postgres/index.md): Back up and restore PostgreSQL databases with Plakar using logical dumps, AWS IAM authentication, or physical base backups.
 - [MySQL / MariaDB](https://www.plakar.io/docs/community/main/integrations/mysql/index.md): Back up and restore MySQL and MariaDB databases with Plakar using logical dumps from mysqldump and mariadb-dump, including Google Cloud SQL.
 - [Azure Blob Storage](https://www.plakar.io/docs/community/main/integrations/azblob/index.md): Back up and restore Azure Blob Storage containers with Plakar.
@@ -75,6 +75,7 @@
 - [LDAP](https://www.plakar.io/docs/community/main/integrations/ldap/index.md): Back up an LDAP directory with Plakar.
 - [Filesystem](https://www.plakar.io/docs/community/main/integrations/fs/index.md): Back up and restore local or mounted filesystems, and keep Kloset stores on them, with Plakar.
 - [PTAR](https://www.plakar.io/docs/community/main/integrations/ptar/index.md): Package data into a single portable Kloset archive and read it back with Plakar.
+- [Notion](https://www.plakar.io/docs/community/main/integrations/notion/index.md): Back up and restore your Notion workspace with Plakar.
 - [HashiCorp Vault](https://www.plakar.io/docs/community/main/integrations/vault/index.md): Back up and restore a HashiCorp Vault cluster with Plakar.
 
 

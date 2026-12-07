@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 22:37:33 +0100</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 07 Dec 2026 22:42:09 +0100</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Microsoft Entra ID</title>
@@ -26,6 +26,16 @@
       
       <guid>https://www.plakar.io/docs/control-plane/guides/vmware/virt-v2v-edge/</guid>
       <description>Prepare an Ubuntu VM on vSphere as an edge that converts VMware virtual machines with virt-v2v.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_connector</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/connector/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/connector/</guid>
+      <description>Arguments and attributes of the plakar_connector resource and data source.</description>
       
     </item>
     
@@ -760,6 +770,16 @@
     </item>
     
     <item>
+      <title>plakar_data_class</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/data-class/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/data-class/</guid>
+      <description>Arguments and attributes of the plakar_data_class resource.</description>
+      
+    </item>
+    
+    <item>
       <title>Restoring Data</title>
       <link>https://www.plakar.io/docs/control-plane/backup-and-restore/restore/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
@@ -836,16 +856,6 @@
       
       <guid>https://www.plakar.io/docs/control-plane/references/openapi/v1/auth/</guid>
       <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Terraform Provider</title>
-      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/</link>
-      <pubDate>Wed, 23 Sep 2026 06:42:38 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/</guid>
-      <description>Argument-by-argument reference for every resource and data source in the plakar Terraform provider.</description>
       
     </item>
     
@@ -1450,6 +1460,16 @@
     </item>
     
     <item>
+      <title>plakar_environment</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/environment/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/environment/</guid>
+      <description>Arguments and attributes of the plakar_environment resource.</description>
+      
+    </item>
+    
+    <item>
       <title>Checking Stores</title>
       <link>https://www.plakar.io/docs/control-plane/backup-and-restore/check/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
@@ -1515,7 +1535,7 @@
       <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
       
       <guid>https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/inventories/</guid>
-      <description>Declaring provider-backed and self-managed inventories, and mirroring an Ansible fleet into one.</description>
+      <description>Declaring managed and self-managed inventories, and mirroring an Ansible fleet into one.</description>
       
     </item>
     
@@ -1920,6 +1940,16 @@
     </item>
     
     <item>
+      <title>plakar_grant</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/grant/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/grant/</guid>
+      <description>Arguments and attributes of the plakar_grant resource.</description>
+      
+    </item>
+    
+    <item>
       <title>Syncing Stores</title>
       <link>https://www.plakar.io/docs/control-plane/backup-and-restore/sync/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
@@ -1936,6 +1966,26 @@
       
       <guid>https://www.plakar.io/docs/control-plane/access-control/two-factor-authentication/</guid>
       <description>Secure your Plakar Control Plane account with two-factor authentication.</description>
+      
+    </item>
+    
+    <item>
+      <title>Rclone</title>
+      <link>https://www.plakar.io/docs/community/main/integrations/rclone/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/community/main/integrations/rclone/</guid>
+      <description>Back up and restore cloud storage reached through Rclone, and host Kloset stores in it.</description>
+      
+    </item>
+    
+    <item>
+      <title>Rclone</title>
+      <link>https://www.plakar.io/docs/community/v1.1.0/integrations/rclone/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/rclone/</guid>
+      <description>Back up and restore cloud storage reached through Rclone, and host Kloset stores in it.</description>
       
     </item>
     
@@ -2120,16 +2170,6 @@
     </item>
     
     <item>
-      <title>Notion</title>
-      <link>https://www.plakar.io/docs/community/v1.1.0/integrations/notion/</link>
-      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/notion/</guid>
-      <description>Back up and restore your Notion workspace with Plakar.</description>
-      
-    </item>
-    
-    <item>
       <title>Why multiple backup copies matter</title>
       <link>https://www.plakar.io/docs/community/main/explanations/why-several-copies/</link>
       <pubDate>Thu, 19 Mar 2026 00:00:00 +0000</pubDate>
@@ -2240,12 +2280,32 @@
     </item>
     
     <item>
+      <title>plakar_integration</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/integration/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/integration/</guid>
+      <description>Arguments and attributes of the plakar_integration resource and data source.</description>
+      
+    </item>
+    
+    <item>
       <title>Restore Points</title>
       <link>https://www.plakar.io/docs/control-plane/backup-and-restore/restore-points/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://www.plakar.io/docs/control-plane/backup-and-restore/restore-points/</guid>
       <description>Every restore point of the organization in one list, grouped by day, with filters and actions.</description>
+      
+    </item>
+    
+    <item>
+      <title>Managing Secrets</title>
+      <link>https://www.plakar.io/docs/control-plane/infrastructure-as-code/terraform/secrets/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/infrastructure-as-code/terraform/secrets/</guid>
+      <description>Keeping store and connector credentials out of Terraform state with secret providers and write-only fields.</description>
       
     </item>
     
@@ -2530,6 +2590,26 @@
     </item>
     
     <item>
+      <title>plakar_inventory</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/inventory/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/inventory/</guid>
+      <description>Arguments and attributes of the plakar_inventory resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>Integrations and Classification</title>
+      <link>https://www.plakar.io/docs/control-plane/infrastructure-as-code/terraform/integrations-and-classification/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/infrastructure-as-code/terraform/integrations-and-classification/</guid>
+      <description>Installing integrations with plakar_integration, and declaring environments and data classes.</description>
+      
+    </item>
+    
+    <item>
       <title>Safe Mode</title>
       <link>https://www.plakar.io/docs/control-plane/operations/safe-mode/</link>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
@@ -2770,6 +2850,16 @@
     </item>
     
     <item>
+      <title>plakar_inventory_resource</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/inventory-resource/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/inventory-resource/</guid>
+      <description>Arguments and attributes of the plakar_inventory_resource resource.</description>
+      
+    </item>
+    
+    <item>
       <title>OpenShift</title>
       <link>https://www.plakar.io/docs/control-plane/inventories/managed/openshift/</link>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
@@ -2866,6 +2956,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.0.6/guides/logging-in-to-plakar/</guid>
       <description>Log in to unlock optional features like pre-built package installation and alerting.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_member</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/member/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/member/</guid>
+      <description>Arguments and attributes of the plakar_member resource and data source.</description>
       
     </item>
     
@@ -2970,6 +3070,16 @@
     </item>
     
     <item>
+      <title>plakar_organization</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/organization/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/organization/</guid>
+      <description>Arguments and attributes of the plakar_organization resource and data source.</description>
+      
+    </item>
+    
+    <item>
       <title>Users</title>
       <link>https://www.plakar.io/docs/control-plane/references/openapi/v1/users/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3066,6 +3176,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/onedrive/</guid>
       <description>Back up and restore your OneDrive with Plakar, and host Kloset stores in OneDrive.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_resource</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/resource/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/resource/</guid>
+      <description>Arguments and attributes of the plakar_resource data source.</description>
       
     </item>
     
@@ -3170,6 +3290,16 @@
     </item>
     
     <item>
+      <title>plakar_schedule</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/schedule/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/schedule/</guid>
+      <description>Arguments and attributes of the plakar_schedule resource.</description>
+      
+    </item>
+    
+    <item>
       <title>Audit</title>
       <link>https://www.plakar.io/docs/control-plane/references/openapi/v1/audit/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3260,6 +3390,16 @@
     </item>
     
     <item>
+      <title>plakar_secret_provider</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/secret-provider/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/secret-provider/</guid>
+      <description>Arguments and attributes of the plakar_secret_provider resource and data source.</description>
+      
+    </item>
+    
+    <item>
       <title>Edge</title>
       <link>https://www.plakar.io/docs/control-plane/references/openapi/v1/edge/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3336,6 +3476,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/proxmox/</guid>
       <description>Back up and restore Proxmox virtual machines and containers with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_store</title>
+      <link>https://www.plakar.io/docs/control-plane/references/terraform-provider/store/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/store/</guid>
+      <description>Arguments and attributes of the plakar_store resource and data source.</description>
       
     </item>
     
@@ -3446,16 +3596,6 @@
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/etcd/</guid>
       <description>Back up etcd clusters with Plakar.</description>
-      
-    </item>
-    
-    <item>
-      <title>Notion</title>
-      <link>https://www.plakar.io/docs/community/main/integrations/notion/</link>
-      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/docs/community/main/integrations/notion/</guid>
-      <description>Back up and restore your Notion workspace with Plakar.</description>
       
     </item>
     
@@ -4200,6 +4340,26 @@
     </item>
     
     <item>
+      <title>Notion</title>
+      <link>https://www.plakar.io/docs/community/main/integrations/notion/</link>
+      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/community/main/integrations/notion/</guid>
+      <description>Back up and restore your Notion workspace with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>Notion</title>
+      <link>https://www.plakar.io/docs/community/v1.1.0/integrations/notion/</link>
+      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/notion/</guid>
+      <description>Back up and restore your Notion workspace with Plakar.</description>
+      
+    </item>
+    
+    <item>
       <title>HashiCorp Vault</title>
       <link>https://www.plakar.io/docs/community/main/integrations/vault/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
@@ -4630,6 +4790,26 @@
     </item>
     
     <item>
+      <title>Terraform Provider v0.11.0</title>
+      <link></link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds secret providers, write-only fields, integrations, environments and data classes, and inventory synchronization.</description>
+      
+    </item>
+    
+    <item>
+      <title>Terraform Provider v0.11.1</title>
+      <link></link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Stops replacing a store or a connector when its resource is given by URN in one place and by name in another.</description>
+      
+    </item>
+    
+    <item>
       <title>HashiCorp Vault v1.1.13</title>
       <link></link>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
@@ -4686,6 +4866,16 @@
       
       <guid></guid>
       <description>Backs up a single database, sets the authentication database, and fixes backups and restores that failed with an empty error.</description>
+      
+    </item>
+    
+    <item>
+      <title>Scaleway v1.1.14</title>
+      <link></link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Deletes temporary snapshots and objects whatever the outcome of a run, waits for restored volumes, and dates snapshot metadata with the backup time.</description>
       
     </item>
     
@@ -4966,6 +5156,16 @@
       
       <guid></guid>
       <description>Adds ambient credentials, protects buckets with Object Lock from store re-creation, and makes &lt;code&gt;root&lt;/code&gt; a prefix in every addressing mode.</description>
+      
+    </item>
+    
+    <item>
+      <title>Scaleway v1.1.12</title>
+      <link></link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Discovers managed MongoDB instances, and accepts a server ID in the instance source location.</description>
       
     </item>
     
@@ -5590,6 +5790,16 @@
     </item>
     
     <item>
+      <title>Terraform Provider v0.10.1</title>
+      <link></link>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Fixes inventory resources lost when created together, and requires a store passphrase.</description>
+      
+    </item>
+    
+    <item>
       <title>Impossible Cloud</title>
       <link>https://www.plakar.io/integrations/impossible-cloud/</link>
       <pubDate>Fri, 11 Sep 2026 00:00:00 +0000</pubDate>
@@ -5627,6 +5837,16 @@
       <guid>https://www.plakar.io/posts/2026-09-07/docs-wayback-machine/</guid>
       <description>Serve any past version of your documentation at a URL, decrypted from a Plakar snapshot on demand, with pages, images, and PDFs restored version-correct.</description>
       <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://www.plakar.io/posts/2026-09-07/docs-wayback-machine/featured.jpg" />
+    </item>
+    
+    <item>
+      <title>Terraform Provider v0.10.0</title>
+      <link></link>
+      <pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds organizations, members and grants.</description>
+      
     </item>
     
     <item>
