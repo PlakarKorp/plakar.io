@@ -81,6 +81,7 @@
 
 ## [PostgreSQL](https://www.plakar.io/changelog/postgresql/index.md)
 
+- [PostgreSQL v1.1.4](index.md): Reports errors while writing TLS certificate files instead of connecting with an incomplete file.
 - [PostgreSQL v1.1.3](index.md): Adds parallel directory-format dumps and table exclusions, and documents the risk of restoring untrusted globals.
 - [PostgreSQL v1.1.1](index.md): Validates database names before backup and removes temporary SSL keys when a connector fails to start.
 
@@ -125,6 +126,7 @@
 
 ## [MySQL](https://www.plakar.io/changelog/mysql/index.md)
 
+- [MySQL v1.1.3](index.md): Reports errors while writing TLS certificate files instead of connecting with an incomplete file.
 - [MySQL v1.1.0](index.md): Hardens Cloud SQL proxy support and dump filename validation.
 - [MySQL v1.1.1](index.md): Adds SSL file parameters and skips account listing for single-database backups.
 

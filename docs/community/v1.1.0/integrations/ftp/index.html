@@ -72,7 +72,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-09-02T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-07T22:33:33+01:00">
+    <meta property="article:modified_time" content="2026-12-07T22:37:33+01:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -244,12 +244,12 @@
     "dateCreated": "2026-09-02T00:00:00\u002b00:00",
     "datePublished": "2026-09-02T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-07T22:33:33\u002b01:00",
+    "dateModified": "2026-12-07T22:37:33\u002b01:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/community/v1.1.0/integrations/ftp/",
-    "wordCount":  944 
+    "wordCount":  1008 
   }]
   </script>
 
@@ -5109,6 +5109,12 @@ directory itself keeps its existing permissions. File ownership is not restored.
 <p>Restored files are written only inside the destination directory. A snapshot
 entry whose path would resolve outside it, for example through <code>..</code> components,
 is reported as failed and skipped.</p>
+<p>The FTP server follows symbolic links in every path it receives, so Plakar
+writes an entry only when its parent is the destination directory or a directory
+created by the same restore. Entries below any other existing directory are
+reported as failed. For example, if <code>/srv/restore/logs</code> already exists, every
+entry below <code>logs</code> fails. Restore into an empty directory, or remove the
+existing entries first.</p>
 
 
 <h3 id="example" class="group pr-8">Example

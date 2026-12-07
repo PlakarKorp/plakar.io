@@ -67,8 +67,13 @@
 - [Supervision and Metrics](https://www.plakar.io/docs/control-plane/edges/monitoring/index.md): Health, readiness, and Prometheus metrics endpoints exposed by edges.
 
 
-## [Backup & Restore](https://www.plakar.io/docs/control-plane/backup-and-restore/index.md)
+## [Data Protection](https://www.plakar.io/docs/control-plane/backup-and-restore/index.md)
 
+- [Running Backups](https://www.plakar.io/docs/control-plane/backup-and-restore/backup/index.md): Back up any resource of the organization, immediately or on a schedule.
+- [Restoring Data](https://www.plakar.io/docs/control-plane/backup-and-restore/restore/index.md): Restore a whole restore point, or a single file or folder from it.
+- [Checking Stores](https://www.plakar.io/docs/control-plane/backup-and-restore/check/index.md): Verify the restore points of a store.
+- [Syncing Stores](https://www.plakar.io/docs/control-plane/backup-and-restore/sync/index.md): Copy the restore points of a store to another store.
+- [Restore Points](https://www.plakar.io/docs/control-plane/backup-and-restore/restore-points/index.md): Every restore point of the organization in one list, grouped by day, with filters and actions.
 
 
 ## [Scheduling](https://www.plakar.io/docs/control-plane/scheduling/index.md)
