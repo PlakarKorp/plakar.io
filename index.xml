@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 22:27:32 +0100</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 07 Dec 2026 22:31:43 +0100</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Microsoft Entra ID</title>
@@ -16,6 +16,16 @@
       
       <guid>https://www.plakar.io/docs/control-plane/guides/single-sign-on/entra-id/</guid>
       <description>Register Plakar Control Plane as an application in Microsoft Entra ID, and add it as a single sign-on provider.</description>
+      
+    </item>
+    
+    <item>
+      <title>Setting Up a virt-v2v Edge</title>
+      <link>https://www.plakar.io/docs/control-plane/guides/vmware/virt-v2v-edge/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/guides/vmware/virt-v2v-edge/</guid>
+      <description>Prepare an Ubuntu VM on vSphere as an edge that converts VMware virtual machines with virt-v2v.</description>
       
     </item>
     
@@ -1540,6 +1550,16 @@
     </item>
     
     <item>
+      <title>Hosting a Package Repository</title>
+      <link>https://www.plakar.io/docs/control-plane/guides/self-hosted-package-repository/</link>
+      <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/guides/self-hosted-package-repository/</guid>
+      <description>Set up self-hosted repositories so Plakar Control Plane can fetch integrations and appliance components without reaching plakar.io.</description>
+      
+    </item>
+    
+    <item>
       <title>Updating Proxmox ISO</title>
       <link>https://www.plakar.io/docs/control-plane/operations/updating/proxmox/</link>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
@@ -1986,6 +2006,16 @@
       
       <guid>https://www.plakar.io/docs/control-plane/access-control/two-factor-authentication/</guid>
       <description>Secure your Plakar Control Plane account with two-factor authentication.</description>
+      
+    </item>
+    
+    <item>
+      <title>MTU and Jumbo Frames</title>
+      <link>https://www.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/</link>
+      <pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/</guid>
+      <description>Background on Ethernet MTU, jumbo frames, and TCP MSS, and why they matter for control plane deployments.</description>
       
     </item>
     
@@ -3010,16 +3040,6 @@
     </item>
     
     <item>
-      <title>MTU and Jumbo Frames</title>
-      <link>https://www.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/</link>
-      <pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/</guid>
-      <description>Background on Ethernet MTU, jumbo frames, and TCP MSS, and why they matter for control plane deployments.</description>
-      
-    </item>
-    
-    <item>
       <title>Using Plakar UI</title>
       <link>https://www.plakar.io/docs/community/v1.0.5/guides/using-plakar-ui/</link>
       <pubDate>Thu, 04 Jun 2026 00:00:00 +0000</pubDate>
@@ -3116,16 +3136,6 @@
       
       <guid>https://www.plakar.io/docs/control-plane/access-control/permissions/residency-admin/</guid>
       <description>Decides where the data of an organization is allowed to live.</description>
-      
-    </item>
-    
-    <item>
-      <title>Hosting a Package Repository</title>
-      <link>https://www.plakar.io/docs/control-plane/guides/self-hosted-package-repository/</link>
-      <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/docs/control-plane/guides/self-hosted-package-repository/</guid>
-      <description>Set up self-hosted repositories so Plakar Control Plane can fetch integrations and appliance components without reaching plakar.io.</description>
       
     </item>
     
@@ -4580,6 +4590,16 @@
     </item>
     
     <item>
+      <title>NFS v1.1.4</title>
+      <link></link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Removes the &lt;code&gt;port&lt;/code&gt; option.</description>
+      
+    </item>
+    
+    <item>
       <title>Backup for Freedom: OVHcloud Backup Center runs on Plakar</title>
       <link>https://www.plakar.io/posts/2026-11-20/ovhcloud-backup-center-plakar/</link>
       <pubDate>Fri, 20 Nov 2026 09:00:00 +0100</pubDate>
@@ -4626,6 +4646,16 @@
       
       <guid>https://www.plakar.io/integrations/ldap/</guid>
       <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Notion v1.1.0</title>
+      <link></link>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Rewrites the integration on Notion API version 2026-03-11, with files, comments and views, and restores as copies under a page.</description>
       
     </item>
     
@@ -4746,6 +4776,16 @@
       
       <guid></guid>
       <description>Keeps TLS on with &lt;code&gt;insecure=false&lt;/code&gt;, parses &lt;code&gt;force&lt;/code&gt; as a boolean, and checks the Vault server when a secret provider is configured.</description>
+      
+    </item>
+    
+    <item>
+      <title>NFS v1.1.3</title>
+      <link></link>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Replaces existing files on restore and keeps directories created by a restore private.</description>
       
     </item>
     

@@ -18,6 +18,14 @@ tutorials related to Plakar and supported platforms.
 
 
 
+## [Hosting a Package Repository](https://www.plakar.io/docs/control-plane/guides/self-hosted-package-repository/index.md)
+
+
+
+## [MTU and Jumbo Frames](https://www.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/index.md)
+
+
+
 ## [Scaleway](https://www.plakar.io/docs/control-plane/guides/scaleway/index.md)
 
 - [Managing IAM Policies and API Keys](https://www.plakar.io/docs/control-plane/guides/scaleway/iam-and-api-keys/index.md): How to create Scaleway IAM policies, applications, and API keys for use with Plakar Control Plane.
@@ -56,12 +64,9 @@ tutorials related to Plakar and supported platforms.
 - [Kubernetes Service Accounts and RBAC](https://www.plakar.io/docs/control-plane/guides/kubernetes/kubernetes-rbac/index.md): Create least-privilege Kubernetes service accounts for the Kubernetes integration and inventory.
 
 
-## [MTU and Jumbo Frames](https://www.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/index.md)
+## [VMware](https://www.plakar.io/docs/control-plane/guides/vmware/index.md)
 
-
-
-## [Hosting a Package Repository](https://www.plakar.io/docs/control-plane/guides/self-hosted-package-repository/index.md)
-
+- [Setting Up a virt-v2v Edge](https://www.plakar.io/docs/control-plane/guides/vmware/virt-v2v-edge/index.md): Prepare an Ubuntu VM on vSphere as an edge that converts VMware virtual machines with virt-v2v.
 
 
 ## [Single Sign-On](https://www.plakar.io/docs/control-plane/guides/single-sign-on/index.md)

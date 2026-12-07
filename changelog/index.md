@@ -19,10 +19,21 @@
 - [Plakar Operator v0.0.2](index.md): Adds Destination, task, and multi-group CRDs, a Helm chart, and a full regression test suite backed by a fake control plane.
 
 
+## [Notion](https://www.plakar.io/changelog/notion/index.md)
+
+- [Notion v1.1.0](index.md): Rewrites the integration on Notion API version 2026-03-11, with files, comments and views, and restores as copies under a page.
+
+
 ## [HashiCorp Vault](https://www.plakar.io/changelog/vault/index.md)
 
 - [HashiCorp Vault v1.1.13](index.md): Restores now fail when the snapshot cannot be staged locally.
 - [HashiCorp Vault v1.1.11](index.md): Keeps TLS on with <code>insecure=false</code>, parses <code>force</code> as a boolean, and checks the Vault server when a secret provider is configured.
+
+
+## [NFS](https://www.plakar.io/changelog/nfs/index.md)
+
+- [NFS v1.1.4](index.md): Removes the <code>port</code> option.
+- [NFS v1.1.3](index.md): Replaces existing files on restore and keeps directories created by a restore private.
 
 
 ## [MongoDB](https://www.plakar.io/changelog/mongodb/index.md)

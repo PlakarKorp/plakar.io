@@ -86,17 +86,16 @@ perform a full restore first.
 
 ## Current Limitations
 
-The Notion integration is in beta and has some known limitations:
+The Notion integration has the following limitations:
 
 - **Permission Model**: The integration must be manually shared with each
   top-level page. Pages not explicitly shared will not be backed up, even if
   they are linked from shared pages.
-- **Block Compatibility**: Some third-party or custom Notion blocks may not
-  serialize perfectly. Core Notion blocks are fully supported.
-- **Media Restoration**: Due to current Notion API limitations, media files
-  (images, documents) cannot be restored directly to Notion. You can restore
-  media to the filesystem and manually re-upload. We are actively working on a
-  solution for this.
+- **Block Compatibility**: Blocks the Notion API cannot create, such as
+  templates and meeting notes, are left out of a restore with a warning.
+- **Restore as a Copy**: Notion assigns new IDs to what it creates, so a restore
+  recreates the backup as a copy under a target page and leaves the originals
+  untouched.
 - **Restoration Target**: Restoring to Notion requires a valid Notion Page ID as
   the destination. You cannot create new top-level pages via the API.
 

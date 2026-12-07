@@ -127,6 +127,8 @@
 
 - [Automating Backups](https://www.plakar.io/docs/control-plane/guides/automated-backups/index.md): Back up the resources of a cloud account automatically, from discovery to scheduled backups, with an inventory, configuration bundles and SLA policies.
 - [Managing passphrases](https://www.plakar.io/docs/control-plane/guides/managing-passphrases/index.md): How store passphrases work in Plakar Control Plane and how to change the passphrase used by a store.
+- [Hosting a Package Repository](https://www.plakar.io/docs/control-plane/guides/self-hosted-package-repository/index.md): Set up self-hosted repositories so Plakar Control Plane can fetch integrations and appliance components without reaching plakar.io.
+- [MTU and Jumbo Frames](https://www.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/index.md): Background on Ethernet MTU, jumbo frames, and TCP MSS, and why they matter for control plane deployments.
 - [Scaleway](https://www.plakar.io/docs/control-plane/guides/scaleway/index.md): Guides and tutorials for configuring Scaleway services with Plakar.
 - [AWS](https://www.plakar.io/docs/control-plane/guides/aws/index.md): Guides and tutorials for configuring AWS services with Plakar.
 - [Google Cloud](https://www.plakar.io/docs/control-plane/guides/google-cloud/index.md): Guides and tutorials for configuring Google Cloud services with Plakar.
@@ -134,8 +136,7 @@
 - [OpenStack](https://www.plakar.io/docs/control-plane/guides/openstack/index.md): Guides and tutorials for configuring OpenStack services with Plakar.
 - [Windows](https://www.plakar.io/docs/control-plane/guides/windows/index.md): Guides and tutorials for configuring Windows hosts for use with Plakar.
 - [Kubernetes](https://www.plakar.io/docs/control-plane/guides/kubernetes/index.md): Guides and tutorials for using Plakar with Kubernetes.
-- [MTU and Jumbo Frames](https://www.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/index.md): Background on Ethernet MTU, jumbo frames, and TCP MSS, and why they matter for control plane deployments.
-- [Hosting a Package Repository](https://www.plakar.io/docs/control-plane/guides/self-hosted-package-repository/index.md): Set up self-hosted repositories so Plakar Control Plane can fetch integrations and appliance components without reaching plakar.io.
+- [VMware](https://www.plakar.io/docs/control-plane/guides/vmware/index.md): Guides and tutorials for configuring VMware vSphere with Plakar.
 - [Single Sign-On](https://www.plakar.io/docs/control-plane/guides/single-sign-on/index.md): Guides for setting up an identity provider for single sign-on with Plakar Control Plane.
 
 
