@@ -17,7 +17,7 @@
         class="py-1 text-sm border-dotted border-neutral-300 border-s -ms-5 ps-5">
         <a href="{{ $post.RelPermalink }}">
           {{ i18n "article.part" }} {{ $post.Params.series_order }}:
-          {{ $post.Params.title }}
+          {{ $post.Title | emojify }}
         </a>
       </div>
     {{ end }}
