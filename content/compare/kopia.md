@@ -13,14 +13,14 @@ plakar_version: "Plakar 1.1.8"
 competitor: "Kopia"
 competitor_short: "Kopia"
 competitor_version: "0.23.1"
-verified: "2026-10-23"
+verified: "2026-12-07"
 secondary_cta_label: "Install Plakar"
 secondary_cta_url: "/download/"
 verdict:
   "Kopia and Plakar are the two closest engines in open source backup: both use
   content-defined chunking, both encrypt by default, both support Object Lock.
-  Kopia adds a desktop app, a built-in scheduler and repo-wide deduplication,
-  and it is the data mover inside Velero, OADP and Kasten. Plakar adds
+  Kopia adds a desktop app, a built-in scheduler and notifications, and it is
+  the data mover inside Velero, OADP and Kasten. Plakar adds
   application-aware sources (VMs, databases, Kubernetes), restore from any
   source into any destination, and cryptography reviewed by an independent
   cryptographer in 2025. Pick Kopia for file backups from laptops and servers
@@ -28,21 +28,22 @@ verdict:
 highlights:
   - title: "Sources beyond files"
     text:
-      "Kopia backs up files and directories, with Windows VSS as an experimental
-      CLI policy. Databases and ZFS snapshots are before and after scripts you
+      "Kopia backs up files and directories, with Windows VSS through a CLI
+      policy setting. Databases and ZFS snapshots are before and after scripts you
       write. Plakar has connectors for VMware, Proxmox, OpenStack, Kubernetes,
       PostgreSQL, MySQL, MongoDB, SQL Server, Windows VSS and cloud drives."
   - title: "Restore into any destination"
     text:
-      "A Plakar snapshot restores to any destination connector: a filesystem
-      backup into S3, a Kubernetes namespace into another cluster. Kopia
+      "A Plakar snapshot restores through a different connector than its
+      source: a filesystem backup into S3, a Kubernetes namespace into another
+      cluster. Kopia
       restores files to a directory or a zip or tar archive, or mounts the
       snapshot."
-  - title: "Audited encryption, independent snapshots"
+  - title: "An audited cryptographic design"
     text:
-      "Both tools encrypt by default with keys only you hold. Plakar's engine
-      (AES-256-GCM-SIV, Argon2id, BLAKE3) was audited by an independent
-      cryptographer in 2025."
+      "Both tools encrypt by default with keys only you hold. Plakar's
+      cryptographic design (AES-256-GCM-SIV, Argon2id, BLAKE3) was audited by
+      an independent cryptographer in February 2025, before version 1.0."
 table:
   - section: "Architecture and licensing"
     rows:
@@ -60,10 +61,10 @@ table:
           {
             status: "partial",
             note:
-              "Single binary. Optional kopia server proxies a repository with
-              per-user accounts and lists snapshots from every user and host. No
-              fleet console that schedules or monitors clients. KopiaUI desktop
-              for Windows, macOS, Linux.",
+              "Single binary. Optional kopia server with per-user accounts lists
+              snapshots from every user and host. Policies stored in the
+              repository set schedules and retention per host or user. No fleet
+              monitoring console. KopiaUI desktop for Windows, macOS, Linux.",
           }
       - capability: "Open source engine and format"
         hint: "Can you read your backups without the project?"
@@ -145,9 +146,9 @@ table:
             status: "yes",
             note:
               "Object Lock (governance or compliance mode) on S3 and
-              S3-compatible storage including B2, Azure and GCS, set when the
-              repository is created. Lock extension during full maintenance is
-              opt-in.",
+              S3-compatible storage, Azure Blob and GCS, and B2 through its S3
+              API. Set at creation or later with repository set-parameters.
+              Lock extension is opt-in.",
           }
       - capability: "Multi-user access control"
         plakar:
@@ -195,8 +196,9 @@ table:
           {
             status: "partial",
             note:
-              "No database connectors. Dump before a snapshot with a before
-              action script you write and maintain.",
+              "No database connectors. Pipe a dump into snapshot create
+              --stdin-file, or run it from a before action script you write and
+              maintain.",
           }
       - capability: "Windows VSS"
         plakar:
@@ -249,8 +251,8 @@ table:
           {
             status: "yes",
             note:
-              "S3 and compatibles, Azure Blob, Google Cloud Storage, SFTP, FTP,
-              NFS, SMB, WebDAV, OCI registry, rclone. No tape.",
+              "S3 and compatibles, Azure Blob, Google Cloud Storage, SFTP, OCI
+              registry, supported rclone remotes, local disk. No tape.",
           }
         competitor:
           {
@@ -332,8 +334,8 @@ sections_intro:
 sections:
   - heading: "Files only, or application-aware sources"
     competitor_text:
-      "Kopia snapshots files and directories on Linux, macOS and Windows. That
-      is the whole source list. On Windows, a CLI policy setting can read from a
+      "Kopia snapshots files and directories on Linux, macOS and Windows, and
+      it can snapshot a stream from stdin. On Windows, a CLI policy setting can read from a
       VSS shadow copy (shipped as experimental in 0.16). For a database or a ZFS
       snapshot, you enable actions and write a before script and an after
       script. Kopia runs them around the snapshot. The scripts are yours to
@@ -379,9 +381,7 @@ sections:
       Velero's built-in data mover. Red Hat OADP and Veeam Kasten use it the
       same way. This is a real strength: a lot of Kubernetes backup traffic runs
       through Kopia code. It is also indirect. Kopia itself has no Kubernetes
-      connector, no operator and no CRDs. Velero's docs warn that large files
-      take a long time to scan even when little has changed, and that many small
-      files use a lot of CPU and memory."
+      connector, no operator and no CRDs."
     plakar_text:
       "Plakar has its own Kubernetes connector. It backs up resources, CSI
       volume snapshots, PVCs and KubeVirt VMs, with namespace remapping on
@@ -398,19 +398,21 @@ sections:
   - heading: "Where Kopia is ahead today"
     competitor_text:
       "Kopia ships a desktop app for Windows, macOS and Linux, and a policy
-      engine that schedules snapshots and retention without cron. Deduplication
-      is repository-wide across all hosts and users. Object Lock support is
+      engine that schedules snapshots and retention without cron. It sends
+      email, Pushover and webhook notifications, and changes the repository
+      password in place. Object Lock support is
       built in, with opt-in lock extension during full maintenance, and optional
       Reed-Solomon error correction exists (experimental). The repository server
       gives per-user accounts and TLS. The community is much larger: about
-      14,400 GitHub stars and 155 contributors, and Kopia code runs inside
+      15,100 GitHub stars and 160 contributors, and Kopia code runs inside
       Velero, OADP and Kasten. Every component is open; there are no closed
       connectors."
     plakar_text:
       "Plakar has no scheduler and no desktop app; the web UI runs with plakar
-      ui. Deduplication stays inside one store. Immutability depends on the
-      backend's object lock with no lock management in Plakar itself. The
-      community is smaller (about 2,100 stars, 43 contributors), five connectors
+      ui. A store passphrase can only be changed by syncing to a new store.
+      Immutability depends on the backend's object lock with no lock management
+      in Plakar itself. The community is smaller (about 2,500 stars, 46
+      contributors), five connectors
       are closed, and the format has no reader outside the Plakar toolchain. If
       you back up files from many laptops and want a GUI with a scheduler, Kopia
       is the simpler choice today."
@@ -421,7 +423,8 @@ choose_competitor:
     Control Plane."
   - "You already run Velero, Red Hat OADP or Veeam Kasten and want the same
     engine on your servers."
-  - "You want one repository that deduplicates across every host and user."
+  - "You want email, Pushover or webhook notifications, and a repository
+    password you can change in place."
   - "You want every component open source with no account needed for any
     connector."
 choose_plakar:
@@ -431,7 +434,8 @@ choose_plakar:
     a filesystem."
   - "You want an engine whose encryption was audited by an independent
     cryptographer."
-  - "You want a built-in web UI to browse, diff and restore."
+  - "You want a portable single-file archive (ptar) for offline copies of your
+    snapshots."
   - "You want a clear next step up: Plakar Control Plane reads the same stores
     when you need a control plane."
 faq:
@@ -440,9 +444,9 @@ faq:
       "For file backups, both work. Plakar adds application-aware sources
       (VMware, Proxmox, OpenStack, Kubernetes, PostgreSQL, MySQL, MongoDB, SQL
       Server, cloud drives) and restore into any destination. Kopia adds
-      KopiaUI, a scheduler, repo-wide dedup and its role inside Velero. Test
-      both on your data; neither project publishes dedup ratios or throughput
-      numbers."
+      KopiaUI, a scheduler, notifications and its role inside Velero. Test both
+      on your data: Kopia links a benchmark run by Kasten and Plakar publishes
+      its own timings, but there is no independent head-to-head."
   - q: "Does Kopia back up databases or VMs?"
     a:
       "Not natively. Kopia backs up files and directories. Its docs show how to
@@ -473,8 +477,8 @@ faq:
   - q: "How mature is Plakar compared with Kopia?"
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May
-      2025, after an independent review of its cryptography in February 2025,
-      with nine stable releases between June and October 2026. Kopia has a
+      2025, after an independent review of its cryptography in February 2025.
+      Version 1.1 followed in June 2026. Kopia has a
       longer public track record and more users, and if that is your first
       criterion it is the safer pick today. Plakar's answer is proof over
       promises: check any snapshot without restoring, read the code, read the
@@ -526,6 +530,16 @@ sources:
     url: "https://docs.okd.io/4.20/backup_and_restore/application_backup_and_restore/installing/about-oadp-data-mover.html"
   - label: "Veeam Kasten storage repositories API"
     url: "https://docs.kasten.io/latest/api/repositories/"
+  - label: "Kopia 0.18.0 release notes, notifications"
+    url: "https://github.com/kopia/kopia/releases/tag/v0.18.0"
+  - label: "Kopia FAQ, changing the repository password"
+    url: "https://kopia.io/docs/faqs/"
+  - label: "Kopia snapshot create, --stdin-file"
+    url: "https://kopia.io/docs/reference/command-line/common/snapshot-create/"
+  - label: "Kopia features, speed and benchmark link"
+    url: "https://kopia.io/docs/features/"
+  - label: "Plakar, managing passphrases"
+    url: "https://www.plakar.io/docs/community/main/guides/managing-passphrases/"
   - label: "Plakar integrations list"
     url: "https://www.plakar.io/integrations/"
   - label: "Plakar cryptography review by Jean-Philippe Aumasson (2025)"

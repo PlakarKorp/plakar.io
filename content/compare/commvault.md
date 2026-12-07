@@ -261,8 +261,8 @@ table:
           {
             status: "yes",
             note:
-              "S3 and any S3-compatible, Azure Blob, Google Cloud Storage, SFTP,
-              FTP, NFS, SMB, WebDAV, OCI registry. No tape.",
+              "S3 and any S3-compatible, Azure Blob, Google Cloud Storage, SFTP
+              and OCI registry. No tape.",
           }
         competitor:
           {

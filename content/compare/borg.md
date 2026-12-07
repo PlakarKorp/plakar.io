@@ -14,7 +14,7 @@ plakar_version: "Plakar 1.1.8"
 competitor: "BorgBackup"
 competitor_short: "Borg"
 competitor_version: "1.4.5 (2.0 in beta)"
-verified: "2026-10-23"
+verified: "2026-12-07"
 secondary_cta_label: "Install Plakar"
 secondary_cta_url: "/download/"
 verdict:
@@ -33,7 +33,7 @@ highlights:
       SSHFS mount. S3/B2 and SFTP backends, plus Azure, GCS and others through
       rclone, arrive only in the 2.0 beta, which the project says is not for
       production. Plakar writes to S3 and S3-compatible stores, Azure Blob,
-      Google Cloud Storage, SFTP, NFS, SMB and more today."
+      Google Cloud Storage, SFTP and an OCI registry today."
   - title: "Application-aware sources, not only paths"
     text:
       "Borg reads filesystem paths, stdin and raw devices. Databases need a dump
@@ -75,7 +75,8 @@ table:
             status: "yes",
             note:
               "Plakar and the Kloset engine are ISC. Five connectors are closed
-              but free in Plakar Community. No third-party reader yet.",
+              but free in Plakar Community. Prebuilt connector packages need a
+              free account, or a build from source. No third-party reader yet.",
           }
         competitor:
           {
@@ -90,7 +91,7 @@ table:
             status: "yes",
             note:
               "Single Go binary for Linux, macOS, FreeBSD and Windows, amd64 and
-              arm64. Windows since 1.1, no bare-metal image.",
+              arm64. No bare-metal image.",
           }
         competitor:
           {
@@ -105,8 +106,8 @@ table:
           {
             status: "partial",
             note:
-              "Repository since March 2021, version 1.0 in May 2025, nine stable
-              releases between June and October 2026.",
+              "Repository since March 2021, version 1.0 in May 2025, version 1.1
+              in June 2026.",
           }
         competitor:
           {
@@ -127,7 +128,8 @@ table:
           {
             status: "yes",
             note:
-              "BorgBase and Hetzner Storage Box run borg on the server side.",
+              "BorgBase, Hetzner Storage Box and rsync.net run borg on the
+              server side.",
           }
 
   - section: "Storage engine and security"
@@ -147,6 +149,19 @@ table:
               "Content-defined chunking across files, machines and history in
               one repository. One writer at a time in 1.x.",
           }
+      - capability: "Compression"
+        plakar:
+          {
+            status: "yes",
+            note: "LZ4 on every chunk, on by default. No choice of algorithm.",
+          }
+        competitor:
+          {
+            status: "yes",
+            note:
+              "lz4 by default, or zstd, zlib and lzma with levels, or auto to
+              skip data that does not compress.",
+          }
       - capability: "Encryption with keys you hold"
         plakar:
           {
@@ -163,6 +178,34 @@ table:
               stay on the client (keyfile) or in the repo under your passphrase
               (repokey); the server sees ciphertext. AEAD modes in the 2.0 beta.",
           }
+      - capability: "Change the passphrase"
+        plakar:
+          {
+            status: "partial",
+            note:
+              "Not in place. Create a new store with the new passphrase and
+              sync the snapshots into it.",
+          }
+        competitor:
+          {
+            status: "yes",
+            note: "borg key change-passphrase changes it in place.",
+          }
+      - capability: "Copy snapshots to a second store"
+        plakar:
+          {
+            status: "yes",
+            note:
+              "plakar sync copies snapshots to, from or both ways with another
+              store on any backend.",
+          }
+        competitor:
+          {
+            status: "partial",
+            note:
+              "No command in 1.x: the FAQ says to run borg create against each
+              repository. borg transfer arrives with 2.0.",
+          }
       - capability: "Immutability"
         plakar:
           {
@@ -176,7 +219,7 @@ table:
             status: "partial",
             note:
               "Append-only only protects segment files: delete and prune are
-              still accepted, a later normal-mode write purges data, and
+              still accepted, borg compact in normal mode removes the data, and
               recovery is a manual rollback.",
           }
       - capability: "Access control and audit log"
@@ -203,7 +246,7 @@ table:
             status: "yes",
             note:
               "S3 and any S3-compatible, Azure Blob, Google Cloud Storage, SFTP,
-              FTP, NFS, SMB, WebDAV, OCI registry, local disk.",
+              OCI registry, supported rclone remotes, local disk.",
           }
         competitor:
           {
@@ -314,10 +357,11 @@ table:
           }
         competitor:
           {
-            status: "no",
+            status: "partial",
             note:
-              "JSON output only. No management API. The 2.0 beta adds a REST
-              storage protocol for repositories, not for management.",
+              "Documented CLI and JSON interface that Vorta and borgmatic build
+              on. No HTTP or management API. The 2.0 beta adds a REST storage
+              protocol for repositories, not for management.",
           }
       - capability: "Restore anywhere"
         plakar:
@@ -347,8 +391,8 @@ table:
           {
             status: "yes",
             note:
-              "borg check with verify-data. The docs note it cannot catch data
-              that was already corrupt at ingest.",
+              "borg check verifies repository and archive consistency, and
+              --verify-data reads and checks every chunk.",
           }
       - capability: "Browse a backup without restoring"
         plakar:
@@ -360,11 +404,11 @@ table:
           }
         competitor:
           {
-            status: "partial",
+            status: "yes",
             note:
-              "FUSE mount of any archive, plus borg list and borg diff. No
-              built-in UI, and no FUSE mount in the macOS binaries. The 2.0 beta
-              adds borg webdav to serve archives over HTTP.",
+              "FUSE mount of any archive, plus borg list and borg diff. The
+              macOS binaries ship without FUSE support. The 2.0 beta adds borg
+              webdav to serve archives over HTTP.",
           }
       - capability: "Built-in UI"
         plakar:
@@ -396,8 +440,7 @@ sections:
       only, not for production, and 2.0 has no release date."
     plakar_text:
       "Plakar writes a Kloset store to S3 and any S3-compatible service, Azure
-      Blob, Google Cloud Storage, SFTP, FTP, NFS, SMB, WebDAV, an OCI registry
-      or a local disk. Nothing runs on the storage side. The same store can be
+      Blob, Google Cloud Storage, SFTP, an OCI registry or a local disk. Nothing runs on the storage side. The same store can be
       synced to another backend with plakar sync, and exported as a portable
       ptar archive."
     bullets:
@@ -434,7 +477,7 @@ sections:
       "Borg's append-only repository flag, or a forced borg serve command, is a
       documented protection against a hacked client deleting backups. The notes
       also say what it does not cover: delete and prune commands are still
-      accepted, a single write in normal mode purges the data, and recovery
+      accepted, a borg compact run in normal mode removes the data, and recovery
       means rolling back segment files by hand. In 1.x a repository also takes
       an exclusive lock, so one client writes at a time."
     plakar_text:
@@ -461,8 +504,8 @@ sections:
       side. Any SSH box you already have can be a target."
     plakar_text:
       "Plakar's stable series is younger (1.0 in May 2025, repository since
-      2021), with about 2,100 stars and 43 contributors, and releases every two
-      to three weeks. There is no third-party reader for the Kloset format yet,
+      2021), with about 2,500 stars and 46 contributors. There is no third-party
+      reader for the Kloset format yet,
       no built-in scheduler, and five connectors are closed. If you only back up
       files to an SSH host and want the longest track record, Borg is the safer
       choice today."
@@ -508,27 +551,28 @@ faq:
       "No. Borg's notes say append-only only affects the low-level structure of
       the repository. It makes deletes recoverable by a manual rollback, but
       delete and prune commands are still accepted. Plakar does not claim WORM
-      by itself either. Both rely on the storage layer, and Plakar can write to
-      buckets with object lock enabled."
+      by itself either. Both rely on the storage layer. Plakar writes to S3,
+      Azure Blob and GCS natively, where object lock is a bucket setting."
   - q: "How does deduplication compare?"
     a:
       "Both use content-defined chunking and deduplicate across everything in
-      one repository or store, not across repositories. Borg publishes one
-      figure: about one million unchanged files in about four minutes on
-      server-grade hardware. Plakar's dated benchmark is one million items
-      backed up in about two minutes on a 14-core Mac mini. Neither publishes a
-      dedup ratio, so test on your own data."
+      one repository or store, not across repositories. Each project publishes
+      one figure, and they do not measure the same thing. Borg: about one
+      million unchanged files rescanned in about four minutes on server-grade
+      hardware. Plakar: one million items backed up in about two minutes on a
+      14-core Mac mini. Neither publishes a dedup ratio, so test on your own
+      data."
   - q: "What happens to Borg 1.x repositories when 2.0 ships?"
     a:
       "Borg 2.0 cannot open 1.x repositories directly. The migration path is
       borg transfer from a 1.x repository into a new 2.0 repository, which takes
-      time and space. As of October 2026, 2.0 is still in beta, and the legacy
+      time and space. As of December 2026, 2.0 is still in beta, and the legacy
       crypto code needed to read 1.x repositories is planned for removal in 2.1."
   - q: "How mature is Plakar compared with Borg?"
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May
-      2025, after an independent review of its cryptography in February 2025,
-      with nine stable releases between June and October 2026. Borg has a longer
+      2025, after an independent review of its cryptography in February 2025.
+      Version 1.1 followed in June 2026. Borg has a longer
       public track record and more users, and if that is your first criterion it
       is the safer pick today. Plakar's answer is that you can check it
       yourself: plakar check on every snapshot, open code, and a public
@@ -554,6 +598,14 @@ sources:
     url: "https://github.com/borgbackup/borg/releases/tag/2.0.0b25"
   - label: "Borg 1.4.5 release notes: no FUSE mount in the macOS binaries"
     url: "https://github.com/borgbackup/borg/releases/tag/1.4.5"
+  - label: "Borg, key management commands"
+    url: "https://borgbackup.readthedocs.io/en/stable/usage/key.html"
+  - label: "Borg FAQ, copying or having several repositories"
+    url: "https://borgbackup.readthedocs.io/en/stable/faq.html"
+  - label: "Borg, compression options"
+    url: "https://borgbackup.readthedocs.io/en/stable/usage/help.html"
+  - label: "Plakar, managing passphrases"
+    url: "https://www.plakar.io/docs/community/main/guides/managing-passphrases/"
   - label: "Borg internals: security and threat model"
     url: "https://borgbackup.readthedocs.io/en/stable/internals/security.html"
   - label: "Borg init: encryption modes, including none and repokey"
