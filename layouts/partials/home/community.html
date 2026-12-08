@@ -36,7 +36,7 @@
               {{/* Each half repeats the list so it is always wider than the screen */}}
               <div class="flex gap-3 pr-3" {{ if eq . 2 }}aria-hidden="true"{{ end }}>
                 {{ range (seq 3) }}{{ range $list }}
-                  <a href="https://github.com/{{ .login }}" target="_blank" rel="noopener" title="{{ .login }}" class="block shrink-0 w-10 h-10 rounded-xl border border-ui-neutral-200 bg-ui-neutral-50 overflow-hidden grayscale-[35%] hover:grayscale-0 hover:scale-110 transition">
+                  <a href="https://github.com/{{ .login }}" target="_blank" rel="noopener" title="{{ .login }}" class="block shrink-0 w-10 h-10 rounded-xl border border-ui-neutral-200 bg-ui-neutral-50 overflow-hidden grayscale-35 hover:grayscale-0 hover:scale-110 transition">
                     <img src="https://avatars.githubusercontent.com/u/{{ .id }}?s=80&v=4" alt="{{ .login }}" width="40" height="40" loading="lazy" class="w-full h-full object-cover">
                   </a>
                 {{ end }}{{ end }}
