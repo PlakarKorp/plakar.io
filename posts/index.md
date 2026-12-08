@@ -4,6 +4,10 @@
 
 
 
+## [The physics of data: who controls your center of gravity?](https://www.plakar.io/posts/2026-12-07/the-physics-of-data/index.md)
+
+
+
 ## [Recent advances in cryptanalysis: what it means for Plakar](https://www.plakar.io/posts/2026-12-03/recent-advances-in-cryptanalysis-what-it-means-for-plakar/index.md)
 
 
