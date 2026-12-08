@@ -51,32 +51,32 @@
 
       <!-- Right: animated control-plane demo -->
       <div id="hv2-demo" class="relative select-none">
-        <div class="rounded-xl border border-slate-200 shadow-2xl shadow-slate-300/40 overflow-hidden bg-white">
+        <div class="rounded-xl border border-slate-200 dark:border-ui-neutral-200 shadow-2xl shadow-slate-300/40 dark:shadow-black/40 overflow-hidden bg-white dark:bg-ui-white">
           <!-- browser chrome -->
-          <div class="flex items-center gap-3 px-4 py-2.5 bg-slate-100 border-b border-slate-200">
+          <div class="flex items-center gap-3 px-4 py-2.5 bg-slate-100 dark:bg-ui-neutral-100 border-b border-slate-200 dark:border-ui-neutral-200">
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-3 rounded-full bg-red-400"></span>
               <span class="w-3 h-3 rounded-full bg-amber-400"></span>
               <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
             </div>
-            <div class="flex-1 bg-white rounded-md px-3 py-1 text-[11px] text-slate-400 font-mono border border-slate-200">plakar.mycie.com</div>
+            <div class="flex-1 bg-white dark:bg-ui-white rounded-md px-3 py-1 text-[11px] text-slate-400 dark:text-ui-neutral-500 font-mono border border-slate-200 dark:border-ui-neutral-200">plakar.mycie.com</div>
           </div>
 
           <!-- demo body -->
           <div class="relative h-125 overflow-hidden">
             <!-- header row -->
-            <div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-100">
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-100 dark:border-ui-neutral-200">
               <div class="flex items-center gap-2">
-                <span class="text-sm font-semibold text-slate-800">Resources</span>
-                <span class="text-[11px] text-slate-400">AWS inventory</span>
+                <span class="text-sm font-semibold text-slate-800 dark:text-ui-neutral-900">Resources</span>
+                <span class="text-[11px] text-slate-400 dark:text-ui-neutral-500">AWS inventory</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Production</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Operation</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-ui-neutral-100 text-slate-500 dark:text-ui-neutral-600">Production</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-ui-neutral-100 text-slate-500 dark:text-ui-neutral-600">Operation</span>
               </div>
             </div>
             <!-- column headers -->
-            <div class="flex items-center px-4 py-2 text-[10px] uppercase tracking-wider text-slate-400 font-semibold border-b border-slate-100">
+            <div class="flex items-center px-4 py-2 text-[10px] uppercase tracking-wider text-slate-400 dark:text-ui-neutral-500 font-semibold border-b border-slate-100 dark:border-ui-neutral-200">
               <span class="flex-1">Resource</span>
               <span class="w-24">Type</span>
               <span class="w-20">Apps</span>
@@ -84,121 +84,121 @@
             </div>
 
             <!-- expandable row: app-server-01 -->
-            <div id="hv2-d-row1" class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100 cursor-pointer" onclick="hv2ToggleExpand()">
+            <div id="hv2-d-row1" class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100 dark:border-ui-neutral-200 cursor-pointer" onclick="hv2ToggleExpand()">
               <span class="flex-1 flex items-center gap-1.5">
-                <span id="hv2-d-chevron" class="block w-3 h-3 text-slate-400 transition-transform">{{ partial "icon.html" "ri/arrow-right-s-line" }}</span>
-                <span class="font-medium text-slate-800">app-server-01</span>
+                <span id="hv2-d-chevron" class="block w-3 h-3 text-slate-400 dark:text-ui-neutral-500 transition-transform">{{ partial "icon.html" "ri/arrow-right-s-line" }}</span>
+                <span class="font-medium text-slate-800 dark:text-ui-neutral-900">app-server-01</span>
               </span>
-              <span class="w-24 text-xs text-slate-500">EC2</span>
+              <span class="w-24 text-xs text-slate-500 dark:text-ui-neutral-600">EC2</span>
               <span class="w-20 flex items-center gap-1">__GITLAB__ __MYSQL__ __S3__</span>
-              <span class="w-24 text-right text-[11px] font-medium text-emerald-600">Protected</span>
+              <span class="w-24 text-right text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Protected</span>
             </div>
 
             <!-- expand panel -->
-            <div id="hv2-d-expand" class="hv2-d-expand bg-slate-50/70 border-b border-slate-100">
+            <div id="hv2-d-expand" class="hv2-d-expand bg-slate-50/70 dark:bg-ui-neutral-100/70 border-b border-slate-100 dark:border-ui-neutral-200">
               <div class="px-4 py-3 space-y-2">
-                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Apps on app-server-01</p>
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-ui-neutral-500 font-semibold">Apps on app-server-01</p>
                 <!-- GitLab -->
-                <div class="flex items-center gap-3 bg-white rounded-lg border border-slate-200 px-3 py-2">
+                <div class="flex items-center gap-3 bg-white dark:bg-ui-white rounded-lg border border-slate-200 dark:border-ui-neutral-200 px-3 py-2">
                   <span class="w-4.5 h-4.5 shrink-0">__GITLAB__</span>
                   <div class="flex-1 min-w-0">
-                    <p class="text-sm font-medium text-slate-800">GitLab</p>
-                    <p class="text-[11px] text-slate-500">Policies: <span class="text-slate-700 font-medium">Production, Operation</span></p>
+                    <p class="text-sm font-medium text-slate-800 dark:text-ui-neutral-900">GitLab</p>
+                    <p class="text-[11px] text-slate-500 dark:text-ui-neutral-600">Policies: <span class="text-slate-700 dark:text-ui-neutral-800 font-medium">Production, Operation</span></p>
                   </div>
                   <button onclick="event.stopPropagation(); hv2OpenBackup()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary-500 text-white text-xs font-medium hover:bg-primary-600 transition-colors">
                     <span class="w-3 h-3">{{ partial "icon.html" "ri/upload-line" }}</span>
                     Backup
                   </button>
-                  <button id="hv2-d-restorebtn" onclick="event.stopPropagation(); hv2OpenRestore()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 text-slate-600 text-xs font-medium hover:bg-slate-50 transition-colors">
+                  <button id="hv2-d-restorebtn" onclick="event.stopPropagation(); hv2OpenRestore()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 dark:border-ui-neutral-200 text-slate-600 dark:text-ui-neutral-700 text-xs font-medium hover:bg-slate-50 dark:hover:bg-ui-neutral-100 transition-colors">
                     <span class="w-3 h-3">{{ partial "icon.html" "ri/download-line" }}</span>
                     Restore
                   </button>
                 </div>
                 <!-- MySQL -->
-                <div class="flex items-center gap-3 bg-white rounded-lg border border-slate-200 px-3 py-2">
+                <div class="flex items-center gap-3 bg-white dark:bg-ui-white rounded-lg border border-slate-200 dark:border-ui-neutral-200 px-3 py-2">
                   <span class="w-4.5 h-4.5 shrink-0">__MYSQL__</span>
                   <div class="flex-1 min-w-0">
-                    <p class="text-sm font-medium text-slate-800">MySQL</p>
-                    <p class="text-[11px] text-slate-500">Policies: <span class="text-slate-700 font-medium">Production, Compliance</span></p>
+                    <p class="text-sm font-medium text-slate-800 dark:text-ui-neutral-900">MySQL</p>
+                    <p class="text-[11px] text-slate-500 dark:text-ui-neutral-600">Policies: <span class="text-slate-700 dark:text-ui-neutral-800 font-medium">Production, Compliance</span></p>
                   </div>
-                  <span class="text-[11px] text-slate-300 font-mono">2h ago</span>
+                  <span class="text-[11px] text-slate-300 dark:text-ui-neutral-400 font-mono">2h ago</span>
                 </div>
                 <!-- S3 -->
-                <div class="flex items-center gap-3 bg-white rounded-lg border border-slate-200 px-3 py-2">
+                <div class="flex items-center gap-3 bg-white dark:bg-ui-white rounded-lg border border-slate-200 dark:border-ui-neutral-200 px-3 py-2">
                   <span class="w-4.5 h-4.5 shrink-0">__S3__</span>
                   <div class="flex-1 min-w-0">
-                    <p class="text-sm font-medium text-slate-800">S3</p>
-                    <p class="text-[11px] text-slate-500">Policies: <span class="text-slate-700 font-medium">Operation</span></p>
+                    <p class="text-sm font-medium text-slate-800 dark:text-ui-neutral-900">S3</p>
+                    <p class="text-[11px] text-slate-500 dark:text-ui-neutral-600">Policies: <span class="text-slate-700 dark:text-ui-neutral-800 font-medium">Operation</span></p>
                   </div>
-                  <span class="text-[11px] text-slate-300 font-mono">5h ago</span>
+                  <span class="text-[11px] text-slate-300 dark:text-ui-neutral-400 font-mono">5h ago</span>
                 </div>
               </div>
             </div>
 
             <!-- static rows -->
-            <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100">
-              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800">db-primary</span></span>
-              <span class="w-24 text-xs text-slate-500">RDS</span>
+            <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100 dark:border-ui-neutral-200">
+              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800 dark:text-ui-neutral-900">db-primary</span></span>
+              <span class="w-24 text-xs text-slate-500 dark:text-ui-neutral-600">RDS</span>
               <span class="w-20 flex items-center gap-1">__PG__</span>
-              <span class="w-24 text-right text-[11px] font-medium text-emerald-600">Protected</span>
+              <span class="w-24 text-right text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Protected</span>
             </div>
-            <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100">
-              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800">web-server-01</span></span>
-              <span class="w-24 text-xs text-slate-500">EC2</span>
+            <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100 dark:border-ui-neutral-200">
+              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800 dark:text-ui-neutral-900">web-server-01</span></span>
+              <span class="w-24 text-xs text-slate-500 dark:text-ui-neutral-600">EC2</span>
               <span class="w-20 flex items-center gap-1">__SFTP__ __FS__</span>
-              <span class="w-24 text-right text-[11px] font-medium text-emerald-600">Protected</span>
+              <span class="w-24 text-right text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Protected</span>
             </div>
-            <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100">
-              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800">cache-redis</span></span>
-              <span class="w-24 text-xs text-slate-500">ElastiCache</span>
+            <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100 dark:border-ui-neutral-200">
+              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800 dark:text-ui-neutral-900">cache-redis</span></span>
+              <span class="w-24 text-xs text-slate-500 dark:text-ui-neutral-600">ElastiCache</span>
               <span class="w-20 flex items-center gap-1">__REDIS__</span>
-              <span class="w-24 text-right text-[11px] font-medium text-amber-600">Not protected</span>
+              <span class="w-24 text-right text-[11px] font-medium text-amber-600 dark:text-amber-400">Not protected</span>
             </div>
-            <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100">
-              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800">object-store-eu</span></span>
-              <span class="w-24 text-xs text-slate-500">S3</span>
+            <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100 dark:border-ui-neutral-200">
+              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800 dark:text-ui-neutral-900">object-store-eu</span></span>
+              <span class="w-24 text-xs text-slate-500 dark:text-ui-neutral-600">S3</span>
               <span class="w-20 flex items-center gap-1">__S3__</span>
-              <span class="w-24 text-right text-[11px] font-medium text-emerald-600">Protected</span>
+              <span class="w-24 text-right text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Protected</span>
             </div>
-            <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100">
-              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800">analytics-mongo</span></span>
-              <span class="w-24 text-xs text-slate-500">EC2</span>
+            <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm border-b border-slate-100 dark:border-ui-neutral-200">
+              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800 dark:text-ui-neutral-900">analytics-mongo</span></span>
+              <span class="w-24 text-xs text-slate-500 dark:text-ui-neutral-600">EC2</span>
               <span class="w-20 flex items-center gap-1">__MONGO__</span>
-              <span class="w-24 text-right text-[11px] font-medium text-emerald-600">Protected</span>
+              <span class="w-24 text-right text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Protected</span>
             </div>
             <div class="hv2-d-row flex items-center px-4 py-2.5 text-sm">
-              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800">ci-runner-01</span></span>
-              <span class="w-24 text-xs text-slate-500">EC2</span>
+              <span class="flex-1 flex items-center gap-1.5 pl-4.5"><span class="font-medium text-slate-800 dark:text-ui-neutral-900">ci-runner-01</span></span>
+              <span class="w-24 text-xs text-slate-500 dark:text-ui-neutral-600">EC2</span>
               <span class="w-20 flex items-center gap-1">__GITLAB__</span>
-              <span class="w-24 text-right text-[11px] font-medium text-amber-600">Not protected</span>
+              <span class="w-24 text-right text-[11px] font-medium text-amber-600 dark:text-amber-400">Not protected</span>
             </div>
 
             <!-- BACKUP modal -->
             <div id="hv2-d-bmodal" class="hv2-d-modal absolute inset-0 bg-slate-900/30 flex items-center justify-center p-4">
-              <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm border border-slate-200">
-                <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
-                  <h4 class="text-sm font-semibold text-slate-900">Backup GitLab</h4>
-                  <button onclick="hv2CloseBackup()" class="text-slate-400 hover:text-slate-600">
+              <div class="bg-white dark:bg-ui-white rounded-xl shadow-2xl w-full max-w-sm border border-slate-200 dark:border-ui-neutral-200">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-ui-neutral-200">
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-ui-neutral-900">Backup GitLab</h4>
+                  <button onclick="hv2CloseBackup()" class="text-slate-400 dark:text-ui-neutral-500 hover:text-slate-600 dark:hover:text-ui-neutral-700">
                     <span class="block w-3.5 h-3.5">{{ partial "icon.html" "ri/close-line" }}</span>
                   </button>
                 </div>
                 <div class="px-4 py-3">
-                  <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">App</p>
-                  <div class="flex items-center gap-2.5 px-3 py-2 bg-slate-50 rounded-lg mb-3">
+                  <p class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-ui-neutral-500 font-semibold mb-1.5">App</p>
+                  <div class="flex items-center gap-2.5 px-3 py-2 bg-slate-50 dark:bg-ui-neutral-100 rounded-lg mb-3">
                     <span class="w-4.5 h-4.5">__GITLAB__</span>
                     <div class="min-w-0">
-                      <p class="text-sm font-medium text-slate-800">GitLab</p>
-                      <p class="text-[11px] text-slate-400">Policies: Production, Operation · app-server-01</p>
+                      <p class="text-sm font-medium text-slate-800 dark:text-ui-neutral-900">GitLab</p>
+                      <p class="text-[11px] text-slate-400 dark:text-ui-neutral-500">Policies: Production, Operation · app-server-01</p>
                     </div>
                   </div>
-                  <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Destination store</p>
-                  <div class="w-full text-sm border border-slate-200 rounded-lg px-3 py-1.5 text-slate-600 flex items-center justify-between">
+                  <p class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-ui-neutral-500 font-semibold mb-1.5">Destination store</p>
+                  <div class="w-full text-sm border border-slate-200 dark:border-ui-neutral-200 rounded-lg px-3 py-1.5 text-slate-600 dark:text-ui-neutral-700 flex items-center justify-between">
                     s3-backup-prod · APPEND_ONLY
-                    <span class="w-3 h-3 text-slate-400">{{ partial "icon.html" "ri/arrow-down-s-line" }}</span>
+                    <span class="w-3 h-3 text-slate-400 dark:text-ui-neutral-500">{{ partial "icon.html" "ri/arrow-down-s-line" }}</span>
                   </div>
                 </div>
-                <div class="flex items-center justify-end gap-2 px-4 py-3 border-t border-slate-100">
-                  <button onclick="hv2CloseBackup()" class="px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+                <div class="flex items-center justify-end gap-2 px-4 py-3 border-t border-slate-100 dark:border-ui-neutral-200">
+                  <button onclick="hv2CloseBackup()" class="px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-ui-neutral-700 hover:bg-slate-100 dark:hover:bg-ui-neutral-200 rounded-lg">Cancel</button>
                   <button id="hv2-d-brun" class="px-3 py-1.5 text-sm font-medium bg-primary-500 text-white rounded-lg hover:bg-primary-600">Run backup</button>
                 </div>
               </div>
@@ -206,38 +206,38 @@
 
             <!-- RESTORE modal -->
             <div id="hv2-d-rmodal" class="hv2-d-modal absolute inset-0 bg-slate-900/30 flex items-center justify-center p-4">
-              <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm border border-slate-200">
-                <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
-                  <h4 class="text-sm font-semibold text-slate-900">Restore GitLab</h4>
-                  <button onclick="hv2CloseRestore()" class="text-slate-400 hover:text-slate-600">
+              <div class="bg-white dark:bg-ui-white rounded-xl shadow-2xl w-full max-w-sm border border-slate-200 dark:border-ui-neutral-200">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-ui-neutral-200">
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-ui-neutral-900">Restore GitLab</h4>
+                  <button onclick="hv2CloseRestore()" class="text-slate-400 dark:text-ui-neutral-500 hover:text-slate-600 dark:hover:text-ui-neutral-700">
                     <span class="block w-3.5 h-3.5">{{ partial "icon.html" "ri/close-line" }}</span>
                   </button>
                 </div>
                 <div class="px-4 py-3">
-                  <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Recovery point</p>
-                  <label class="flex items-center justify-between gap-2 py-1 text-sm text-slate-700">
+                  <p class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-ui-neutral-500 font-semibold mb-1.5">Recovery point</p>
+                  <label class="flex items-center justify-between gap-2 py-1 text-sm text-slate-700 dark:text-ui-neutral-800">
                     <span class="flex items-center gap-2"><input type="radio" name="hv2-snap" checked class="accent-primary-500"><span class="font-mono text-xs">Jun 16 · 02:00</span></span>
-                    <span class="text-[11px] text-slate-400">2.4 GiB</span>
+                    <span class="text-[11px] text-slate-400 dark:text-ui-neutral-500">2.4 GiB</span>
                   </label>
-                  <label class="flex items-center justify-between gap-2 py-1 text-sm text-slate-700">
+                  <label class="flex items-center justify-between gap-2 py-1 text-sm text-slate-700 dark:text-ui-neutral-800">
                     <span class="flex items-center gap-2"><input type="radio" name="hv2-snap" class="accent-primary-500"><span class="font-mono text-xs">Jun 15 · 02:00</span></span>
-                    <span class="text-[11px] text-slate-400">2.4 GiB</span>
+                    <span class="text-[11px] text-slate-400 dark:text-ui-neutral-500">2.4 GiB</span>
                   </label>
-                  <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mt-3 mb-1.5">Restore to</p>
-                  <label id="hv2-d-dest-orig" class="flex items-center gap-2 py-1.5 px-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 mb-1.5 cursor-pointer" onclick="hv2ShowCombo(false)">
-                    <input type="radio" name="hv2-dest" checked class="accent-primary-500">Original location <span class="text-[11px] text-slate-400">· app-server-01</span>
+                  <p class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-ui-neutral-500 font-semibold mt-3 mb-1.5">Restore to</p>
+                  <label id="hv2-d-dest-orig" class="flex items-center gap-2 py-1.5 px-2.5 rounded-lg border border-slate-200 dark:border-ui-neutral-200 text-sm text-slate-700 dark:text-ui-neutral-800 mb-1.5 cursor-pointer" onclick="hv2ShowCombo(false)">
+                    <input type="radio" name="hv2-dest" checked class="accent-primary-500">Original location <span class="text-[11px] text-slate-400 dark:text-ui-neutral-500">· app-server-01</span>
                   </label>
-                  <label id="hv2-d-dest-alt" class="flex items-center gap-2 py-1.5 px-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 cursor-pointer" onclick="hv2ShowCombo(true)">
+                  <label id="hv2-d-dest-alt" class="flex items-center gap-2 py-1.5 px-2.5 rounded-lg border border-slate-200 dark:border-ui-neutral-200 text-sm text-slate-700 dark:text-ui-neutral-800 cursor-pointer" onclick="hv2ShowCombo(true)">
                     <input type="radio" name="hv2-dest" class="accent-primary-500">New destination: pick a store
                   </label>
-                  <select id="hv2-d-dest-combo" class="hidden w-full mt-1.5 text-sm bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-300">
+                  <select id="hv2-d-dest-combo" class="hidden w-full mt-1.5 text-sm bg-white dark:bg-ui-white border border-slate-200 dark:border-ui-neutral-200 rounded-lg px-3 py-1.5 text-slate-700 dark:text-ui-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary-300">
                     <option>s3-backup-staging · S3</option>
                     <option>minio-dr · MinIO</option>
                     <option>local-fs · Filesystem</option>
                   </select>
                 </div>
-                <div class="flex items-center justify-end gap-2 px-4 py-3 border-t border-slate-100">
-                  <button onclick="hv2CloseRestore()" class="px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+                <div class="flex items-center justify-end gap-2 px-4 py-3 border-t border-slate-100 dark:border-ui-neutral-200">
+                  <button onclick="hv2CloseRestore()" class="px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-ui-neutral-700 hover:bg-slate-100 dark:hover:bg-ui-neutral-200 rounded-lg">Cancel</button>
                   <button id="hv2-d-rrun" class="px-3 py-1.5 text-sm font-medium bg-primary-500 text-white rounded-lg hover:bg-primary-600">Restore</button>
                 </div>
               </div>
