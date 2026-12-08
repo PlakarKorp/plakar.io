@@ -176,15 +176,16 @@ table:
             note:
               "AES-256-CTR with HMAC-SHA256 or BLAKE2b, chosen at init. Keys
               stay on the client (keyfile) or in the repo under your passphrase
-              (repokey); the server sees ciphertext. AEAD modes in the 2.0 beta.",
+              (repokey); the server sees ciphertext. AEAD modes in the 2.0
+              beta.",
           }
       - capability: "Change the passphrase"
         plakar:
           {
             status: "partial",
             note:
-              "Not in place. Create a new store with the new passphrase and
-              sync the snapshots into it.",
+              "Not in place. Create a new store with the new passphrase and sync
+              the snapshots into it.",
           }
         competitor:
           {
@@ -353,7 +354,8 @@ table:
             status: "yes",
             note:
               "Go SDK for connectors, JSON output, and a local HTTP API behind
-              plakar ui. No remote management API without Plakar Control Plane.",
+              plakar ui. No remote management API without Plakar Control
+              Plane.",
           }
         competitor:
           {
@@ -440,9 +442,9 @@ sections:
       only, not for production, and 2.0 has no release date."
     plakar_text:
       "Plakar writes a Kloset store to S3 and any S3-compatible service, Azure
-      Blob, Google Cloud Storage, SFTP, an OCI registry or a local disk. Nothing runs on the storage side. The same store can be
-      synced to another backend with plakar sync, and exported as a portable
-      ptar archive."
+      Blob, Google Cloud Storage, SFTP, an OCI registry or a local disk. Nothing
+      runs on the storage side. The same store can be synced to another backend
+      with plakar sync, and exported as a portable ptar archive."
     bullets:
       - "Borg remote repositories: borg serve over SSH, or an SSHFS mount,
         documented in the quickstart and general usage guide"
@@ -505,10 +507,9 @@ sections:
     plakar_text:
       "Plakar's stable series is younger (1.0 in May 2025, repository since
       2021), with about 2,500 stars and 46 contributors. There is no third-party
-      reader for the Kloset format yet,
-      no built-in scheduler, and five connectors are closed. If you only back up
-      files to an SSH host and want the longest track record, Borg is the safer
-      choice today."
+      reader for the Kloset format yet, no built-in scheduler, and five
+      connectors are closed. If you only back up files to an SSH host and want
+      the longest track record, Borg is the safer choice today."
 choose_competitor:
   - "You back up files from Linux, macOS or BSD hosts to an SSH server you
     control, and you do not need object storage."
@@ -567,16 +568,16 @@ faq:
       "Borg 2.0 cannot open 1.x repositories directly. The migration path is
       borg transfer from a 1.x repository into a new 2.0 repository, which takes
       time and space. As of December 2026, 2.0 is still in beta, and the legacy
-      crypto code needed to read 1.x repositories is planned for removal in 2.1."
+      crypto code needed to read 1.x repositories is planned for removal in
+      2.1."
   - q: "How mature is Plakar compared with Borg?"
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May
       2025, after an independent review of its cryptography in February 2025.
-      Version 1.1 followed in June 2026. Borg has a longer
-      public track record and more users, and if that is your first criterion it
-      is the safer pick today. Plakar's answer is that you can check it
-      yourself: plakar check on every snapshot, open code, and a public
-      cryptography review."
+      Version 1.1 followed in June 2026. Borg has a longer public track record
+      and more users, and if that is your first criterion it is the safer pick
+      today. Plakar's answer is that you can check it yourself: plakar check on
+      every snapshot, open code, and a public cryptography review."
 sources:
   - label: "Introducing Plakar v1.0 (May 2025)"
     url: "https://www.plakar.io/posts/2025-05-01/introducing-plakar-v1.0-to-redefine-open-source-data-protection-with-3m-funding/"

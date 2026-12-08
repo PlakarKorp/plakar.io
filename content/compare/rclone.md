@@ -21,9 +21,9 @@ verdict:
   "rclone is the best tool for moving files between 61 storage backends, and it
   stores plain files, which is a feature. It is not a snapshot backup tool: no
   snapshots, no deduplication, no retention. Plakar adds those, plus encryption
-  on by default and application-aware sources, and its rclone connector can
-  use supported remotes as storage. Pick rclone to mirror or migrate files. Pick Plakar when
-  you need to restore what a file looked like on a given date."
+  on by default and application-aware sources, and its rclone connector can use
+  supported remotes as storage. Pick rclone to mirror or migrate files. Pick
+  Plakar when you need to restore what a file looked like on a given date."
 highlights:
   - title: "Snapshots, deduplication and retention on top of sync"
     text:
@@ -389,9 +389,9 @@ sections:
       names (AES-256 EME) with a password you hold. Its docs list what it does
       not hide: file sizes, modification times, directory structure and whether
       two files share a name. Neither tool changes a password in place: rclone
-      re-uploads the data, Plakar syncs it into a new store. The compress remote is
-      marked experimental, with a warning that things may break and data may be
-      lost."
+      re-uploads the data, Plakar syncs it into a new store. The compress remote
+      is marked experimental, with a warning that things may break and data may
+      be lost."
     plakar_text:
       "Plakar encrypts and compresses every chunk by default. The store holds
       content-addressed chunks, so the provider sees neither names, sizes nor
@@ -426,9 +426,10 @@ sections:
       "rclone reaches 61 backends. The target holds plain files that any client
       can read, which is the strongest exit path there is. rclone mount (a live
       remote as a drive), serve (http, webdav, sftp, s3, restic and more) and
-      bisync have no equivalent in plakar. The project has more than 61,000 GitHub stars,
-      more than a thousand contributors, a full-time maintainer and monthly
-      patch releases. Its docs label experimental features honestly."
+      bisync have no equivalent in plakar. The project has more than 61,000
+      GitHub stars, more than a thousand contributors, a full-time maintainer
+      and monthly patch releases. Its docs label experimental features
+      honestly."
     plakar_text:
       "Plakar's community is far smaller (about 2,500 stars), there is no
       third-party reader for the Kloset format, five connectors are closed
@@ -451,23 +452,24 @@ choose_plakar:
     cleaned up by hand or by script."
   - "You want encryption on by default where the storage provider sees no names,
     sizes or structure."
-  - "You back up VMs, Kubernetes, databases or Windows with VSS, not only files."
+  - "You back up VMs, Kubernetes, databases or Windows with VSS, not only
+    files."
   - "You want to verify a backup in place and browse it in a UI without
     restoring it."
 faq:
   - q: "Is rclone a backup tool?"
     a:
       "rclone describes itself as rsync for cloud storage, and rclone.org lists
-      backup among its uses. It copies, syncs, moves and mounts files. It has
-      no snapshots, no deduplication and no retention policy. Its backup story
-      is sync with --backup-dir, dated copies with --copy-dest, or bucket
+      backup among its uses. It copies, syncs, moves and mounts files. It has no
+      snapshots, no deduplication and no retention policy. Its backup story is
+      sync with --backup-dir, dated copies with --copy-dest, or bucket
       versioning. That keeps files, not point-in-time snapshots."
   - q: "Can Plakar use my rclone remotes?"
     a:
-      "Yes, for the eight providers its rclone connector supports (Google
-      Drive, Google Photos, OneDrive, Dropbox, OpenDrive, Proton Drive, Koofr
-      and iCloud Drive). Such a remote can be a backup source, the
-      storage backend for a Kloset store, or a restore destination."
+      "Yes, for the eight providers its rclone connector supports (Google Drive,
+      Google Photos, OneDrive, Dropbox, OpenDrive, Proton Drive, Koofr and
+      iCloud Drive). Such a remote can be a backup source, the storage backend
+      for a Kloset store, or a restore destination."
   - q: "Does rclone deduplicate?"
     a:
       "No. One source file becomes one object on the target. The rclone FAQ
@@ -493,11 +495,10 @@ faq:
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May
       2025, after an independent review of its cryptography in February 2025.
-      Version 1.1 followed in June 2026. rclone has a
-      longer public track record and more users, and if that is your first
-      criterion it is the safer pick today. Plakar's answer is that every
-      snapshot can be verified without restoring, and both the code and the
-      cryptography review are public."
+      Version 1.1 followed in June 2026. rclone has a longer public track record
+      and more users, and if that is your first criterion it is the safer pick
+      today. Plakar's answer is that every snapshot can be verified without
+      restoring, and both the code and the cryptography review are public."
 sources:
   - label: "Introducing Plakar v1.0 (May 2025)"
     url: "https://www.plakar.io/posts/2025-05-01/introducing-plakar-v1.0-to-redefine-open-source-data-protection-with-3m-funding/"
