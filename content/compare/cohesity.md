@@ -2,7 +2,7 @@
 title: "Plakar vs Cohesity"
 slug: "cohesity"
 description:
-  "Plakar vs Cohesity Data Cloud (DataProtect 7.4.1): open format and native
+  "Plakar vs Cohesity Data Cloud (DataProtect 7.5): open format and native
   connectors against scale-out global dedup and Helios, SaaS or self-managed.
   Dated sources."
 summary:
@@ -13,8 +13,8 @@ plakar_product: "Plakar Control Plane"
 plakar_version: "Control Plane 1.1.5, Plakar 1.1.8"
 competitor: "Cohesity Data Cloud"
 competitor_short: "Cohesity"
-competitor_version: "DataProtect 7.4.1 (NetBackup 11.2 noted)"
-verified: "2026-10-23"
+competitor_version: "7.5 (DataProtect)"
+verified: "2026-12-08"
 verdict:
   "Cohesity has global deduplication across a scale-out cluster, broad SaaS and
   cloud database coverage, clean-room recovery and the NetBackup install base.
@@ -23,7 +23,8 @@ verdict:
   Kubernetes, Proxmox and OpenStack with its own connectors, and keeps backup
   policies in code. Pick Cohesity for large mixed estates with Microsoft 365,
   Oracle or SAP HANA. Pick Plakar when you want to read your backups without the
-  vendor, keep backup policies in Git, and run Kubernetes, Proxmox or OpenStack."
+  vendor, keep backup policies in Git, and run Kubernetes, Proxmox or
+  OpenStack."
 highlights:
   - title: "Where the control plane runs"
     text:
@@ -69,9 +70,10 @@ table:
           {
             status: "yes",
             note:
-              "Plakar and its Kloset engine are ISC. Control Plane and Operator
-              are closed, but write standard Kloset stores open source Plakar
-              can restore.",
+              "Plakar and its Kloset engine are ISC. Control Plane, the Operator
+              and some connectors (VMware, SQL Server, Windows, Active
+              Directory) are closed, but write standard Kloset stores open
+              source Plakar can restore.",
           }
         competitor:
           {
@@ -118,8 +120,8 @@ table:
             status: "yes",
             note:
               "AES-256-GCM-SIV, Argon2id, on by default, independently audited
-              in 2025. Encrypted on the source host; storage and vendor never
-              see plaintext.",
+              in 2025. Encrypted where the task runs (Control Plane or an Edge)
+              before data reaches storage; plakar.io never sees plaintext.",
           }
         competitor:
           {
@@ -186,12 +188,12 @@ table:
           }
         competitor:
           {
-            status: "partial",
+            status: "yes",
             note:
               "VMware, Nutanix AHV, Hyper-V and Azure Local, OpenShift
-              Virtualization, Oracle Linux Virtualization Manager. No native
-              Proxmox. OpenStack listed as natively protected, docs behind a
-              customer login; NetBackup protects OpenStack with Storware.",
+              Virtualization, Oracle Linux Virtualization Manager. Proxmox only
+              as an NFS target or through a Remote Adapter script. OpenStack
+              listed as natively protected, docs behind a customer login.",
           }
       - capability: "Kubernetes"
         plakar:
@@ -229,17 +231,19 @@ table:
       - capability: "Windows and Active Directory"
         plakar:
           {
-            status: "yes",
+            status: "partial",
             note:
-              "Windows VSS and Active Directory connectors, closed source, free
-              in Plakar Community.",
+              "Windows VSS, and Active Directory as System State backups of
+              domain controllers. No object-level restore or automated forest
+              recovery. Closed source, free in Plakar Community.",
           }
         competitor:
           {
             status: "yes",
             note:
               "Windows (VSS), Linux, AIX, Solaris and HP-UX agents. Active
-              Directory with forest recovery; Entra ID and Okta as SaaS sources.",
+              Directory with forest recovery; Entra ID and Okta as SaaS
+              sources.",
           }
       - capability: "SaaS apps and cloud drives"
         plakar:
@@ -317,11 +321,10 @@ table:
           }
         competitor:
           {
-            status: "partial",
+            status: "yes",
             note:
-              "RecoveryAgent blueprints and clean rooms, threat scans of
-              recovery points. No documented scheduled restore test outside
-              RecoveryAgent.",
+              "RecoveryAgent blueprints rehearse recovery in a clean room, with
+              threat scans of recovery points.",
           }
       - capability: "Browse a backup without restoring"
         plakar:
@@ -369,8 +372,8 @@ sections:
       path is to restore everything to primary storage. SmartFiles views are
       readable over NFS, SMB and S3. NAS backups can be cloned to a view and
       mounted, but only through a running Cohesity cluster. NetBackup images are
-      also proprietary, and the NetBackup terms grant 12 months of restore-only
-      use after a subscription ends."
+      also proprietary, and the NetBackup terms grant a limited restore-only
+      period after a subscription ends."
     plakar_text:
       "The Kloset format and Plakar are open source under the ISC licence.
       Control Plane writes standard Kloset stores. If you stop paying, open
@@ -405,7 +408,7 @@ sections:
         ScheduleSync, ScheduleCheck, Restore"
       - "Kubernetes connector 1.1.14 with KubeVirt VMs, namespace remapping and
         mTLS"
-      - "OpenStack connector 1.1.1 released October 2026, Proxmox connector
+      - "OpenStack connector 1.1.7 released November 2026, Proxmox connector
         built with a partner on top of vzdump"
   - heading: "Where Cohesity is ahead today"
     competitor_text:
@@ -421,9 +424,9 @@ sections:
     plakar_text:
       "Control Plane deduplicates within a store, not across stores. There is no
       anomaly detection, no clean room, no SAML single sign-on and no ISO or SOC
-      certification yet. Oracle, SAP HANA, Hyper-V, Nutanix AHV and tape are not covered, and
-      Microsoft 365 is coming soon. If those are must-haves, Cohesity is the
-      safer choice today."
+      certification yet. Oracle, SAP HANA, Hyper-V, Nutanix AHV and tape are not
+      covered, and Microsoft 365 is coming soon. If those are must-haves,
+      Cohesity is the safer choice today."
 choose_competitor:
   - "You run a large mixed estate with Microsoft 365, Google Workspace, Oracle
     or SAP HANA and want one vendor for all of it."
@@ -534,6 +537,8 @@ sources:
     url: "https://docs.cohesity.com/docs/netbackup/11.2/150157643-172472261-0/v160387596-172472261"
   - label: "NetBackup 11.1 for OpenStack (Storware)"
     url: "https://docs.cohesity.com/docs/netbackup/11.1/147269993-170375799-0/v173431684-170375799"
+  - label: "Plakar Active Directory integration"
+    url: "https://www.plakar.io/integrations/msad/"
   - label: "Plakar integrations list"
     url: "https://www.plakar.io/integrations/"
 ---
