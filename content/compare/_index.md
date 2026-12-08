@@ -10,7 +10,7 @@ lede:
   compares, including where other tools are ahead."
 aliases:
   - /solutions/compare/
-verified: "2026-10-21"
+verified: "2026-12-08"
 benefits:
   - icon: "ri/open-source-line"
     title: "Restore without us"
@@ -64,19 +64,19 @@ matrices:
       - capability: "VMware vSphere, agentless"
         cells: ["yes", "yes", "yes", "yes", "yes"]
       - capability: "OpenStack as a native source"
-        cells: ["yes", "no", "partial", "partial", "yes"]
+        cells: ["yes", "partial", "partial", "partial", "yes"]
       - capability: "Proxmox VE as a native source"
         cells: ["yes", "yes", "yes", "partial", "yes"]
       - capability: "Hyper-V and Nutanix AHV"
         cells: ["no", "yes", "yes", "yes", "yes"]
       - capability: "SaaS apps and cloud drives"
-        cells: ["partial", "partial", "yes", "yes", "yes"]
+        cells: ["partial", "yes", "yes", "yes", "yes"]
       - capability: "Ransomware and anomaly detection"
         cells: ["no", "yes", "yes", "yes", "yes"]
       - capability: "Access control (RBAC, MFA, audit log, SSO)"
         cells: ["partial", "yes", "yes", "yes", "yes"]
       - capability: "Automated restore drills"
-        cells: ["partial", "yes", "yes", "partial", "yes"]
+        cells: ["partial", "yes", "yes", "yes", "yes"]
       - capability: "Free tier"
         cells: ["yes", "partial", "no", "no", "no"]
   - id: "oss"
@@ -122,14 +122,15 @@ matrices:
 matrix_note:
   "Partial means the capability exists with limits: a separate product or
   add-on, a beta, a third-party tool, or narrower coverage. Borg object storage
-  targets are in the 2.0 beta only. Cohesity lists OpenStack as natively
-  protected; its scope docs need a customer login. Plakar's five closed
-  connectors (Windows VSS, SQL Server, Active Directory, VMware, Scaleway) are
-  free in Plakar Community. Plakar Control Plane access control: 20 roles, 2FA
-  you can enforce per organization, an audit log, webhooks to your SIEM, legal
-  hold and data residency. Single sign-on works with OpenID Connect providers,
-  not SAML yet. Each comparison page
-  explains every cell and lists its sources."
+  targets are in the 2.0 beta only. Veeam protects Red Hat OpenStack and
+  Virtuozzo Hybrid Infrastructure, not other OpenStack distributions. Cohesity
+  lists OpenStack as natively protected; its scope docs need a customer login.
+  Plakar's five closed connectors (Windows VSS, SQL Server, Active Directory,
+  VMware, Scaleway) are free in Plakar Community. Plakar Control Plane access
+  control: 20 roles, 2FA you can enforce per organization, an audit log,
+  webhooks to your SIEM, legal hold and data residency. Single sign-on works
+  with OpenID Connect providers, not SAML yet. Each comparison page explains
+  every cell and lists its sources."
 questions_title: "Six questions to ask any backup vendor"
 questions_intro:
   "The matrix is a start. These questions get at architecture: where the data
@@ -242,10 +243,10 @@ faq:
   - q: "How is Plakar different from restic, Borg and Kopia?"
     a:
       "All four encrypt on the client and deduplicate. Plakar adds native
-      connectors for VMs, Kubernetes and databases, restores any snapshot into
-      any connector, and has a built-in UI. restic, Borg and Kopia have larger
-      communities and longer track records, and restic's format has a second,
-      independent reader (rustic)."
+      connectors for VMs, Kubernetes and databases, and restores any snapshot
+      into any connector. Like Kopia, it has a built-in UI. restic, Borg and
+      Kopia have larger communities and longer track records, and restic's
+      format has a second, independent reader (rustic)."
   - q: "When is Plakar not the right choice?"
     a:
       "When you need Hyper-V, Nutanix AHV, Oracle, SAP HANA, Microsoft 365
@@ -257,5 +258,6 @@ faq:
       "Each page compares a specific Plakar version with a specific version of
       the other tool, using that vendor's own documentation, release notes and
       announcements. Every page shows the date it was last checked and lists its
-      sources. If something is wrong or out of date, tell us and we will fix it."
+      sources. If something is wrong or out of date, tell us and we will fix
+      it."
 ---
