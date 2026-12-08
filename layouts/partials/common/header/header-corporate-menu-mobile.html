@@ -47,10 +47,11 @@
               {{ range sort $sections "weight" }}
                 <div class="flex flex-col gap-1">
                   <span class="text-ui-primary-500 text-xs py-1">{{ .name }}</span>
+                  {{- $hasLogo := false }}{{ range .items }}{{ if .Params.logo }}{{ $hasLogo = true }}{{ end }}{{ end }}
                   {{ range sort .items "Weight" }}
                     <a href="{{ .URL | relLangURL }}" {{ with .Params.target }}target="{{ . }}"{{ end }}
                        class="group/link flex items-center gap-2 p-2 rounded-lg hover:bg-ui-neutral-100">
-                      <div class="w-8 h-8 bg-ui-neutral-100 text-ui-neutral-600 group-hover/link:bg-ui-neutral-50 group-hover/link:text-ui-primary-500 flex justify-center items-center rounded-lg">
+                      <div class="w-8 h-8 bg-ui-neutral-100 flex justify-center items-center rounded-lg {{ if .Params.logo }}logo-tile{{ else if $hasLogo }}logo-tile text-neutral-600{{ else }}text-ui-neutral-600 group-hover/link:bg-ui-neutral-50 group-hover/link:text-ui-primary-500{{ end }}">
                         <span class="w-4 h-4 flex items-center justify-center">
                           {{ with .Params.logo }}{{ partial "logo.html" (dict "src" .) }}{{ else }}{{ partial "icon.html" .Params.icon }}{{ end }}
                         </span>
