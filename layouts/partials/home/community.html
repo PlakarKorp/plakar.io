@@ -96,7 +96,7 @@
           {{ $item := . }}
           {{ with resources.Get .logo }}
             {{/* White tiles in both themes: the logos keep their own colours */}}
-            <a href="{{ $item.url }}" target="_blank" rel="noopener" class="flex items-center justify-center h-24 px-8 rounded-2xl border border-ui-neutral-200 bg-white shadow-sm hover:-translate-y-0.5 hover:shadow-lg transition">
+            <a href="{{ $item.url }}" target="_blank" rel="noopener" class="flex items-center justify-center h-24 px-8 rounded-2xl border border-ui-neutral-200 bg-white shadow-sm transition duration-150 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-black/10 dark:hover:shadow-black/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               {{ partial "components/image.html" (dict "resource" . "alt" $item.name "class" "h-12 w-auto" "widths" (slice 400)) }}
             </a>
           {{ end }}
