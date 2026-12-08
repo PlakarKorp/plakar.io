@@ -117,13 +117,13 @@
 </section>
 
 <!-- Upcoming Events -->
-<section class="section-dark-1 py-14 lg:pt-44 lg:pb-28" id="upcoming-events">
+<section class="section-light-2 border-t border-ui-neutral-200 py-14 lg:pt-44 lg:pb-28" id="upcoming-events">
   <div class="max-w-350 mx-auto px-4">
     <div class="flex flex-col gap-4 mb-16 lg:px-18">
       <h2 class="text-4xl lg:text-6xl font-semibold">
         Don't miss Plakar's <span class="text-secondary-500">upcoming events</span>
       </h2>
-      <p class="text-neutral-300 text-base lg:text-xl">
+      <p class="text-ui-neutral-600 text-base lg:text-xl">
         Weekly live sessions with our engineers and appearances at key tech events — stay connected, ask questions, and meet the Plakar team.
       </p>
     </div>
@@ -132,10 +132,10 @@
       <div class="w-full max-w-200">
         <div class="relative w-full" style="padding-bottom: 100%;">
           <iframe
-            src="https://lu.ma/embed/calendar/cal-pDszVWjqVrPJrfD/events?lt=dark"
-            class="absolute top-0 left-0 w-full h-full rounded"
+            id="luma-calendar"
+            src="https://luma.com/embed/calendar/cal-pDszVWjqVrPJrfD/events?lt=light"
+            class="absolute top-0 left-0 w-full h-full rounded border border-ui-neutral-200"
             frameborder="0"
-            style="border: 1px solid #bfcbda88; border-radius: 4px;"
             allowfullscreen="true"
             aria-hidden="false"
             tabindex="0"
@@ -333,11 +333,13 @@
           </div>
 
           <div class="md:w-1/2 bg-ui-neutral-50 rounded-xl flex items-end justify-center">
-            <div class="flex flex-row gap-2 items-end justify-center">
+            <div class="flex flex-row gap-2 items-end justify-center min-w-0">
               {{ with $nestorSupport }}
-                {{ partial "components/image.html" (dict "resource" . "alt" "Nestor support" "class" "max-h-62.5") }}
+                <div class="min-w-0">
+                  {{ partial "components/image.html" (dict "resource" . "alt" "Nestor support" "class" "max-h-62.5 w-auto max-w-full object-contain") }}
+                </div>
               {{ end }}
-              <div class="flex flex-col items-end justify-end pb-4">
+              <div class="flex flex-col items-end justify-end pb-4 shrink-0 whitespace-nowrap">
                 {{ partial "components/buttons/base-button.html" (dict
                   "label" "Join Discord"
                   "icon" "ri/discord-fill"

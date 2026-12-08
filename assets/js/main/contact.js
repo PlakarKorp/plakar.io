@@ -1,5 +1,5 @@
 // Targets: layouts/contact/single.html
-// Elements: #contact-form
+// Elements: #contact-form, #luma-calendar
 // Depends: assets/js/main/toast.js
 
 const CONTACT_PORTAL_ID = "48034556";
@@ -61,5 +61,26 @@ document.addEventListener("DOMContentLoaded", () => {
         type: "error",
       });
     }
+  });
+});
+
+// The Luma calendar takes its theme from the URL: match the site's appearance.
+document.addEventListener("DOMContentLoaded", () => {
+  const calendar = document.getElementById("luma-calendar");
+  if (!calendar) return;
+
+  const root = document.documentElement;
+  const sync = () => {
+    const url = new URL(calendar.src);
+    const theme = root.classList.contains("dark") ? "dark" : "light";
+    if (url.searchParams.get("lt") === theme) return;
+    url.searchParams.set("lt", theme);
+    calendar.src = url.toString();
+  };
+
+  sync();
+  new MutationObserver(sync).observe(root, {
+    attributes: true,
+    attributeFilter: ["class"],
   });
 });
