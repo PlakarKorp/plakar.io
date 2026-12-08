@@ -3,9 +3,9 @@ title: "The physics of data: who controls your center of gravity?"
 slug: "the-physics-of-data"
 date: 2026-12-07T10:00:00+0100
 authors:
-  - "jmangeard"
+  - "victor"
 summary:
-  "The slides from my Tech.Rocks Summit talk, with what I said around them: eight laws of data physics, three traps, and two things to do on Monday morning."
+  "The slides from Julien Mangeard's Tech.Rocks Summit talk, with a short summary of each: eight laws of data physics, three traps, and two things to do on Monday morning."
 categories:
   - announcement
 tags:
@@ -20,19 +20,19 @@ First, thank you to the Tech.Rocks team for another great Summit. Ten editions i
 
 ![Julien Mangeard on the main stage of Tech.Rocks Summit 2026, Théâtre de Paris](00-techrocks-stage.jpg)
 
-On the main stage at the Théâtre de Paris, I gave a talk titled *The physics of data: who controls your center of gravity?* Several of you asked for the slides, so here they are, with roughly what I said around them. We'll add the video when it is out.
+On the main stage at the Théâtre de Paris, Plakar co-founder Julien Mangeard gave a talk titled *The physics of data: who controls your center of gravity?* Several attendees asked for the slides, so here they are, with a short summary of each. The video will follow once it is out.
 
-The topic comes from conversations with Plakar customers and users, and from my years as CPTO of Veepee, where "make or buy" and "renegotiate or migrate" decisions were a big part of the job. People call it sovereignty, I prefer [strategic autonomy](/solutions/strategic-autonomy/). Philippe Ensarguet's essay [*Operate, Change, Leave*](https://philippe.ensarguet.fr/publications.html), published with Tech.Rocks, covers the full picture and puts open source at its heart. I had the pleasure of writing the foreword, and you can download it for free.
+The topic comes from Julien's conversations with Plakar customers and users, and from his years as CPTO of Veepee, where "make or buy" and "renegotiate or migrate" decisions were a big part of the job. People call it sovereignty, Julien prefers [strategic autonomy](/solutions/strategic-autonomy/). Philippe Ensarguet's essay [*Operate, Change, Leave*](https://philippe.ensarguet.fr/publications.html), published with Tech.Rocks, covers the full picture and puts open source at its heart. Julien wrote the foreword, and the essay is a free download.
 
 {{< figure src="operate-change-leave.jpg" alt="Cover of Operate, Change, Leave, an essay by Philippe Ensarguet on open source at the heart of technological resilience, next to a portrait of Philippe Ensarguet" href="https://philippe.ensarguet.fr/publications.html" >}}
 
-My talk was about one dependency only: data. Here is a quick summary.
+The talk was about one dependency only: data. Here is a quick summary.
 
 ## Is your data really yours?
 
-Every company I know says "our data". I used to say it too. Then you ask the simple questions. Can we leave with it? At what cost? How long would it take? Has anyone ever tried? Usually the first answer is a contract clause, and the other three are an awkward silence.
+Every company says "our data". Then come the simple questions. Can you leave with it? At what cost? How long would it take? Has anyone ever tried? Usually the first answer is a contract clause, and the other three are an awkward silence.
 
-You query your data every day. Seeing it is not owning it. To explain why, I like to do a little physics.
+You query your data every day. Seeing it is not owning it. To explain why, Julien turns to physics.
 
 ## Law 0: data is matter
 
@@ -44,7 +44,7 @@ Every byte sits on physical media in a building someone cools and powers, so dem
 
 ![Law 1, mass only grows and value migrates into it: in 2020 United pledged MileagePlus, valued at $21.9B against about $10B for the airline, and raised $6.8B](02-loi1.png)
 
-We almost never delete anything, and value follows the data: in 2020, United Airlines borrowed 6.8 billion dollars against MileagePlus, a loyalty program valued at twice the airline.
+Companies almost never delete anything, and value follows the data: in 2020, United Airlines borrowed 6.8 billion dollars against MileagePlus, a loyalty program valued at twice the airline.
 
 And it is not just one company. In 1975, 83% of the S&P 500's value was in assets you could touch. Today it is barely 10% (Ocean Tomo). Value has been moving into intangibles for fifty years, and data is the fastest-growing one.
 
@@ -92,13 +92,13 @@ A second copy you control moves the center of gravity back to you, so staying be
 
 - **Managed databases.** The engine is open source, but storage, replication and snapshots are not. Run one full export. For Postgres, [a portable dump you keep yourself](/posts/2026-07-17/portable-backups-for-managed-postgres-with-pgdump-and-plakar/) is a good start.
 - **Culture.** A team can know how to leave and still not want to.
-- **The disarmed buyer.** If you cannot leave, you negotiate on your knees. Walk into the renewal with the copy and a dated export test. That is your thermonuclear button: you will probably never press it, but everyone at the table knows it is there.
+- **The disarmed buyer.** If you cannot leave, you negotiate on your knees. Walk into the renewal with the copy and a dated export test. Julien calls it the thermonuclear button: you will probably never press it, but everyone at the table knows it is there.
 
 ## Two things to do on Monday morning
 
-1. List your three critical datasets. For each one: can we leave, at what cost, tested when?
+1. List your three critical datasets. For each one: can you leave, at what cost, tested when?
 2. Before the end of the quarter, make one copy with your keys in an open format, and run one real restore.
 
-Plakar is the open source tool we built for that second copy. [Download it](/download/), back up one critical dataset, and restore it.
+Plakar is the open source tool built for that second copy. [Download it](/download/), back up one critical dataset, and restore it.
 
 To run it across your company, try the [Plakar Control Plane](/solutions/control-plane/): its [free plan](/docs/control-plane/intro/billing/#free-plan) covers up to 500 GB.
