@@ -31,4 +31,8 @@ resources:
 
 
 
+## [Oracle Database](https://www.plakar.io/docs/control-plane/resources/database/oracle/index.md)
+
+
+
 

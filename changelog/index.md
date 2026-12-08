@@ -57,6 +57,12 @@
 - [OVHcloud v1.1.0-beta.8](index.md): Removes the instance and block storage connectors in favour of the OpenStack integration, and fixes the Secret Manager connection test.
 
 
+## [Oracle Database](https://www.plakar.io/changelog/oracle/index.md)
+
+- [Oracle Database v1.1.2](index.md): Adds staging on an NFS share, restore modes to recover to the last commit or clone a database, and clearer RMAN errors.
+- [Oracle Database v1.1.1](index.md): Builds on integration SDK v1.1.5, and stops restores from looking for backup pieces at the paths they were staged in during the backup.
+
+
 ## [MongoDB](https://www.plakar.io/changelog/mongodb/index.md)
 
 - [MongoDB v1.1.2](index.md): Backs up a single database, sets the authentication database, and fixes backups and restores that failed with an empty error.

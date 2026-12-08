@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 16:11:10 +0300</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 16:14:35 +0300</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Microsoft Entra ID</title>
@@ -2700,6 +2700,16 @@
     </item>
     
     <item>
+      <title>Oracle Database</title>
+      <link>https://www.plakar.io/docs/control-plane/resources/database/oracle/</link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/resources/database/oracle/</guid>
+      <description>How to configure an Oracle Database resource in Plakar Control Plane.</description>
+      
+    </item>
+    
+    <item>
       <title>Safe Mode</title>
       <link>https://www.plakar.io/docs/control-plane/operations/safe-mode/</link>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
@@ -4630,6 +4640,26 @@
     </item>
     
     <item>
+      <title>Oracle Database</title>
+      <link>https://www.plakar.io/docs/community/main/integrations/oracle/</link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/community/main/integrations/oracle/</guid>
+      <description>Back up and restore an Oracle container database with RMAN.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database</title>
+      <link>https://www.plakar.io/docs/community/v1.1.0/integrations/oracle/</link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/oracle/</guid>
+      <description>Back up and restore an Oracle container database with RMAN.</description>
+      
+    </item>
+    
+    <item>
       <title>HashiCorp Vault</title>
       <link>https://www.plakar.io/docs/community/main/integrations/vault/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
@@ -4646,6 +4676,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/vault/</guid>
       <description>Back up and restore a HashiCorp Vault cluster with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database v1.1.2</title>
+      <link></link>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds staging on an NFS share, restore modes to recover to the last commit or clone a database, and clearer RMAN errors.</description>
       
     </item>
     
@@ -5086,6 +5126,16 @@
       
       <guid></guid>
       <description>Stops replacing a store or a connector when its resource is given by URN in one place and by name in another.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database v1.1.1</title>
+      <link></link>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Builds on integration SDK v1.1.5, and stops restores from looking for backup pieces at the paths they were staged in during the backup.</description>
       
     </item>
     

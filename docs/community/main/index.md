@@ -77,6 +77,7 @@
 - [PTAR](https://www.plakar.io/docs/community/main/integrations/ptar/index.md): Package data into a single portable Kloset archive and read it back with Plakar.
 - [Notion](https://www.plakar.io/docs/community/main/integrations/notion/index.md): Back up and restore your Notion workspace with Plakar.
 - [OVHcloud](https://www.plakar.io/docs/community/main/integrations/ovhcloud/index.md): Back up and restore OVHcloud Public Cloud instances and Block Storage volumes with the OpenStack integration.
+- [Oracle Database](https://www.plakar.io/docs/community/main/integrations/oracle/index.md): Back up and restore an Oracle container database with RMAN.
 - [HashiCorp Vault](https://www.plakar.io/docs/community/main/integrations/vault/index.md): Back up and restore a HashiCorp Vault cluster with Plakar.
 
 

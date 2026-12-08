@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 16:11:10 +0300</lastBuildDate><atom:link href="https://www.plakar.io/docs/control-plane/resources/database/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 16:14:35 +0300</lastBuildDate><atom:link href="https://www.plakar.io/docs/control-plane/resources/database/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Microsoft SQL Server</title>
@@ -56,6 +56,16 @@
       
       <guid>https://www.plakar.io/docs/control-plane/resources/database/mongodb/</guid>
       <description>How to configure a MongoDB resource in Plakar Control Plane.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database</title>
+      <link>https://www.plakar.io/docs/control-plane/resources/database/oracle/</link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/resources/database/oracle/</guid>
+      <description>How to configure an Oracle Database resource in Plakar Control Plane.</description>
       
     </item>
     

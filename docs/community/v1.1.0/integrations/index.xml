@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 16:11:10 +0300</lastBuildDate><atom:link href="https://www.plakar.io/docs/community/v1.1.0/integrations/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 16:14:35 +0300</lastBuildDate><atom:link href="https://www.plakar.io/docs/community/v1.1.0/integrations/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>S3</title>
@@ -406,6 +406,16 @@
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/ovhcloud/</guid>
       <description>Back up and restore OVHcloud Public Cloud instances and Block Storage volumes with the OpenStack integration.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database</title>
+      <link>https://www.plakar.io/docs/community/v1.1.0/integrations/oracle/</link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/oracle/</guid>
+      <description>Back up and restore an Oracle container database with RMAN.</description>
       
     </item>
     
