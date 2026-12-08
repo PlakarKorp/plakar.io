@@ -34,10 +34,10 @@ highlights:
       PostgreSQL, MySQL, MongoDB, SQL Server, Windows VSS and cloud drives."
   - title: "Restore into any destination"
     text:
-      "A Plakar snapshot restores through a different connector than its
-      source: a filesystem, an S3 bucket, an SFTP server or another Kubernetes
-      namespace. restic restores
-      files to a local path, or dumps them as tar or zip."
+      "A Plakar snapshot restores through a different connector than its source:
+      a filesystem, an S3 bucket, an SFTP server or another Kubernetes
+      namespace. restic restores files to a local path, or dumps them as tar or
+      zip."
   - title: "A UI and a check command built in"
     text:
       "plakar ui browses, searches and restores from a store in your browser.
@@ -89,8 +89,8 @@ table:
             status: "partial",
             note:
               "plakar ui and plakar server work per store. A view across
-              machines needs Plakar Control Plane, a separate commercial
-              product with a free plan.",
+              machines needs Plakar Control Plane, a separate commercial product
+              with a free plan.",
           }
         competitor:
           {
@@ -122,7 +122,8 @@ table:
           {
             status: "yes",
             note:
-              "zstd on format v2, with off, fastest, auto, better and max modes.",
+              "zstd on format v2, with off, fastest, auto, better and max
+              modes.",
           }
       - capability: "Encryption with keys you hold"
         plakar:
@@ -130,7 +131,8 @@ table:
             status: "yes",
             note:
               "AES-256-GCM-SIV, Argon2id key derivation, on by default.
-              Independent cryptographic audit in 2025. Storage never sees keys.",
+              Independent cryptographic audit in 2025. Storage never sees
+              keys.",
           }
         competitor:
           {
@@ -216,9 +218,9 @@ table:
           {
             status: "yes",
             note:
-              "restic copy copies snapshots from one repository into another that
-              already exists. Initialize it with the same chunker parameters to
-              keep deduplication.",
+              "restic copy copies snapshots from one repository into another
+              that already exists. Initialize it with the same chunker
+              parameters to keep deduplication.",
           }
   - section: "Workloads and integrations"
     rows:
@@ -412,7 +414,8 @@ table:
             status: "yes",
             note:
               "restic check for structure, check --read-data or
-              --read-data-subset for full or sampled content. Repair tools too.",
+              --read-data-subset for full or sampled content. Repair tools
+              too.",
           }
       - capability: "Browse a backup without restoring"
         plakar:
@@ -432,8 +435,8 @@ table:
           {
             status: "yes",
             note:
-              "plakar diff shows file changes as a unified diff, recursively over
-              directories, with optional highlighting.",
+              "plakar diff shows file changes as a unified diff, recursively
+              over directories, with optional highlighting.",
           }
         competitor:
           {
@@ -522,19 +525,19 @@ sections:
         Task Scheduler"
   - heading: "Where restic is ahead today"
     competitor_text:
-      "restic has about 37,800 GitHub stars and about 400 contributors. Its repository
-      format is documented, and rustic, a separate project written in Rust,
-      reads and writes the same repositories. That is a real exit path: two
-      independent implementations of one format. Backrest gives restic users a
-      web UI with scheduling. The docs are honest about limits, down to the
+      "restic has about 37,800 GitHub stars and about 400 contributors. Its
+      repository format is documented, and rustic, a separate project written in
+      Rust, reads and writes the same repositories. That is a real exit path:
+      two independent implementations of one format. Backrest gives restic users
+      a web UI with scheduling. The docs are honest about limits, down to the
       fake-snapshot attack on count-based retention in append-only mode. For
       plain file backups, restic is the safe default."
     plakar_text:
       "Plakar has about 2,500 stars and 46 contributors. Only the Plakar
       toolchain reads a Kloset store today. Five connectors are closed source,
       free in Plakar Community, and pre-built packages, S3 and SFTP included,
-      need a free login (or a build from source). Plakar has no scheduler and no UI-based
-      scheduling either. If you only back up files and you value a long
+      need a free login (or a build from source). Plakar has no scheduler and no
+      UI-based scheduling either. If you only back up files and you value a long
       community track record, restic is the lower-risk choice."
 choose_competitor:
   - "You back up files and directories, and nothing else needs application-aware
@@ -555,8 +558,8 @@ choose_plakar:
     project."
   - "You want AES-256-GCM-SIV and Argon2id, with the cryptography reviewed
     independently in 2025."
-  - "You want to restore a database straight into a running server, or carry
-    a backup offline as one encrypted file."
+  - "You want to restore a database straight into a running server, or carry a
+    backup offline as one encrypted file."
 faq:
   - q: "Is Plakar a replacement for restic?"
     a:
@@ -568,8 +571,8 @@ faq:
     a:
       "No. The formats are different. To move, restore from restic to a
       filesystem and back that up with plakar. That needs local space for the
-      restored files, and it carries over one snapshot at a time, so most
-      people keep the restic repository until its retention runs out."
+      restored files, and it carries over one snapshot at a time, so most people
+      keep the restic repository until its retention runs out."
   - q: "Does Plakar have a built-in scheduler?"
     a:
       "No, and restic does not either. Both document cron, systemd and Task
@@ -579,8 +582,8 @@ faq:
       "Plakar, the Kloset engine and the SDK are ISC licensed. Most connectors
       are open. Five connectors are closed source, free in Plakar Community:
       Windows VSS, SQL Server, Active Directory, VMware and Scaleway. In 1.1.8
-      the web UI ships as a compiled build, and its source is on the main
-      branch of the repository. restic is BSD-2-Clause with no closed parts."
+      the web UI ships as a compiled build, and its source is on the main branch
+      of the repository. restic is BSD-2-Clause with no closed parts."
   - q: "How does encryption compare?"
     a:
       "Both encrypt on the client with keys derived from your password, and the
@@ -591,18 +594,17 @@ faq:
     a:
       "Yes. Open source Plakar lists, verifies and restores every snapshot, and
       local, HTTP and ptar stores need nothing else. Pre-built packages (S3,
-      SFTP, database and other connectors) need a free login to install;
-      open source ones can be built from source with plakar pkg build
-      instead. The five closed connectors need the login."
+      SFTP, database and other connectors) need a free login to install; open
+      source ones can be built from source with plakar pkg build instead. The
+      five closed connectors need the login."
   - q: "How mature is Plakar compared with restic?"
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May
       2025, after an independent review of its cryptography in February 2025.
-      Version 1.1 followed in June 2026. restic has a
-      longer public track record and more users, and if that is your first
-      criterion it is the safer pick today. Plakar's answer is verifiability:
-      plakar check verifies every snapshot without restoring, and the code is
-      open to read."
+      Version 1.1 followed in June 2026. restic has a longer public track record
+      and more users, and if that is your first criterion it is the safer pick
+      today. Plakar's answer is verifiability: plakar check verifies every
+      snapshot without restoring, and the code is open to read."
 sources:
   - label: "restic rest-server (append-only mode)"
     url: "https://github.com/restic/rest-server"
