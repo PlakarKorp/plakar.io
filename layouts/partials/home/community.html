@@ -53,7 +53,7 @@
             {{ range slice
               (dict "label" "GitHub stars" "icon" "ri/star-line" "stars" true)
               (dict "label" "Contributors" "icon" "ri/team-line" "value" (printf "%d+" (mul (div (len $people) 10) 10)))
-              (dict "label" "Integrations" "icon" "ri/puzzle-2-line" "value" $integrations)
+              (dict "label" "Integrations" "icon" "ri/puzzle-2-line" "value" (printf "%d+" (mul (div $integrations 5) 5)))
               (dict "label" "Licence" "icon" "ri/open-source-line" "value" "ISC")
             }}
               <div class="flex flex-col items-center gap-1 px-4 py-6 lg:py-7">
