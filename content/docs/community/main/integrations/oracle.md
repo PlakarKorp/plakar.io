@@ -15,10 +15,10 @@ taken from or on a new one.
 
 The integration includes two connectors:
 
-| Connector type            | Description                                        |
-| ------------------------- | -------------------------------------------------- |
-| **Source connector**      | Back up an open Oracle CDB into a Kloset store.    |
-| **Destination connector** | Restore a CDB from a snapshot, replacing it whole. |
+| Connector type            | Description                                                   |
+| ------------------------- | ------------------------------------------------------------- |
+| **Source connector**      | Back up an open Oracle CDB into a Kloset store.               |
+| **Destination connector** | Restore a CDB from a snapshot, in place or as a new database. |
 
 **Requirements**
 
@@ -59,81 +59,98 @@ To list, upgrade, or remove the package, see
 
 ## Connecting to the database
 
-RMAN connects only to the local instance, never through the listener, so
-`plakar` runs on the database server. RMAN connects as SYSDBA with OS
-authentication, as the OS user running `plakar`. That user must be in the OSDBA
-group (`dba`). The OSBACKUPDBA group (`backupdba`) alone is refused. It must
-also be in the Oracle inventory group (`oinstall`), which owns the Oracle home
-and files RMAN reads there.
+RMAN connects only to the local instance, as SYSDBA with OS authentication, so
+`plakar` runs on the database server. Its OS user must be in the OSDBA group
+(`dba`), as the OSBACKUPDBA group (`backupdba`) alone is refused, and in the
+Oracle inventory group (`oinstall`).
 
 ## Staging directory
 
-The database server process writes and reads the backup pieces, as the OS user
-of the database, usually `oracle`. Each backup and each restore stages them in a
-new directory under `backup_dir`, unencrypted, and removes it when it ends. That
-directory has mode `0770`, so only the user running `plakar` and the group of
-the directory reach it. It holds the full backup of the CDB at once, so
-`backup_dir` needs that much free space.
+The database writes and reads the backup pieces as its own OS user, usually
+`oracle`. Each backup and restore stages them, unencrypted, in a new directory
+under `backup_dir` with mode `0770`, and removes it at the end. `backup_dir`
+needs free space for a full backup of the CDB.
 
-Unless `plakar` runs as the database user, point `backup_dir` at a directory
-whose group the database user belongs to:
+Unless `plakar` runs as the database user, give `backup_dir` a group the
+database user belongs to, with the setgid bit so each staging directory inherits
+it:
 
 ```sh
 $ install -d -o plakar -g oinstall -m 2770 /var/lib/plakar/rman
 ```
 
-The setgid bit makes each staging directory inherit the `oinstall` group. A
-default ACL that grants the database user `rwx` on `backup_dir` works too.
+A default ACL that grants the database user `rwx` works too.
 
 ## Staging on an NFS share
 
-On Linux, `nfs_mount` stages the backup pieces on an NFS share mounted on the
-database server, instead of `backup_dir`. The share needs room for a full backup
-of the CDB and holds the pieces unencrypted, so export it to the database server
-only.
+On Linux, `nfs_mount` stages the backup pieces on an NFS share instead of
+`backup_dir`. You cannot set both. RMAN writes the pieces to the share, and
+`plakar` reads them from it, both on the database server.
 
-Mount the share over NFSv3 with the `hard` option, since a `soft` mount can lose
-writes. For example, in `/etc/fstab`:
+<!-- prettier-ignore-start -->
+{{< mermaid >}}
+flowchart LR
+
+subgraph Server["Database server"]
+  RMAN["RMAN"]
+  Plakar["Plakar"]
+end
+
+NFS["NFS server"]
+Store["Kloset Store"]
+
+RMAN -->|"Backup pieces"| NFS --> Plakar --> Store
+{{< /mermaid >}}
+<!-- prettier-ignore-end -->
+
+The share needs room for a full backup of the CDB and holds the pieces
+unencrypted, so export it to the database server only.
+
+We recommend Oracle's Direct NFS client (dNFS) over the NFS client of the
+kernel. Turn it on by relinking the Oracle binary with
+`make -f ins_rdbms.mk dnfs_on` in `$ORACLE_HOME/rdbms/lib`. dNFS connects from
+an unprivileged port, so the export needs the `insecure` option, which only
+lifts the check for ports below 1024. Without it, Oracle falls back to the
+kernel client and only says so in the alert log.
+
+`nfs_mount` must be an NFS mount, not a local directory. Mount it over NFSv3
+with `hard`, since a `soft` mount can lose writes:
 
 ```txt
 nas:/export/rman  /mnt/plakar-rman  nfs  vers=3,proto=tcp,hard,rsize=1048576,wsize=1048576,timeo=600,_netdev,nofail  0 0
 ```
 
-Create `plakar/` on the share with the same group setup as `backup_dir`:
+Create `plakar/` on the share with the same group as `backup_dir`:
 
 ```sh
 $ install -d -o plakar -g oinstall -m 2770 /mnt/plakar-rman/plakar
 ```
 
-The `plakar` user, the database user and the `oinstall` group need the same
-numeric IDs on the NAS as on the database server. Each server writes under its
-own `plakar/<hostname>/` directory, so several servers can share one export.
-
-Oracle's Direct NFS client (dNFS) and direct I/O work on the share. dNFS is off
-until the Oracle binary is relinked with `make -f ins_rdbms.mk dnfs_on`, in
-`$ORACLE_HOME/rdbms/lib`. With dNFS, the export needs the `insecure` option.
+The `plakar` user, the database user and `oinstall` need the same numeric IDs on
+the NAS as on the database server. Each server writes under
+`plakar/<hostname>/`, so several servers can share one export.
 
 ## How a backup works
 
-A backup takes every datafile, including those unchanged since the last backup,
-and every archived log written while it runs, including logs your own RMAN jobs
-have already backed up. Each snapshot therefore restores on its own, without any
-other backup. A restore uses only the backup pieces in its snapshot.
-
-Run one backup or restore of a database at a time.
+A backup takes every datafile and every archived log written while it runs, so
+each snapshot restores on its own, without any other backup. Run one backup or
+restore of a database at a time.
 
 ## How a restore works
 
-A restore rebuilds the whole CDB from a snapshot. It aborts the instance first,
-so every PDB is down until the restore completes. It overwrites everything,
-including the spfile, the control file and the online redo logs. RMAN recovers
-the database to the end of the backup and opens it with `RESETLOGS`.
+With `mode=snapshot`, a restore rebuilds the whole CDB as of the snapshot. It
+aborts the instance first, so every PDB is down until it completes, and
+overwrites everything, including the spfile, the control file and the online
+redo logs. The database opens with `RESETLOGS`.
+
+When block change tracking is on, the restore turns it off, and back on once the
+database is open. When the directory of the tracking file is missing, as on a
+new server, the file goes under `db_create_file_dest`.
 
 The destination instance must have the same `ORACLE_SID` as the source. The
-restore is refused when the instance has another database mounted, with a
-different DBID from the snapshot. A database that is shut down cannot be
-checked. Before restoring onto a server whose database is down, make sure that
-database is the one the snapshot was taken from, or that there is none.
+restore is refused when the instance has a database with another DBID mounted. A
+database that is shut down cannot be checked, so make sure it is the one the
+snapshot was taken from, or that there is none.
 
 A new server needs:
 
@@ -142,6 +159,37 @@ A new server needs:
   inventory groups
 - the directories the spfile names, such as the audit, diagnostic, datafile and
   control file locations
+
+## Restoring to the last commit
+
+With `mode=latest`, a restore puts the datafiles of the snapshot back under the
+database's own control file, then applies every redo log written since. No
+committed transaction is lost. Use it after losing datafiles, when the control
+files and the redo logs survive. The spfile is left untouched, and the database
+opens without `RESETLOGS`.
+
+It only restores the database the snapshot was taken from, in the same
+incarnation. Use `mode=snapshot` instead when:
+
+- the control files are lost
+- the database was opened with `RESETLOGS` since the snapshot
+- redo logs written since the snapshot are missing. The restore then fails and
+  leaves the database mounted.
+
+## Cloning a database
+
+Cloning is experimental. With `mode=clone`, a restore builds a new database with
+a DBID of its own from the snapshot, for a test copy or a disaster recovery
+rehearsal. It never reaches the source database.
+
+The clone's files go under `<clone_dest>/<CLONE_NAME>`, and its spfile in
+`$ORACLE_HOME/dbs`. The destination `sid` must name an instance with no
+database: none mounted, and no parameter file in `$ORACLE_HOME/dbs`. The clone
+has no recovery area, Data Guard configuration or other archive destination, and
+three online redo log groups of 200 MB.
+
+Before retrying a failed clone, shut its instance down and remove its spfile
+from `$ORACLE_HOME/dbs` and its files under `<clone_dest>/<CLONE_NAME>`.
 
 ## Configuration
 
@@ -196,6 +244,16 @@ The same options apply to the source and destination connectors.
 | `backup_dir`  | No       | The directory backups and restores stage the RMAN backup pieces in. Defaults to the system temporary directory.                                 |
 | `nfs_mount`   | No       | Linux only. An NFS share mounted on the database server, used instead of `backup_dir`. See [Staging on an NFS share](#staging-on-an-nfs-share). |
 
+### Destination configuration
+
+The following extra options are available to the destination connector.
+
+| Option       | Required          | Description                                                                                                                                                                          |
+| ------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mode`       | Yes               | `snapshot` restores the CDB as of the snapshot, `latest` recovers it to the last commit, and `clone` restores it as a new database. See [How a restore works](#how-a-restore-works). |
+| `clone_name` | With `mode=clone` | The name of the new database, up to 8 letters, digits or underscores. See [Cloning a database](#cloning-a-database).                                                                 |
+| `clone_dest` | With `mode=clone` | An absolute path the database's OS user can write to, under which the clone's files go.                                                                                              |
+
 ### Example
 
 Back up a container database:
@@ -212,10 +270,20 @@ Restore a snapshot:
 
 ```bash
 # Configure a destination with the same ORACLE_SID
-$ plakar destination add orcl location=oracle://localhost sid=ORCLCDB oracle_home=/opt/oracle/product/19c/dbhome_1 backup_dir=/var/lib/plakar/rman
+$ plakar destination add orcl location=oracle://localhost sid=ORCLCDB oracle_home=/opt/oracle/product/19c/dbhome_1 backup_dir=/var/lib/plakar/rman mode=snapshot
 
 # Restore the snapshot, replacing the whole CDB
 $ plakar at /var/backups restore -to "@orcl" <snapshot_id>
+```
+
+Clone a snapshot as a new database:
+
+```bash
+# Configure a destination on an instance with no database
+$ plakar destination add orcltest location=oracle://localhost sid=ORCLTEST oracle_home=/opt/oracle/product/19c/dbhome_1 mode=clone clone_name=ORCLTEST clone_dest=/u02/oradata
+
+# Restore the snapshot as the new database
+$ plakar at /var/backups restore -to "@orcltest" <snapshot_id>
 ```
 
 ## Limitations

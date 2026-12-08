@@ -15,9 +15,8 @@ rebuilds the database on the server it was taken from or on a new one.
 
 ## Running Oracle tasks on an edge
 
-RMAN connects only to the local instance, never through the listener. Oracle
-tasks therefore run on an [edge](../../edges) installed on the database server
-itself.
+RMAN connects only to the local instance, so Oracle tasks run on an
+[edge](../../edges) installed on the database server itself.
 
 Enroll the edge of each database server in an edge pool of its own, and assign
 the Oracle resource of that server to it. PCP runs a task on any edge of the
@@ -25,10 +24,24 @@ pool, so a pool shared by several servers sends tasks to edges that cannot reach
 the database. See
 [selecting an edge](../../edges/running-tasks#selecting-an-edge).
 
-RMAN connects as SYSDBA with OS authentication, as the OS user the edge runs as.
-That user must be in the OSDBA group (`dba`). The OSBACKUPDBA group
-(`backupdba`) alone is refused. It must also be in the Oracle inventory group
-(`oinstall`), which owns the Oracle home and files RMAN reads there.
+RMAN connects as SYSDBA with OS authentication, as the OS user of the edge. That
+user must be in the OSDBA group (`dba`), as the OSBACKUPDBA group (`backupdba`)
+alone is refused, and in the Oracle inventory group (`oinstall`).
+
+### Edges under systemd
+
+Every restore starts the database instance inside the systemd service of the
+edge. When that service stops or restarts, systemd kills the database with it.
+Set `KillMode=process` on the service so systemd stops only the edge:
+
+```sh
+systemctl edit <edge-service>
+```
+
+```ini
+[Service]
+KillMode=process
+```
 
 ## Inventory Management
 
@@ -101,73 +114,103 @@ destination apps.
 
 ### Staging directory
 
-The database server process writes and reads the backup pieces, as the OS user
-of the database, usually `oracle`. Each backup and each restore stages them in a
-new directory under **Backup Dir**, unencrypted, and removes it when the task
-ends. That directory has mode `0770`, so only the edge user and the group of the
-directory reach it. It holds the full backup of the CDB at once, so **Backup
-Dir** needs that much free space.
+The database writes and reads the backup pieces as its own OS user, usually
+`oracle`. Each backup and restore stages them, unencrypted, in a new directory
+under **Backup Dir** with mode `0770`, and removes it at the end. **Backup Dir**
+needs free space for a full backup of the CDB.
 
-Unless the edge runs as the database user, point **Backup Dir** at a directory
-whose group the database user belongs to:
+Unless the edge runs as the database user, give **Backup Dir** a group the
+database user belongs to, with the setgid bit so each staging directory inherits
+it:
 
 ```sh
 install -d -o <edge-user> -g oinstall -m 2770 /var/lib/plakar-edge/rman
 ```
 
-The setgid bit makes each staging directory inherit the `oinstall` group. A
-default ACL that grants the database user `rwx` on **Backup Dir** works too.
+A default ACL that grants the database user `rwx` works too.
 
 ### Staging on an NFS share
 
-On Linux, **Nfs Mount** stages the backup pieces on an NFS share mounted on the
-database server, instead of **Backup Dir**. The share needs room for a full
-backup of the CDB and holds the pieces unencrypted, so export it to the database
-server only.
+On Linux, **Nfs Mount** stages the backup pieces on an NFS share instead of
+**Backup Dir**. You cannot set both. RMAN writes the pieces to the share, and
+the edge reads them from it, both on the database server.
 
-Mount the share over NFSv3 with the `hard` option, since a `soft` mount can lose
-writes. For example, in `/etc/fstab`:
+<!-- prettier-ignore-start -->
+{{< mermaid >}}
+flowchart LR
+
+subgraph Server["Database server"]
+  RMAN["RMAN"]
+  Plakar["Edge"]
+end
+
+NFS["NFS server"]
+Store["Kloset Store"]
+
+RMAN -->|"Backup pieces"| NFS --> Plakar --> Store
+{{< /mermaid >}}
+<!-- prettier-ignore-end -->
+
+The share needs room for a full backup of the CDB and holds the pieces
+unencrypted, so export it to the database server only.
+
+We recommend Oracle's Direct NFS client (dNFS) over the NFS client of the
+kernel. Turn it on by relinking the Oracle binary with
+`make -f ins_rdbms.mk dnfs_on` in `$ORACLE_HOME/rdbms/lib`. dNFS connects from
+an unprivileged port, so the export needs the `insecure` option, which only
+lifts the check for ports below 1024. Without it, Oracle falls back to the
+kernel client and only says so in the alert log.
+
+**Nfs Mount** must be an NFS mount, not a local directory. Mount it over NFSv3
+with `hard`, since a `soft` mount can lose writes:
 
 ```txt
 nas:/export/rman  /mnt/plakar-rman  nfs  vers=3,proto=tcp,hard,rsize=1048576,wsize=1048576,timeo=600,_netdev,nofail  0 0
 ```
 
-Create `plakar/` on the share with the same group setup as **Backup Dir**:
+Create `plakar/` on the share with the same group as **Backup Dir**:
 
 ```sh
 install -d -o <edge-user> -g oinstall -m 2770 /mnt/plakar-rman/plakar
 ```
 
-The edge user, the database user and the `oinstall` group need the same numeric
-IDs on the NAS as on the database server. Each server writes under its own
-`plakar/<hostname>/` directory, so several servers can share one export.
+The edge user, the database user and `oinstall` need the same numeric IDs on the
+NAS as on the database server. Each server writes under `plakar/<hostname>/`, so
+several servers can share one export.
 
-Oracle's Direct NFS client (dNFS) and direct I/O work on the share. dNFS is off
-until the Oracle binary is relinked with `make -f ins_rdbms.mk dnfs_on`, in
-`$ORACLE_HOME/rdbms/lib`. With dNFS, the export needs the `insecure` option.
+## Destination configuration
+
+The following settings are available when configuring destination apps.
+
+- **Mode**: Required. **snapshot** restores the CDB as of the snapshot,
+  **latest** recovers it to the last commit, and **clone** restores it as a new
+  database. See [Restoring a database](#restoring-a-database).
+- **Clone Name**: Required with **clone**. The name of the new database, up to 8
+  letters, digits or underscores.
+- **Clone Dest**: Required with **clone**. An absolute path the database user
+  can write to, under which the files of the clone go.
 
 ## Backing up a database
 
-A backup takes every datafile, including those unchanged since the last backup,
-and every archived log written while it runs, including logs your own RMAN jobs
-have already backed up. Each snapshot therefore restores on its own, without any
-other backup. A restore uses only the backup pieces in its snapshot.
-
-Schedule the tasks of a database so that only one backup or restore runs at a
-time.
+A backup takes every datafile and every archived log written while it runs, so
+each snapshot restores on its own, without any other backup. Schedule the tasks
+of a database so that only one backup or restore runs at a time.
 
 ## Restoring a database
 
-A restore rebuilds the whole CDB from a snapshot. It aborts the instance first,
-so every PDB is down until the restore completes. It overwrites everything,
-including the spfile, the control file and the online redo logs. RMAN recovers
-the database to the end of the backup and opens it with `RESETLOGS`.
+With the **snapshot** mode, a restore rebuilds the whole CDB as of the snapshot.
+It aborts the instance first, so every PDB is down until it completes, and
+overwrites everything, including the spfile, the control file and the online
+redo logs. The database opens with `RESETLOGS`.
+
+When block change tracking is on, the restore turns it off, and back on once the
+database is open. When the directory of the tracking file is missing, as on a
+new server, the file goes under `db_create_file_dest`.
 
 The destination instance must have the same `ORACLE_SID` as the source. PCP
-refuses the restore when the instance has another database mounted, with a
-different DBID from the snapshot. A database that is shut down cannot be
-checked. Before restoring onto a server whose database is down, make sure that
-database is the one the snapshot was taken from, or that there is none.
+refuses the restore when the instance has a database with another DBID mounted.
+A database that is shut down cannot be checked, so make sure it is the one the
+snapshot was taken from, or that there is none.
 
 A new server needs:
 
@@ -176,6 +219,37 @@ A new server needs:
   groups
 - the directories the spfile names, such as the audit, diagnostic, datafile and
   control file locations
+
+### Restoring to the last commit
+
+With the **latest** mode, a restore puts the datafiles of the snapshot back
+under the database's own control file, then applies every redo log written
+since. No committed transaction is lost. Use it after losing datafiles, when the
+control files and the redo logs survive. The spfile is left untouched, and the
+database opens without `RESETLOGS`.
+
+It only restores the database the snapshot was taken from, in the same
+incarnation. Use the **snapshot** mode instead when:
+
+- the control files are lost
+- the database was opened with `RESETLOGS` since the snapshot
+- redo logs written since the snapshot are missing. The restore then fails and
+  leaves the database mounted.
+
+### Cloning a database
+
+Cloning is experimental. With the **clone** mode, a restore builds a new
+database with a DBID of its own from the snapshot, for a test copy or a disaster
+recovery rehearsal. It never reaches the source database.
+
+The clone's files go under `<Clone Dest>/<CLONE_NAME>`, and its spfile in
+`$ORACLE_HOME/dbs`. The **Sid** of the destination must name an instance with no
+database: none mounted, and no parameter file in `$ORACLE_HOME/dbs`. The clone
+has no recovery area, Data Guard configuration or other archive destination, and
+three online redo log groups of 200 MB.
+
+Before retrying a failed clone, shut its instance down and remove its spfile
+from `$ORACLE_HOME/dbs` and its files under `<Clone Dest>/<CLONE_NAME>`.
 
 ## Limitations
 
