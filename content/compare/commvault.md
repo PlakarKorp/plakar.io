@@ -13,8 +13,8 @@ plakar_product: "Plakar Control Plane"
 plakar_version: "Control Plane 1.1.5, Plakar 1.1.8"
 competitor: "Commvault Cloud"
 competitor_short: "Commvault"
-competitor_version: "11.46 (Innovation Release) and Commvault Cloud SaaS"
-verified: "2026-10-23"
+competitor_version: "11.46"
+verified: "2026-12-08"
 verdict:
   "Commvault protects a very wide range of workloads and ships a full cyber
   recovery stack: Air Gap Protect, Threat Scan and Cleanroom Recovery. Plakar
@@ -33,9 +33,10 @@ highlights:
   - title: "One appliance, encrypted by default"
     text:
       "Control Plane is a single virtual appliance plus optional Edges.
-      Commvault needs a CommServe with SQL Server, MediaAgents with a
-      Deduplication Database on fast disk, and access nodes. Its own docs say
-      DDB and DR metadata backups are not encrypted."
+      Commvault has three roles: a CommServe with SQL Server, MediaAgents with a
+      Deduplication Database on fast disk, and access nodes. Small sites can
+      combine them on one host. Its own docs say DDB and DR metadata backups are
+      not encrypted."
   - title: "Policies as code"
     text:
       "Plakar ships a Terraform provider, an Ansible collection and a Kubernetes
@@ -67,9 +68,10 @@ table:
           {
             status: "yes",
             note:
-              "Plakar and its Kloset engine are ISC. Control Plane and Operator
-              are closed, but write standard Kloset stores open source Plakar
-              can restore.",
+              "Plakar and its Kloset engine are ISC. Control Plane, the Operator
+              and some connectors (VMware, SQL Server, Windows, Active
+              Directory) are closed, but write standard Kloset stores open
+              source Plakar can restore.",
           }
         competitor:
           {
@@ -90,8 +92,9 @@ table:
           {
             status: "no",
             note:
-              "No free edition. Licensed per front-end terabyte, VM pack,
-              instance or user, by quote or SaaS subscription.",
+              "No free edition, 30-day free trial. Licensed per front-end
+              terabyte, VM pack, instance or user, by quote or SaaS
+              subscription.",
           }
   - section: "Storage engine and security"
     rows:
@@ -116,17 +119,17 @@ table:
             status: "yes",
             note:
               "AES-256-GCM-SIV, Argon2id, on by default, independently audited
-              in 2025. Encrypted on the source host; storage and vendor never
-              see plaintext.",
+              in 2025. Encrypted where the task runs (Control Plane or an Edge)
+              before data reaches storage; plakar.io never sees plaintext.",
           }
         competitor:
           {
             status: "partial",
             note:
-              "FIPS 140-3 software encryption, on the client if enabled. Keys
-              live in the CommServe database, optionally wrapped by a KMIP
-              server, AWS KMS or Azure Key Vault. DDB and DR metadata backups
-              are not encrypted.",
+              "FIPS 140-3 software encryption, opt-in, enforceable for every
+              storage pool since 11.46. Keys live in the CommServe database,
+              optionally wrapped by a KMIP server, AWS KMS or Azure Key Vault.
+              DDB and DR metadata backups are not encrypted.",
           }
       - capability: "Immutability"
         plakar:
@@ -204,9 +207,9 @@ table:
           {
             status: "yes",
             note:
-              "Kubernetes 1.20 to 1.36 and OpenShift Virtualization. No operator
-              or CRDs for backup policy (only CvTask hook CRDs). Needs an access
-              node, and for KubeVirt a RHEL VM inside the cluster.",
+              "Kubernetes 1.20 to 1.37, OpenShift Virtualization, KubeVirt and
+              SUSE Harvester. No operator or CRDs for backup policy (only CvTask
+              hook CRDs). Needs an access node, RHEL-based for VMs.",
           }
       - capability: "Databases"
         plakar:
@@ -227,10 +230,11 @@ table:
       - capability: "Windows and Active Directory"
         plakar:
           {
-            status: "yes",
+            status: "partial",
             note:
-              "Windows VSS and Active Directory connectors, closed source, free
-              in Plakar Community.",
+              "Windows VSS, and Active Directory as System State backups of
+              domain controllers. No object-level restore or automated forest
+              recovery. Closed source, free in Plakar Community.",
           }
         competitor:
           {
@@ -253,8 +257,9 @@ table:
             status: "yes",
             note:
               "Microsoft 365, Google Workspace, Salesforce, Dynamics 365,
-              GitHub, Confluence, Okta. Jira in early adopter. monday.com
-              through a downloadable connector to Unified Data Vault.",
+              ServiceNow, GitHub, GitLab, Azure DevOps, Confluence, Okta,
+              Zscaler. Jira in early adopter. monday.com through a downloadable
+              connector to Unified Data Vault.",
           }
       - capability: "Storage targets"
         plakar:
@@ -346,12 +351,12 @@ sections:
       "Commvault writes backup data as proprietary chunks. To restore them you
       need the CommServe metadata database and a running Commvault install.
       Restores still work after a license expires. There is no published format,
-      no third-party reader and no export tool. Media Explorer, the old
-      standalone reader, is now limited to recovering the CommServe DR backup.
-      The docs cover importing other vendors' archives into Commvault, not the
-      other way round. Your exit path is to keep a CommServe and MediaAgents
-      running for as long as you may need restores, or to restore everything out
-      before you decommission."
+      no third-party reader and no export tool. Media Explorer, Commvault's own
+      standalone recovery tool, is documented for retrieving the CommServe DR
+      backup from tape or disk. The docs cover importing other vendors' archives
+      into Commvault, not the other way round. Your exit path is to keep a
+      CommServe and MediaAgents running for as long as you may need restores, or
+      to restore everything out before you decommission."
     plakar_text:
       "The Kloset format and Plakar are open source under the ISC licence.
       Control Plane writes standard Kloset stores. If you stop paying, open
@@ -366,20 +371,22 @@ sections:
         2025"
   - heading: "One appliance, encrypted by default"
     competitor_text:
-      "A self-managed Commvault estate is a tier of servers: a CommServe on SQL
+      "A self-managed Commvault estate has three roles: a CommServe on SQL
       Server for the catalog, one or more MediaAgents with the Deduplication
-      Database on fast dedicated disk, and access nodes per workload type.
-      Protecting KubeVirt VMs alone needs a RHEL VM access node with 8 vCPU and
-      16 GB. Encryption keys are stored in the CommServe database, optionally
-      wrapped by a KMIP server, AWS KMS or Azure Key Vault. Commvault's own
-      documentation states that DDB and DR metadata backups are not encrypted."
+      Database on fast dedicated disk, and access nodes per workload type. Small
+      sites can combine them on one host; larger estates run them as a tier of
+      servers. Protecting KubeVirt VMs needs a RHEL-based access node, sized
+      from 2 vCPU and 16 GB up to 16 vCPU and 128 GB. Encryption keys are stored
+      in the CommServe database, optionally wrapped by a KMIP server, AWS KMS or
+      Azure Key Vault. Commvault's own documentation states that DDB and DR
+      metadata backups are not encrypted."
     plakar_text:
       "Control Plane is one virtual appliance (AMI, OVA, qcow2, ISO) that you
       run in your own infrastructure. Optional Edges run tasks near the
       workloads and need no inbound access or internet. Encryption is on by
       default for every store, with AES-256-GCM-SIV and Argon2id, and the
-      passphrase never leaves you. The storage backend and plakar.io only ever
-      see ciphertext."
+      passphrase stays inside your own infrastructure. The storage backend and
+      plakar.io only ever see ciphertext."
     bullets:
       - "Appliance images for AWS, OVHcloud, Scaleway, Exoscale, GCP, Proxmox,
         vSphere and Kubernetes"
@@ -419,9 +426,9 @@ sections:
     plakar_text:
       "Control Plane verifies snapshots with scheduled check tasks but does not
       boot them in a clean room. There is no anomaly detection, no SAML single
-      sign-on and no ISO or SOC certification yet. Hyper-V, Nutanix, Oracle, SAP and tape are
-      not covered, and Microsoft 365 is coming soon. If those are must-haves,
-      Commvault is the safer choice today."
+      sign-on and no ISO or SOC certification yet. Hyper-V, Nutanix, Oracle, SAP
+      and tape are not covered, and Microsoft 365 is coming soon. If those are
+      must-haves, Commvault is the safer choice today."
 choose_competitor:
   - "You need one console for a very wide estate: Hyper-V, Nutanix, Oracle, SAP
     HANA, Db2, Snowflake and tape."
@@ -432,8 +439,8 @@ choose_competitor:
   - "You need SAML SSO and multi-person authorization on day one."
   - "You already run Commvault and your team knows the Command Center."
 choose_plakar:
-  - "You want to read and restore your backups without a vendor licence, now and
-    in ten years."
+  - "You want a backup format that open source software can read and restore,
+    now and in ten years."
   - "You want one appliance and optional Edges instead of a CommServe,
     MediaAgents and access nodes."
   - "You manage infrastructure as code and want backup policies in Git, applied
@@ -457,8 +464,8 @@ faq:
     a:
       "No. The data is stored as proprietary chunks that need the CommServe
       database to restore, and Commvault publishes no export tool or format
-      specification. Media Explorer is now limited to recovering the CommServe
-      DR backup."
+      specification. Media Explorer, Commvault's own recovery tool, is
+      documented for retrieving the CommServe DR backup."
   - q: "Does Commvault have a Terraform provider?"
     a:
       "Yes. Commvault/commvault on the Terraform Registry is an official partner
@@ -471,7 +478,8 @@ faq:
       stored in the CommServe database, optionally wrapped by a KMIP server, AWS
       KMS or Azure Key Vault. Commvault's documentation states that
       Deduplication Database backups and DR backups are not encrypted. Plakar
-      encrypts every store by default and never stores the passphrase."
+      encrypts every store by default. Control Plane keeps the passphrase inside
+      your own infrastructure, or reads it from your secret manager."
   - q: "Does Plakar support Hyper-V or Microsoft 365?"
     a:
       "Not Hyper-V, and Microsoft 365 is coming soon. Plakar Control Plane
@@ -494,8 +502,10 @@ sources:
     url: "https://github.com/Commvault"
   - label: "Commvault Terraform provider on the Terraform Registry"
     url: "https://registry.terraform.io/providers/Commvault/commvault/latest"
-  - label: "Commvault, virtualized platform support"
-    url: "https://documentation.commvault.com/11.46/software/virtualized_platform_support.html"
+  - label: "Commvault, protecting Proxmox VE VMs"
+    url: "https://documentation.commvault.com/11.46/software/protecting_proxmox_ve_vms_with_commvault.html"
+  - label: "Commvault, cross-hypervisor restores (VM conversion)"
+    url: "https://documentation.commvault.com/11.46/software/cross_hypervisor_restores_virtual_machine_conversion.html"
   - label: "Commvault, support for Kubernetes and KubeVirt protection"
     url: "https://documentation.commvault.com/11.46/software/support_and_requirements_for_virtual_machines_and_containers_protection.html"
   - label: "Commvault, application-consistent Kubernetes backups with CvTasks"
@@ -510,8 +520,8 @@ sources:
     url: "https://documentation.commvault.com/saas/commvault_threat_scan_requirements.html"
   - label: "Commvault, Air Gap Protect"
     url: "https://documentation.commvault.com/11.46/software/air_gap_protect_secure_air_gapped_cloud_storage_for_backups.html"
-  - label: "Commvault, Air Gap for Grid"
-    url: "https://documentation.commvault.com/11.46/software/air_gap_for_grid.html"
+  - label: "Commvault, Air Gap for Commvault Storage"
+    url: "https://documentation.commvault.com/11.46/software/air_gap_for_commvault_storage.html"
   - label: "Commvault Cloud, data center regions"
     url: "https://documentation.commvault.com/saas/commvault_cloud_data_center_regions.html"
   - label: "Commvault SaaS, Early Adopter program"
@@ -528,6 +538,10 @@ sources:
     url: "https://documentation.commvault.com/11.46/commcell-console/faq_what_happens_when_license_expires.html"
   - label: "Commvault release types and release tracks"
     url: "https://documentation.commvault.com/11.46/software/commvault_software_releases_release_types_and_release_tracks.html"
+  - label: "Commvault Cloud free trial"
+    url: "https://www.commvault.com/free-trial"
+  - label: "Plakar Active Directory integration"
+    url: "https://www.plakar.io/integrations/msad/"
   - label: "Plakar integrations list"
     url: "https://www.plakar.io/integrations/"
 ---
