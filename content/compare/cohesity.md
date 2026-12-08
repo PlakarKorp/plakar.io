@@ -94,8 +94,9 @@ table:
           {
             status: "no",
             note:
-              "No free edition documented. Commercial EULA, and the release
-              notes say some features may need a separate licence.",
+              "No free edition. 30-day free trial of Cohesity Cloud Services.
+              Commercial EULA, and the release notes say some features may need
+              a separate licence.",
           }
   - section: "Storage engine and security"
     rows:
@@ -225,8 +226,8 @@ table:
           {
             status: "yes",
             note:
-              "SQL Server, Oracle, SAP HANA, MongoDB, Cassandra, PostgreSQL,
-              plus cloud-managed databases on AWS, Azure and GCP.",
+              "SQL Server, Oracle, SAP HANA, Db2 on AIX, MongoDB, Cassandra,
+              PostgreSQL, plus cloud-managed databases on AWS, Azure and GCP.",
           }
       - capability: "Windows and Active Directory"
         plakar:
@@ -372,8 +373,8 @@ sections:
       path is to restore everything to primary storage. SmartFiles views are
       readable over NFS, SMB and S3. NAS backups can be cloned to a view and
       mounted, but only through a running Cohesity cluster. NetBackup images are
-      also proprietary, and the NetBackup terms grant a limited restore-only
-      period after a subscription ends."
+      also proprietary, and the current NetBackup terms grant three months of
+      restore-only use after a subscription ends."
     plakar_text:
       "The Kloset format and Plakar are open source under the ISC licence.
       Control Plane writes standard Kloset stores. If you stop paying, open
@@ -529,8 +530,10 @@ sources:
   - label:
       "Cohesity Terraform provider repository (resources, support statement)"
     url: "https://github.com/cohesity/terraform-provider-cohesity"
-  - label: "NetBackup Product Specific Terms, 26 November 2025 (section 3.1)"
-    url: "https://www.cohesity.com/content/dam/cohesity/resource-assets/agreements-archive/netbackup-april-2026.pdf"
+  - label: "NetBackup Product Specific Terms, June 2026 (section 3.1)"
+    url: "https://www.cohesity.com/content/dam/cohesity/agreements-docs/netbackup.pdf"
+  - label: "Cohesity Cloud Services free trial"
+    url: "https://www.cohesity.com/dm/free-trial/"
   - label: "NetBackup 11.2 Kubernetes features (OpenShift Virtualization)"
     url: "https://docs.cohesity.com/docs/netbackup/11.2/150157643-172472261-0/v148896515-172472261"
   - label: "NetBackup 11.2 Kubernetes operator Helm installation"
