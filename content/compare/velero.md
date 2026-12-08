@@ -2,9 +2,9 @@
 title: "Plakar vs Velero"
 slug: "velero"
 description:
-  "Plakar vs Velero: open source Plakar compared with Velero 1.19 for
-  Kubernetes backup. Encryption, etcd, restore targets and what runs in the
-  cluster. Dated sources."
+  "Plakar vs Velero: open source Plakar compared with Velero 1.19 for Kubernetes
+  backup. Encryption, etcd, restore targets and what runs in the cluster. Dated
+  sources."
 summary:
   "Velero is a Kubernetes-native backup tool that lives in the cluster; Plakar
   backs up Kubernetes from outside it, alongside VMs and databases."
@@ -14,19 +14,19 @@ plakar_version: "Plakar 1.1.8"
 competitor: "Velero"
 competitor_short: "Velero"
 competitor_version: "1.19.0"
-verified: "2026-12-01"
+verified: "2026-12-07"
 secondary_cta_label: "Install Plakar"
 secondary_cta_url: "/download/"
 verdict:
-  "Velero is the reference open source tool for Kubernetes backup and
-  migration. It runs inside the cluster as CRDs and controllers, has a
-  scheduler with retention, pod hooks, and a large ecosystem of plugins, and
-  Red Hat OADP is built on it. Plakar backs up Kubernetes from outside the
-  cluster: resources, persistent volumes, KubeVirt VMs and etcd, encrypted with
-  keys only you hold, into a store that also holds your VMs, databases and
-  files. Pick Velero if Kubernetes is all you protect and you want everything
-  managed as cluster resources. Pick Plakar if you want encryption you control
-  and one backup tool for the cluster and everything around it."
+  "Velero is the reference open source tool for Kubernetes backup and migration.
+  It runs inside the cluster as CRDs and controllers, has a scheduler with
+  retention, pod hooks, and a large ecosystem of plugins, and Red Hat OADP is
+  built on it. Plakar backs up Kubernetes from outside the cluster: resources,
+  persistent volumes, KubeVirt VMs and etcd, encrypted with keys only you hold,
+  into a store that also holds your VMs, databases and files. Pick Velero if
+  Kubernetes is all you protect and you want everything managed as cluster
+  resources. Pick Plakar if you want encryption you control and one backup tool
+  for the cluster and everything around it."
 highlights:
   - title: "Encryption with keys only you hold"
     text:
@@ -55,16 +55,17 @@ table:
             note:
               "Nothing permanent. Plakar runs outside the cluster with a kube
               config. Volume backups start a temporary helper pod, reached over
-              mTLS. It can also run in a pod with a ServiceAccount.",
+              mTLS: no host paths, no privilege escalation, capabilities dropped
+              to file access, but not forced to run as non-root.",
           }
         competitor:
           {
             status: "partial",
             note:
-              "A Velero server Deployment, CRDs and, for file system backup, a
-              node agent DaemonSet that mounts kubelet host paths and runs as
-              root, privileged in some environments. Default RBAC is
-              cluster-admin.",
+              "A Velero server Deployment, CRDs and a node agent DaemonSet for
+              file system backup and data movement. The agent runs as root,
+              mounts kubelet host paths for file system backup, and is
+              privileged in some environments. Default RBAC is cluster-admin.",
           }
       - capability: "Open source engine and format"
         hint: "Can you read your backups without the project?"
@@ -81,8 +82,8 @@ table:
             status: "yes",
             note:
               "Apache-2.0, a CNCF sandbox project. Resource backups are gzipped
-              tarballs of JSON objects, readable with standard tools. Volume data
-              sits in Kopia repositories.",
+              tarballs of JSON objects, readable with standard tools. Volume
+              data sits in Kopia repositories.",
           }
       - capability: "Built-in UI and scheduler"
         plakar:
@@ -108,7 +109,8 @@ table:
             status: "yes",
             note:
               "Whole cluster, one namespace or a label selector, with resource
-              status. Browse and diff snapshots, restore a single resource kind.",
+              status. Browse and diff snapshots, restore a single resource
+              kind.",
           }
         competitor:
           {
@@ -120,27 +122,29 @@ table:
       - capability: "Persistent volumes"
         plakar:
           {
-            status: "yes",
+            status: "partial",
             note:
-              "CSI VolumeSnapshot ingested through a helper pod, or a live read
-              of the PVC where CSI snapshots are missing (no point-in-time
-              consistency in that mode).",
+              "One PVC per run: a CSI VolumeSnapshot ingested through a helper
+              pod, or a live read where CSI snapshots are missing (no
+              point-in-time consistency). No namespace-wide volume backup yet.",
           }
         competitor:
           {
             status: "yes",
             note:
-              "Cloud provider disk snapshots, CSI snapshots, CSI snapshot data
-              movement to object storage, or file system backup through the node
-              agent (beta quality per the docs). Data movers use Kopia.",
+              "Provider disk snapshots, CSI snapshots, CSI snapshot data
+              movement to object storage (file system mover, or block mover with
+              changed block tracking since 1.19), or file system backup of live
+              volumes (beta quality per the docs).",
           }
       - capability: "etcd"
         plakar:
           {
             status: "yes",
             note:
-              "Separate etcd connector takes a snapshot from any reachable etcd
-              node, for self-managed clusters.",
+              "Separate etcd connector (beta) takes a snapshot from any
+              reachable etcd node, for self-managed clusters. Restore goes
+              through etcdutl.",
           }
         competitor:
           {
@@ -159,10 +163,10 @@ table:
           }
         competitor:
           {
-            status: "partial",
+            status: "yes",
             note:
               "Through kubevirt-velero-plugin, maintained by the KubeVirt
-              project.",
+              project and shipped as a default plugin in Red Hat OADP.",
           }
       - capability: "Application consistency"
         plakar:
@@ -224,10 +228,11 @@ table:
           }
         competitor:
           {
-            status: "no",
+            status: "partial",
             note:
-              "Listed as a limitation: backups may not work as expected when
-              the object store has an immutability option configured.",
+              "No explicit support. Per the docs, backups still work with S3
+              Object Lock on versioned buckets and Azure version-level
+              immutability, not with GCS bucket lock.",
           }
       - capability: "Access control"
         plakar:
@@ -242,8 +247,8 @@ table:
             status: "partial",
             note:
               "No users of its own. Access goes through Kubernetes RBAC on
-              Velero resources; a restrictive Role can limit users to a
-              namespace.",
+              Velero's custom resources. OADP adds namespace-scoped self-service
+              for non-admins.",
           }
   - section: "Beyond the cluster"
     rows:
@@ -252,9 +257,9 @@ table:
           {
             status: "yes",
             note:
-              "VMware vSphere, Proxmox VE, OpenStack, PostgreSQL, MySQL,
-              MongoDB, SQL Server, filesystems, Google Drive, OneDrive, IMAP and
-              more, in the same store.",
+              "Proxmox VE, OpenStack, PostgreSQL, MySQL, MongoDB, filesystems,
+              Google Drive, OneDrive, IMAP and more, plus closed source VMware
+              vSphere and SQL Server connectors, in the same store.",
           }
         competitor:
           {
@@ -317,8 +322,8 @@ table:
           {
             status: "yes",
             note:
-              "Any snapshot restores to any destination connector, for example
-              a PVC's files to S3, SFTP or a local directory.",
+              "Any snapshot restores to any destination connector, for example a
+              PVC's files to S3, SFTP or a local directory.",
           }
         competitor:
           {
@@ -359,13 +364,13 @@ sections:
     plakar_text:
       "Plakar runs outside the cluster and talks to it through a kube config,
       like kubectl. Nothing stays installed: volume backups start a temporary
-      helper pod, reached over mTLS, and remove it when they are done. The
-      store credentials and the encryption key stay outside the cluster, so a
-      compromised cluster does not hand over its own backups. Plakar can also run in a
-      pod when you prefer that. Kubernetes-native CRDs come with the Plakar
-      Operator, part of Plakar Control Plane, which is closed source."
+      helper pod, reached over mTLS, and remove it when they are done. The store
+      credentials and the encryption key stay outside the cluster, so a
+      compromised cluster does not hand over its own backups. Plakar can also
+      run in a pod when you prefer that. Kubernetes-native CRDs come with the
+      Plakar Operator, part of Plakar Control Plane, which is closed source."
     bullets:
-      - "Velero: CRDs, a server Deployment and a privileged node agent"
+      - "Velero: CRDs, a server Deployment and a node agent running as root"
       - "Plakar: a client outside the cluster, temporary helper pods over mTLS"
       - "Plakar Operator (Control Plane) for teams that want CRDs"
   - heading: "Who can read your backups"
@@ -374,9 +379,9 @@ sections:
       the object store and snapshot systems. Resource tarballs, which include
       Secrets, are protected by whatever encryption your bucket applies. Volume
       data written through Kopia is encrypted, but Velero uses one static,
-      common key for every repository it creates, from a default password
-      stored in a Secret. You can set your own password, but only before the
-      first backup."
+      common key for every repository it creates, from a default password stored
+      in a Secret. You can set your own password, but only before the first
+      backup."
     plakar_text:
       "Plakar encrypts every snapshot on the client before it leaves the host,
       resources and volume data alike. Encryption is on by default, the key is
@@ -392,19 +397,20 @@ sections:
   - heading: "One cluster, or the whole estate"
     competitor_text:
       "Velero does one job: Kubernetes. It covers resources, volumes through
-      four different paths, KubeVirt through a plugin from the KubeVirt
-      project, and migration between clusters. Your VMs, databases outside the
-      cluster, file servers and SaaS data need another tool, another store and
-      another restore procedure. Velero has no etcd snapshot, which does not
-      matter on a managed cluster where etcd is out of reach."
+      several paths (block-level incrementals since 1.19), KubeVirt through a
+      plugin from the KubeVirt project, and migration between clusters. Your
+      VMs, databases outside the cluster, file servers and SaaS data need
+      another tool, another store and another restore procedure. Velero has no
+      etcd snapshot, which does not matter on a managed cluster where etcd is
+      out of reach."
     plakar_text:
-      "Plakar's Kubernetes connector is one connector among many. The same
-      store holds cluster snapshots, etcd snapshots for self-managed clusters,
+      "Plakar's Kubernetes connector is one connector among many. The same store
+      holds cluster snapshots, etcd snapshots for self-managed clusters,
       vSphere, Proxmox and OpenStack VMs, PostgreSQL, MySQL and MongoDB dumps,
       file servers and cloud drives, all deduplicated together. Any snapshot
       restores into any destination: a namespace into another cluster, or a
-      volume's files into S3. One tool to learn, one encryption model, one
-      place to verify."
+      volume's files into S3. One tool to learn, one encryption model, one place
+      to verify."
     bullets:
       - "Velero: Kubernetes only, object storage only"
       - "Plakar: Kubernetes, etcd, VMs, databases and files in one store"
@@ -421,12 +427,14 @@ sections:
       suits GitOps."
     plakar_text:
       "Open source Plakar has no scheduler and no CRDs; both come with Plakar
-      Control Plane. Its Kubernetes connector has no pod hooks, and the live
-      PVC mode has no point-in-time consistency, so CSI snapshots are the way
-      to back up a database volume. The community is smaller (about 2,200
-      GitHub stars), and pre-built connector packages need a free Plakar login.
-      If you only protect Kubernetes and want everything declared as cluster
-      resources, Velero is the simpler choice today."
+      Control Plane. Its Kubernetes connector has no pod hooks, and the live PVC
+      mode has no point-in-time consistency, so CSI snapshots are the way to
+      back up a database volume. Volumes are backed up one PVC per run, where
+      Velero captures a namespace and all its volumes in one backup. The
+      community is smaller (about 2,500 GitHub stars), and pre-built connector
+      packages need a free Plakar login. If you only protect Kubernetes and want
+      everything declared as cluster resources, Velero is the simpler choice
+      today."
 choose_competitor:
   - "Kubernetes is the only thing you back up, and the bucket's encryption is
     enough for you."
@@ -449,12 +457,13 @@ choose_plakar:
 faq:
   - q: "Is Plakar a replacement for Velero?"
     a:
-      "For backing up and restoring Kubernetes resources and persistent
-      volumes, yes. Plakar adds client-side encryption, etcd snapshots, restore
-      outside Kubernetes and the rest of your estate in the same store. Velero
-      adds a scheduler, pod exec hooks and a fully Kubernetes-native workflow
-      with CRDs. You can run both side by side and compare restores on the same
-      cluster."
+      "For Kubernetes resources, and for persistent volumes backed up one PVC at
+      a time, yes. Velero captures a namespace and all its volumes in one
+      backup; with Plakar you script that sequence. Plakar adds client-side
+      encryption, etcd snapshots, restore outside Kubernetes and the rest of
+      your estate in the same store. Velero adds a scheduler, pod exec hooks and
+      a fully Kubernetes-native workflow with CRDs. You can run both side by
+      side and compare restores on the same cluster."
   - q: "Does Velero encrypt backups?"
     a:
       "Not by itself. Velero's docs say it relies on the encryption of the
@@ -474,22 +483,22 @@ faq:
       "Yes. Back up the namespace, then restore it with the destination
       connector pointed at the other cluster, under the same or a new namespace
       name. Plakar creates the namespace if it is missing and leaves
-      cluster-scoped resources out when restoring under a new name. Volume contents
-      restore into a new or existing PVC."
+      cluster-scoped resources out when restoring under a new name. Volume
+      contents restore into a new or existing PVC."
   - q: "Does Plakar back up etcd?"
     a:
       "Yes, with a separate etcd connector that takes a snapshot from any
       reachable etcd node. This applies to self-managed clusters; managed
       Kubernetes services such as EKS, AKS and GKE do not expose etcd, so
-      resource backups through the API are the option there, for both Plakar
-      and Velero."
+      resource backups through the API are the option there, for both Plakar and
+      Velero."
   - q: "How mature is Plakar compared with Velero?"
     a:
-      "Velero has years of production use, a larger community and the backing
-      of Broadcom, Red Hat and Microsoft maintainers. Plakar 1.0 shipped in May
+      "Velero has years of production use, a larger community and the backing of
+      Broadcom, Red Hat and Microsoft maintainers. Plakar 1.0 shipped in May
       2025 after an independent review of its cryptography, and its Kubernetes
-      connector is newer. If track record is your first criterion, Velero is
-      the safer pick today. Plakar's answer is proof over promises: check any
+      connector is newer. If track record is your first criterion, Velero is the
+      safer pick today. Plakar's answer is proof over promises: check any
       snapshot without restoring, read the code, read the review."
 sources:
   - label: "Introducing Plakar v1.0 (May 2025)"
@@ -530,6 +539,14 @@ sources:
     url: "https://velero.io/docs/v1.19/rbac/"
   - label: "Velero 1.19: customize installation (privileged node agent)"
     url: "https://velero.io/docs/v1.19/customize-installation/"
+  - label: "Velero 1.19.0 release notes, block data mover"
+    url: "https://github.com/velero-io/velero/releases/tag/v1.19.0"
+  - label: "Velero 1.19 backup reference, immutability limitation"
+    url: "https://velero.io/docs/v1.19/backup-reference/"
+  - label: "OADP features and plugins (OKD)"
+    url: "https://docs.okd.io/latest/backup_and_restore/application_backup_and_restore/oadp-features-plugins.html"
+  - label: "Plakar Kubernetes connector, volume backup scope"
+    url: "https://github.com/PlakarKorp/integrations/issues/55"
   - label: "KubeVirt Velero plugin"
     url: "https://github.com/kubevirt/kubevirt-velero-plugin"
   - label: "Red Hat OADP Data Mover (OKD 4.20)"
