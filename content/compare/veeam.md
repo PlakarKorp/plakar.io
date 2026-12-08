@@ -2,9 +2,9 @@
 title: "Plakar vs Veeam"
 slug: "veeam"
 description:
-  "Plakar Control Plane compared with Veeam Backup & Replication 13.1.2: open
-  engine and open format against a platform that covers 14 hypervisors. Dated
-  sources; the page says where Veeam wins."
+  "Plakar Control Plane compared with Veeam Backup & Replication 13.2: open
+  engine and open format against a platform that covers 15 virtualization
+  platforms. Dated sources; the page says where Veeam wins."
 summary:
   "Veeam leads on hypervisor breadth and restore tooling, while Plakar offers an
   open format and policies as code."
@@ -13,15 +13,15 @@ plakar_product: "Plakar Control Plane"
 plakar_version: "Control Plane 1.1.5, Plakar 1.1.8"
 competitor: "Veeam Data Platform"
 competitor_short: "Veeam"
-competitor_version: "Backup & Replication 13.1.2"
-verified: "2026-10-23"
+competitor_version: "13.2"
+verified: "2026-12-08"
 verdict:
-  "Veeam covers 14 hypervisors and has mature restore tooling. Plakar Control
-  Plane gives you an open engine, an open data format you can read without the
-  vendor, and policies as code. Pick Veeam for breadth on VMware and Hyper-V
-  estates. Pick Plakar when you want backups you can restore without a licence,
-  policies in Git, and protect OpenStack, Proxmox and KubeVirt as first-class
-  sources."
+  "Veeam covers 15 virtualization platforms and has mature restore tooling.
+  Plakar Control Plane gives you an open engine, an open data format you can
+  read without the vendor, and policies as code. Pick Veeam for breadth on
+  VMware and Hyper-V estates. Pick Plakar when you want backups that open source
+  software can read and restore, policies in Git, and OpenStack, Proxmox and
+  KubeVirt in one open engine."
 highlights:
   - title: "Open engine, open format"
     text:
@@ -36,13 +36,14 @@ highlights:
       Terraform provider and no declarative policy model in Backup &
       Replication. Kasten, a separate product, keeps its policies as Kubernetes
       custom resources."
-  - title: "OpenStack, Proxmox and KubeVirt as native sources"
+  - title: "OpenStack, Proxmox and KubeVirt in one open engine"
     text:
       "Plakar backs up OpenStack Nova and Cinder, Proxmox VE and KubeVirt VMs
-      through its own connectors. Veeam does not support OpenStack. Inside
-      Backup & Replication, KubeVirt is covered only by an OpenShift
-      Virtualization plug-in. Kasten, a separate product, covers Kubernetes and
-      KubeVirt VMs."
+      through its own connectors. Since 13.2 Veeam protects Red Hat OpenStack
+      and Virtuozzo Hybrid Infrastructure; its requirements list no other
+      OpenStack distribution. Inside Backup & Replication, KubeVirt is covered
+      only by an OpenShift Virtualization plug-in. Kasten, a separate product,
+      covers Kubernetes and KubeVirt VMs."
 table:
   - section: "Architecture and licensing"
     rows:
@@ -59,8 +60,8 @@ table:
           {
             status: "yes",
             note:
-              "Linux software appliance or Windows install. Windows to appliance
-              migration unsupported in 13.1.",
+              "Linux software appliance or Windows install. Self-service Windows
+              to appliance migration since 13.2.",
           }
       - capability: "Open source engine and format"
         hint: "Can you read your backups without the vendor?"
@@ -69,8 +70,9 @@ table:
             status: "yes",
             note:
               "Plakar, its Kloset engine and the Edge agent are ISC. Control
-              Plane and Operator are closed, but write standard Kloset stores
-              open source Plakar can restore.",
+              Plane, the Operator and some connectors (VMware, SQL Server,
+              Windows, Active Directory) are closed, but write standard Kloset
+              stores open source Plakar can restore.",
           }
         competitor:
           {
@@ -120,16 +122,16 @@ table:
             status: "yes",
             note:
               "AES-256-GCM-SIV, Argon2id, on by default, independently audited
-              in 2025. Encrypted on the source host; storage and vendor never
-              see plaintext.",
+              in 2025. Encrypted where the task runs (Control Plane or an Edge)
+              before data reaches storage; plakar.io never sees plaintext.",
           }
         competitor:
           {
             status: "partial",
             note:
-              "Encrypted on the backup proxy, not the source host; keys in
-              Veeam's configuration database. External KMS (KMIP) only on
-              Advanced and Premium editions.",
+              "Optional per job, encrypted before data reaches the repository.
+              Keys in Veeam's configuration database. External KMS (KMIP) only
+              on Advanced and Premium editions.",
           }
       - capability: "Immutability"
         plakar:
@@ -173,8 +175,8 @@ table:
           {
             status: "yes",
             note:
-              "Inline entropy and IoC scanning. YARA on Advanced and Premium,
-              Recon Scanner on Premium.",
+              "Inline malware detection in every edition. YARA scans, IoC tools
+              scanner, Threat Hunter and Recon on Advanced and Premium.",
           }
   - section: "Workloads and integrations"
     rows:
@@ -190,8 +192,9 @@ table:
           {
             status: "yes",
             note:
-              "14 platforms including VMware, Hyper-V, AHV, Proxmox, OLVM,
-              XCP-ng. No OpenStack.",
+              "15 platforms including VMware, Hyper-V, AHV, Proxmox, XCP-ng and,
+              since 13.2, Red Hat OpenStack. No other OpenStack distribution
+              listed.",
           }
       - capability: "Kubernetes"
         plakar:
@@ -231,10 +234,11 @@ table:
       - capability: "Windows and Active Directory"
         plakar:
           {
-            status: "yes",
+            status: "partial",
             note:
-              "Windows VSS and Active Directory connectors, closed source, free
-              in Plakar Community.",
+              "Windows VSS, and Active Directory as System State backups of
+              domain controllers. No object-level restore or automated forest
+              recovery. Closed source, free in Plakar Community.",
           }
         competitor:
           {
@@ -254,10 +258,10 @@ table:
           }
         competitor:
           {
-            status: "partial",
+            status: "yes",
             note:
-              "Sold as separate per-user products (Veeam Backup for Microsoft
-              365, Veeam Data Cloud for Microsoft 365).",
+              "Microsoft 365, Entra ID and Salesforce, sold as separate products
+              (Veeam Backup for Microsoft 365, Veeam Data Cloud).",
           }
       - capability: "Storage targets"
         plakar:
@@ -288,10 +292,9 @@ table:
           {
             status: "partial",
             note:
-              "REST API still being completed, PowerShell 7 module. No official
-              Terraform provider. No declarative policy model in Backup &
-              Replication (Kasten, a separate product, uses Kubernetes custom
-              resources).",
+              "REST API and PowerShell 7 module. No official Terraform provider.
+              No declarative policy model in Backup & Replication (Kasten, a
+              separate product, uses Kubernetes custom resources).",
           }
       - capability: "Restore anywhere"
         plakar:
@@ -349,9 +352,10 @@ sections:
       reads VBK files, but not encrypted or incremental ones. Veeam's extract
       utility restores without a backup server, but it is closed Veeam software,
       needs a Veeam account to download separately, and on a scale-out
-      repository needs full and incremental files on the same extent. When Veeam
-      talks about eliminating vendor lock-in, it means you can restore a VM to
-      another hypervisor, not that the backup format is open."
+      repository needs full and incremental files on the same extent. A paid
+      licence that expires still lets you restore from existing backups. What
+      you cannot do is read them with anything other than Veeam software or that
+      parser."
     plakar_text:
       "The Kloset format and Plakar are open source under the ISC licence.
       Control Plane writes standard Kloset stores. If you stop paying, open
@@ -384,18 +388,22 @@ sections:
       - "Pre and post job hooks on Edges for application quiescing"
   - heading: "OpenStack, Proxmox and KubeVirt"
     competitor_text:
-      "Veeam supports 14 hypervisors but not OpenStack, and Veeam staff on the
-      forum point to an agent-only workaround. Inside Backup & Replication,
-      KubeVirt is supported only on OpenShift Virtualization, through a plug-in
-      released in September 2026. Kasten, a separate product licensed per worker
-      node, covers full Kubernetes and also protects KubeVirt VMs."
+      "Veeam supports 15 virtualization platforms. Since 13.2 that includes Red
+      Hat OpenStack (RHOSO 18 and later, with changed block tracking) and
+      Virtuozzo Hybrid Infrastructure. Other OpenStack distributions are not on
+      the requirements list. Inside Backup & Replication, KubeVirt is supported
+      only on OpenShift Virtualization, through a plug-in released in September
+      2026. Kasten, a separate product licensed per worker node, covers full
+      Kubernetes and also protects KubeVirt VMs."
     plakar_text:
       "Plakar has its own connectors for OpenStack (Nova instances, Cinder
       volumes, Swift, Glance, Trove), Proxmox VE and Kubernetes, including
       KubeVirt VMs. They run with open source Plakar and with Control Plane. The
-      Operator adds CRDs for cluster-native scheduling."
+      Operator adds CRDs for cluster-native scheduling. The OpenStack connector
+      reads the whole disk on every backup (only new chunks are stored) and
+      refuses servers that boot from a volume."
     bullets:
-      - "OpenStack connector 1.1.1 released October 2026"
+      - "OpenStack connector 1.1.7 released November 2026"
       - "Kubernetes connector 1.1.14 with KubeVirt VMs, namespace remapping and
         mTLS"
       - "Proxmox connector built with a partner on top of vzdump"
@@ -404,14 +412,16 @@ sections:
       "SureBackup verifies restores by booting them in a lab. Instant Recovery
       works across hypervisors. Inline malware scanning, YARA rules and
       four-eyes authorization are built in, as are SAML SSO, Entra ID backup and
-      AD Forest Recovery. For Hyper-V, Nutanix AHV, Oracle, SAP HANA and
-      Microsoft 365, Veeam has coverage Plakar does not."
+      AD Forest Recovery. Veeam also replicates VMs and offers continuous data
+      protection. For Hyper-V, Nutanix AHV, Oracle, SAP HANA and Microsoft 365,
+      Veeam has coverage Plakar does not."
     plakar_text:
       "Control Plane verifies snapshots with scheduled check tasks but does not
-      boot them. There is no anomaly detection, no SAML single sign-on and no
-      ISO or SOC certification yet. Hyper-V, Nutanix, Oracle and SAP are not covered, and
-      Microsoft 365 is coming soon. If those are must-haves, Veeam is the safer
-      choice today."
+      boot them. It syncs snapshots between stores but does not replicate
+      running VMs. There is no anomaly detection, no SAML single sign-on and no
+      ISO or SOC certification yet. Hyper-V, Nutanix, Oracle and SAP are not
+      covered, and Microsoft 365 is coming soon. If those are must-haves, Veeam
+      is the safer choice today."
 choose_competitor:
   - "Your estate is mostly VMware, Hyper-V or Nutanix AHV and you need
     any-to-any instant recovery across them."
@@ -421,10 +431,10 @@ choose_competitor:
     Microsoft 365 mailboxes with Veeam Backup for Microsoft 365."
   - "You already run Veeam and your team knows the console."
 choose_plakar:
-  - "You want to read and restore your backups without a vendor licence, now and
-    in ten years."
-  - "You run OpenStack, Proxmox or KubeVirt and want them as native sources, not
-    workarounds."
+  - "You want a backup format that open source software can read and restore,
+    now and in ten years."
+  - "You run OpenStack outside Red Hat's distributions, or want OpenStack,
+    Proxmox and KubeVirt in one open engine."
   - "You manage infrastructure as code and want backup policies in Git, applied
     by Terraform, Ansible or an Operator."
   - "You want end-to-end encryption where the storage provider and plakar.io
@@ -444,7 +454,7 @@ faq:
       lists, verifies and restores every snapshot without any licence."
   - q: "Does Veeam have a Terraform provider?"
     a:
-      "Not an official one. As of October 2026 the Terraform registry namespace
+      "Not an official one. As of December 2026 the Terraform registry namespace
       for Veeam is empty. VeeamHub publishes community sample code. Plakar has
       its own provider (registry tier: community) and an Ansible collection."
   - q: "Does Plakar support Hyper-V?"
@@ -455,21 +465,29 @@ faq:
     a:
       "Plakar deduplicates across everything in a store using content-defined
       chunking. Veeam deduplicates within each machine's backup chain, not
-      globally, and recommends 4 MB blocks for large files, which gives the
-      lowest ratio. Neither vendor publishes a certified ratio, so test on your
-      own data."
+      globally. Its 4 MB block option, recommended for backup files over 16 TB,
+      gives the lowest ratio. Neither vendor publishes a certified ratio, so
+      test on your own data."
   - q: "Does Plakar have ransomware detection like Veeam?"
     a:
       "No. Plakar snapshots are content-addressed and tamper-evident, and
       immutability comes from object lock on the storage backend. Veeam adds
-      inline entropy scanning, YARA rules on Advanced and Premium, and a Recon
-      Scanner on Premium."
+      inline malware detection in every edition, and YARA scans, Threat Hunter
+      and Recon on Advanced and Premium."
 sources:
-  - label: "Veeam blog, destination data portability (vendor lock-in)"
-    url: "https://www.veeam.com/blog/destination-data-portability.html"
-  - label: "Veeam Backup & Replication 13.1.2 release notes"
-    url: "https://helpcenter.veeam.com/rn/veeam_backup_13_1_release_notes.html"
-  - label: "Veeam Data Platform 13.1 press release (14 hypervisors)"
+  - label: "Veeam Backup & Replication build numbers and versions (KB2680)"
+    url: "https://www.veeam.com/kb2680"
+  - label: "Veeam Backup & Replication 13.2 release notes"
+    url: "https://helpcenter.veeam.com/rn/veeam_backup_13_2_release_notes.html"
+  - label: "Veeam Red Hat OpenStack system requirements"
+    url: "https://helpcenter.veeam.com/docs/vbr/userguide/rho_system_requirements.html"
+  - label: "Veeam licence expiration and grace period"
+    url: "https://helpcenter.veeam.com/docs/vbr/userguide/license_grace.html"
+  - label: "Veeam platform migration guide, Windows to Linux (KB4800)"
+    url: "https://www.veeam.com/kb4800"
+  - label: "Veeam Data Platform editions and pricing"
+    url: "https://www.veeam.com/pricing/how-to-buy.html"
+  - label: "Veeam Data Platform 13.1 press release"
     url: "https://www.veeam.com/company/press-release/veeam-data-platform-v13-1-now-available-helping-organizations-recover-clean-and-fast-from-cyber-disruption.html"
   - label: "Veeam hypervisor protection, What's New in 13.1"
     url: "https://helpcenter.veeam.com/docs/vbr/wn/hypervisor_protection.html"
@@ -498,7 +516,7 @@ sources:
   - label: "Veeam extract utility documentation"
     url: "https://helpcenter.veeam.com/docs/vbr/userguide/extract_utility.html"
   - label: "Fox-IT dissect.archive VBK parser"
-    url: "https://github.com/fox-it/dissect.archive/blob/main/dissect/archive/vbk.py"
+    url: "https://github.com/fox-it/dissect.archive/blob/main/dissect/archive/vbk/vbk.py"
   - label: "Veeam SureBackup, how it works"
     url: "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html"
   - label: "Veeam REST API, What's New in 13.1"
@@ -515,8 +533,10 @@ sources:
     url: "https://docs.kasten.io/latest/usage/vm_protection/"
   - label: "Veeam Kasten Policy custom resource"
     url: "https://docs.kasten.io/latest/api/policies/"
-  - label: "Veeam forum thread on OpenStack backup"
-    url: "https://forums.veeam.com/rhv-olvm-sc-hypercore-xcp-ng-hpe-vme-f62/openstack-backup-t80794.html"
+  - label: "Plakar OpenStack connector, limits"
+    url: "https://github.com/PlakarKorp/integrations/blob/main/openstack/README.md"
+  - label: "Plakar Active Directory integration"
+    url: "https://www.plakar.io/integrations/msad/"
   - label: "Terraform registry, Veeam namespace"
     url: "https://registry.terraform.io/v2/providers?filter[namespace]=veeam"
   - label: "Plakar integrations list"
