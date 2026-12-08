@@ -13,8 +13,8 @@ plakar_product: "Plakar Control Plane"
 plakar_version: "Control Plane 1.1.5, Plakar 1.1.8"
 competitor: "Rubrik Security Cloud"
 competitor_short: "Rubrik"
-competitor_version: "RSC with CDM 9.6"
-verified: "2026-10-23"
+competitor_version: "CDM 9.6"
+verified: "2026-12-08"
 verdict:
   "Rubrik has threat analytics built into the backup pipeline, tested cyber
   recovery plans and a long compliance list. Plakar Control Plane runs in your
@@ -33,8 +33,8 @@ highlights:
   - title: "Open engine, open format"
     text:
       'Rubrik describes its store as a "proprietary, immutable file system".
-      There is no export tool and no third-party reader. Plakar''s engine
-      (Kloset) and Plakar itself are ISC licensed, and open source Plakar
+      Rubrik documents no way to read it without Rubrik software. Plakar''s
+      engine (Kloset) and Plakar itself are ISC licensed, and open source Plakar
       restores every store Control Plane writes.'
   - title: "Any snapshot to any destination"
     text:
@@ -68,9 +68,10 @@ table:
           {
             status: "yes",
             note:
-              "Plakar and its Kloset engine are ISC. Control Plane and Operator
-              are closed, but write standard Kloset stores open source Plakar
-              can restore.",
+              "Plakar and its Kloset engine are ISC. Control Plane, the Operator
+              and some connectors (VMware, SQL Server, Windows, Active
+              Directory) are closed, but write standard Kloset stores open
+              source Plakar can restore.",
           }
         competitor:
           {
@@ -107,8 +108,9 @@ table:
           {
             status: "partial",
             note:
-              "docs.rubrik.com and the support site need a customer login. The
-              developer portal and API reference are public.",
+              "The RSC user guide, developer portal and API reference are
+              public. The CDM guides, compatibility matrix, hardware and
+              RSC-Private docs on docs.rubrik.com need a customer login.",
           }
   - section: "Storage engine and security"
     rows:
@@ -133,8 +135,8 @@ table:
             status: "yes",
             note:
               "AES-256-GCM-SIV, Argon2id, on by default, independently audited
-              in 2025. Encrypted on the source host; storage and vendor never
-              see plaintext.",
+              in 2025. Encrypted where the task runs (Control Plane or an Edge)
+              before data reaches storage; plakar.io never sees plaintext.",
           }
         competitor:
           {
@@ -261,10 +263,11 @@ table:
       - capability: "Windows and Active Directory"
         plakar:
           {
-            status: "yes",
+            status: "partial",
             note:
-              "Windows VSS and Active Directory connectors, closed source, free
-              in Plakar Community.",
+              "Windows VSS, and Active Directory as System State backups of
+              domain controllers. No object-level restore or automated forest
+              recovery. Closed source, free in Plakar Community.",
           }
         competitor:
           {
@@ -320,9 +323,8 @@ table:
           {
             status: "yes",
             note:
-              "GraphQL API, Terraform provider rubrikinc/polaris v1.11.2,
-              PowerShell SDK, declarative SLA Domains. REST task API in beta, no
-              CLI.",
+              "GraphQL API, Terraform provider rubrikinc/polaris 1.13.0,
+              PowerShell SDK, declarative SLA Domains. REST task API in beta.",
           }
       - capability: "Restore anywhere"
         plakar:
@@ -353,8 +355,7 @@ table:
             status: "yes",
             note:
               "Cyber Recovery: recovery plans, isolated recovery environment,
-              scheduled test runs, validation scripts, reports. Needs CDM 8.1.3
-              or later.",
+              scheduled test runs, reports.",
           }
       - capability: "Browse a backup without restoring"
         plakar:
@@ -400,11 +401,11 @@ sections:
   - heading: "Data format and exit path"
     competitor_text:
       'Rubrik''s Proxmox announcement describes its store as a "proprietary,
-      immutable file system". There is no public specification, no export tool
-      and no third-party reader. Archived data can only be restored through
-      Rubrik software: a Rubrik cluster or Rubrik''s CloudOn conversion. The
-      exit path is to restore everything to native formats while you still hold
-      a licence.'
+      immutable file system". There is no public specification and no documented
+      way to read it without Rubrik software. Archived data can only be restored
+      through Rubrik software: a Rubrik cluster or Rubrik''s CloudOn conversion.
+      The exit path is to restore everything to native formats while you still
+      hold a licence.'
     plakar_text:
       "The Kloset format and Plakar are open source under the ISC licence.
       Control Plane writes standard Kloset stores. If you stop paying, open
@@ -436,7 +437,7 @@ sections:
       every snapshot can be browsed, mounted and restored to any destination.
       All docs and changelogs are public."
     bullets:
-      - "OpenStack connector 1.1.1 released October 2026"
+      - "OpenStack connector 1.1.7 released November 2026"
       - "Kubernetes connector 1.1.14 with KubeVirt VMs, namespace remapping and
         mTLS"
       - "Integration pages list licence, stage and author for every connector"
@@ -492,9 +493,9 @@ faq:
   - q: "Can I read Rubrik backups without a Rubrik cluster?"
     a:
       "Not according to Rubrik's public material. The store is a proprietary
-      file system, there is no export tool or third-party reader, and archived
-      data can only be restored through Rubrik software: a Rubrik cluster or
-      Rubrik's CloudOn conversion."
+      file system, Rubrik documents no third-party reader, and archived data can
+      only be restored through Rubrik software: a Rubrik cluster or Rubrik's
+      CloudOn conversion."
   - q: "Does Rubrik have a self-hosted control plane?"
     a:
       "Yes, as a separate product. RSC-Private runs self-managed on an R7K
