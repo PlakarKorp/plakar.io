@@ -24,6 +24,7 @@ technology_description: >
 categories:
   - source
   - destination
+  - storage
 
 seo_tags:
   - NFS backup
@@ -123,6 +124,8 @@ runs:
 - **Destination Connector**: restore a verified snapshot to the original export,
   a replacement appliance, or a different environment, recreating the directory
   hierarchy and file contents.
+- **Storage Connector**: host a Kloset Store on an export, so backups land on
+  the NAS or file server you already run, encrypted and deduplicated.
 
 This makes it possible to:
 
