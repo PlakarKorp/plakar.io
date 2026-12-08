@@ -68,8 +68,9 @@ Oracle inventory group (`oinstall`).
 
 The database writes and reads the backup pieces as its own OS user, usually
 `oracle`. Each backup and restore stages them, unencrypted, in a new directory
-under `backup_dir` with mode `0770`, and removes it at the end. `backup_dir`
-needs free space for a full backup of the CDB.
+under `backup_dir` with mode `0770`, and removes it at the end. Plakar encrypts
+the pieces before they leave the server for the store. `backup_dir` needs free
+space for a full backup of the CDB.
 
 Unless `plakar` runs as the database user, give `backup_dir` a group the
 database user belongs to, with the setgid bit so each staging directory inherits

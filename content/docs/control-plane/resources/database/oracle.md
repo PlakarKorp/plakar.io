@@ -116,7 +116,8 @@ destination apps.
 
 The database writes and reads the backup pieces as its own OS user, usually
 `oracle`. Each backup and restore stages them, unencrypted, in a new directory
-under **Backup Dir** with mode `0770`, and removes it at the end. **Backup Dir**
+under **Backup Dir** with mode `0770`, and removes it at the end. The edge
+encrypts the pieces before they leave the server for the store. **Backup Dir**
 needs free space for a full backup of the CDB.
 
 Unless the edge runs as the database user, give **Backup Dir** a group the
