@@ -11,7 +11,7 @@
      Contributors: data/contributors.yaml, from scripts/update-contributors.sh.
      GitHub stars: filled in by assets/js/main/github.js.
      ================================================================ -->
-{{ $people := site.Data.contributors | default slice }}
+{{ $people := hugo.Data.contributors | default slice }}
 {{ $integrations := len (where site.RegularPages "Section" "integrations") }}
 {{ $repo := strings.TrimPrefix "https://github.com/" site.Params.github.plakar }}
 {{ $half := div (add (len $people) 1) 2 }}
