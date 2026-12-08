@@ -59,8 +59,9 @@ table:
           {
             status: "partial",
             note:
-              "RSC is SaaS hosted by Rubrik. RSC-Private is the self-managed,
-              air-gapped option on an R7K appliance or a VM.",
+              "RSC is SaaS hosted by Rubrik, also on the AWS European Sovereign
+              Cloud. RSC-Private is the self-managed, air-gapped option on an
+              R7K appliance or a VM.",
           }
       - capability: "Open source engine and format"
         hint: "Can you read your backups without the vendor?"
@@ -205,8 +206,8 @@ table:
             status: "yes",
             note:
               "ISO 27001, SOC 2 Type II, FedRAMP Moderate (RSC-Government),
-              Common Criteria EAL2+ (RSC-Private and CDM), FIPS 140-3 validated
-              cryptography, aligned with HITRUST CSF.",
+              Common Criteria EAL2+ (RSC-Private and CDM), FIPS 140-2 and 140-3
+              validated cryptography, aligned with HITRUST CSF.",
           }
   - section: "Workloads and integrations"
     rows:
@@ -448,9 +449,10 @@ sections:
       recovery point fast. Cyber Recovery runs scheduled test restores in an
       isolated environment and produces reports. SAML SSO, FedRAMP Moderate,
       Common Criteria EAL2+ and FIPS 140-3 validated cryptography are in place.
-      Global deduplication works across the whole cluster. For Hyper-V, Nutanix
-      AHV, Oracle, SAP HANA, Db2, Microsoft 365 and Salesforce, Rubrik has
-      coverage Plakar does not."
+      Global deduplication works across the whole cluster. Enterprise Edition
+      subscriptions of 250 TB or more can carry a ransomware recovery warranty
+      of up to $10 million. For Hyper-V, Nutanix AHV, Oracle, SAP HANA, Db2,
+      Microsoft 365 and Salesforce, Rubrik has coverage Plakar does not."
     plakar_text:
       "Control Plane verifies snapshots with scheduled check tasks but does not
       run recovery drills. There is no anomaly detection, no SAML single sign-on
@@ -533,6 +535,10 @@ sources:
     url: "https://developer.rubrik.com/Rubrik-Security-Cloud-API/Threat-Analytics/"
   - label: "Rubrik compliance program"
     url: "https://www.rubrik.com/compliance-program"
+  - label: "Rubrik ransomware recovery warranty FAQ"
+    url: "https://www.rubrik.com/warranty/faq"
+  - label: "Rubrik Security Cloud on the AWS European Sovereign Cloud (2026)"
+    url: "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-security-cloud-launches-on-the-aws-european-sovereign-cloud"
   - label: "Rubrik Cyber Recovery"
     url: "https://www.rubrik.com/products/cyber-recovery"
   - label: "Rubrik OpenStack blueprint (July 2025)"
