@@ -26,6 +26,10 @@ Below is a list of links to the documentation for each supported integration.
 
 
 
+## [Rclone](https://www.stg.plakar.io/docs/community/main/integrations/rclone/index.md)
+
+
+
 ## [Dropbox](https://www.stg.plakar.io/docs/community/main/integrations/dropbox/index.md)
 
 
@@ -63,10 +67,6 @@ Below is a list of links to the documentation for each supported integration.
 
 
 ## [etcd](https://www.stg.plakar.io/docs/community/main/integrations/etcd/index.md)
-
-
-
-## [Notion](https://www.stg.plakar.io/docs/community/main/integrations/notion/index.md)
 
 
 
@@ -163,6 +163,22 @@ Below is a list of links to the documentation for each supported integration.
 
 
 ## [PTAR](https://www.stg.plakar.io/docs/community/main/integrations/ptar/index.md)
+
+
+
+## [Notion](https://www.stg.plakar.io/docs/community/main/integrations/notion/index.md)
+
+
+
+## [OVHcloud](https://www.stg.plakar.io/docs/community/main/integrations/ovhcloud/index.md)
+
+
+
+## [Oracle Database](https://www.stg.plakar.io/docs/community/main/integrations/oracle/index.md)
+
+
+
+## [HashiCorp Vault](https://www.stg.plakar.io/docs/community/main/integrations/vault/index.md)
 
 
 

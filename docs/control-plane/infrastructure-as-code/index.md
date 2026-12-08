@@ -36,14 +36,19 @@ see the [installation documentation](../intro/installation).
 - [Scheduling](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/terraform/scheduling/index.md): Declaring backup, prune, sync and check schedules with plakar_schedule.
 - [Inventories](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/terraform/inventories/index.md): Declaring managed and self-managed inventories, and the resources inside them.
 - [Organizations and Access](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/terraform/organizations/index.md): Declaring organizations, their members, and the roles those members hold.
+- [Managing Secrets](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/terraform/secrets/index.md): Keeping store and connector credentials out of Terraform state with secret providers and write-only fields.
+- [Integrations and Classification](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/terraform/integrations-and-classification/index.md): Installing integrations with plakar_integration, and declaring environments and data classes.
 
 
 ## [Ansible Collection](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/index.md)
 
 - [Running Operations](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/operations/index.md): Triggering backups, restores, syncs, checks and prunes, and reading the jobs they create.
 - [Stores and Connectors](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/stores-and-connectors/index.md): Declaring store, source and destination apps with the store and connector modules.
-- [Inventories](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/inventories/index.md): Declaring provider-backed and self-managed inventories, and mirroring an Ansible fleet into one.
+- [Inventories](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/inventories/index.md): Declaring managed and self-managed inventories, and mirroring an Ansible fleet into one.
 - [Organizations and Access](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/organizations/index.md): Declaring organizations, their members, and the roles those members hold.
+- [Managing Secrets](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/secrets/index.md): Declaring secret providers, and taking store, connector and inventory credentials from them.
+- [Integrations and Classification](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/integrations-and-classification/index.md): Installing integrations with the integration module, and declaring environments and data classes.
+- [Scheduling](https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/scheduling/index.md): Declaring backup, check, sync and prune schedules with the schedule module.
 
 
 

@@ -1,0 +1,1 @@
+(function(){var t,n,e=null;try{e=localStorage.getItem("appearance")}catch{}t=window.matchMedia("(prefers-color-scheme: dark)").matches,n=e==="dark"||e!=="light"&&t,document.documentElement.classList.toggle("dark",n),document.documentElement.dataset.appearance=e==="light"||e==="dark"?e:"system"})()

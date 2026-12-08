@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Oracle Database on Plakar | The Open Standard for Backup and Restore</title>
+    <link>https://www.stg.plakar.io/changelog/oracle/</link>
+    <description>Recent content in Oracle Database on Plakar | The Open Standard for Backup and Restore</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <copyright>© 2026 PlakarKorp</copyright>
+    <lastBuildDate>Tue, 08 Dec 2026 16:31:12 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/changelog/oracle/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Oracle Database v1.1.2</title>
+      <link></link>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds staging on an NFS share, restore modes to recover to the last commit or clone a database, and clearer RMAN errors.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database v1.1.1</title>
+      <link></link>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Builds on integration SDK v1.1.5, and stops restores from looking for backup pieces at the paths they were staged in during the backup.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

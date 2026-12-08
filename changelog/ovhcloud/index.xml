@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>OVHcloud on Plakar | The Open Standard for Backup and Restore</title>
+    <link>https://www.stg.plakar.io/changelog/ovhcloud/</link>
+    <description>Recent content in OVHcloud on Plakar | The Open Standard for Backup and Restore</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <copyright>© 2026 PlakarKorp</copyright>
+    <lastBuildDate>Tue, 08 Dec 2026 16:31:12 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/changelog/ovhcloud/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>OVHcloud v1.1.0-beta.9</title>
+      <link></link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Moves to version 1.1.5 of the Plakar integration SDK.</description>
+      
+    </item>
+    
+    <item>
+      <title>OVHcloud v1.1.0-beta.8</title>
+      <link></link>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Removes the instance and block storage connectors in favour of the OpenStack integration, and fixes the Secret Manager connection test.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

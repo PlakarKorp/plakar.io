@@ -7,7 +7,57 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Wed, 25 Nov 2026 20:07:11 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 16:31:12 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Microsoft Entra ID</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/entra-id/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/entra-id/</guid>
+      <description>Register Plakar Control Plane as an application in Microsoft Entra ID, and add it as a single sign-on provider.</description>
+      
+    </item>
+    
+    <item>
+      <title>Setting Up a virt-v2v Edge</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/guides/vmware/virt-v2v-edge/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/guides/vmware/virt-v2v-edge/</guid>
+      <description>Prepare an Ubuntu VM on vSphere as an edge that converts VMware virtual machines with virt-v2v.</description>
+      
+    </item>
+    
+    <item>
+      <title>backup</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/backup/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/backup/</guid>
+      <description>Trigger a Plakar backup.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_connector</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/connector/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/connector/</guid>
+      <description>Arguments and attributes of the plakar_connector resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>Running Backups</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/backup-and-restore/backup/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/backup-and-restore/backup/</guid>
+      <description>Back up any resource of the organization, immediately or on a schedule.</description>
+      
+    </item>
     
     <item>
       <title>Member Users</title>
@@ -720,6 +770,56 @@
     </item>
     
     <item>
+      <title>Google OAuth</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/google/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/google/</guid>
+      <description>Create an OAuth client for Plakar Control Plane in Google Cloud, and add it as a single sign-on provider.</description>
+      
+    </item>
+    
+    <item>
+      <title>check</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/check/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/check/</guid>
+      <description>Verify the integrity of Plakar snapshots.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_data_class</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/data-class/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/data-class/</guid>
+      <description>Arguments and attributes of the plakar_data_class resource.</description>
+      
+    </item>
+    
+    <item>
+      <title>Restoring Data</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/backup-and-restore/restore/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/backup-and-restore/restore/</guid>
+      <description>Restore a whole restore point, or a single file or folder from it.</description>
+      
+    </item>
+    
+    <item>
+      <title>Managing OpenStack Application Credentials</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/guides/ovhcloud/openstack-application-credentials/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/guides/ovhcloud/openstack-application-credentials/</guid>
+      <description>How to create an OpenStack application credential on OVHcloud Public Cloud for the OpenStack Compute and Block Storage apps.</description>
+      
+    </item>
+    
+    <item>
       <title>Application Users</title>
       <link>https://www.stg.plakar.io/docs/control-plane/access-control/users/applications/</link>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
@@ -786,16 +886,6 @@
       
       <guid>https://www.stg.plakar.io/docs/control-plane/references/openapi/v1/auth/</guid>
       <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Terraform Provider</title>
-      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/</link>
-      <pubDate>Wed, 23 Sep 2026 06:42:38 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/</guid>
-      <description>Argument-by-argument reference for every resource and data source in the plakar Terraform provider.</description>
       
     </item>
     
@@ -1390,6 +1480,46 @@
     </item>
     
     <item>
+      <title>Okta OIDC</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/okta/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/okta/</guid>
+      <description>Create an OIDC app integration for Plakar Control Plane in Okta, and add it as a single sign-on provider.</description>
+      
+    </item>
+    
+    <item>
+      <title>connector</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/connector/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/connector/</guid>
+      <description>Manage Plakar source and destination connectors.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_environment</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/environment/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/environment/</guid>
+      <description>Arguments and attributes of the plakar_environment resource.</description>
+      
+    </item>
+    
+    <item>
+      <title>Checking Stores</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/backup-and-restore/check/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/backup-and-restore/check/</guid>
+      <description>Verify the restore points of a store.</description>
+      
+    </item>
+    
+    <item>
       <title>Troubleshooting</title>
       <link>https://www.stg.plakar.io/docs/control-plane/appliance/troubleshooting/</link>
       <pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate>
@@ -1430,22 +1560,12 @@
     </item>
     
     <item>
-      <title>Ansible Collection</title>
-      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/</link>
-      <pubDate>Wed, 23 Sep 2026 06:24:18 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/</guid>
-      <description>Option-by-option reference for every module in the plakarkorp.plakar Ansible collection.</description>
-      
-    </item>
-    
-    <item>
       <title>Inventories</title>
       <link>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/inventories/</link>
       <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
       
       <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/inventories/</guid>
-      <description>Declaring provider-backed and self-managed inventories, and mirroring an Ansible fleet into one.</description>
+      <description>Declaring managed and self-managed inventories, and mirroring an Ansible fleet into one.</description>
       
     </item>
     
@@ -1506,6 +1626,16 @@
       
       <guid>https://www.stg.plakar.io/docs/control-plane/operations/updating/vsphere/</guid>
       <description>How to update the Plakar Control Plane vSphere installation</description>
+      
+    </item>
+    
+    <item>
+      <title>Hosting a Package Repository</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/guides/self-hosted-package-repository/</link>
+      <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/guides/self-hosted-package-repository/</guid>
+      <description>Set up self-hosted repositories so Plakar Control Plane can fetch integrations and appliance components without reaching plakar.io.</description>
       
     </item>
     
@@ -1840,6 +1970,76 @@
     </item>
     
     <item>
+      <title>Keycloak</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/keycloak/</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/keycloak/</guid>
+      <description>Create an OpenID Connect client for Plakar Control Plane in a Keycloak realm, and add it as a single sign-on provider.</description>
+      
+    </item>
+    
+    <item>
+      <title>data_class</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/data-class/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/data-class/</guid>
+      <description>Manage the data classes of a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_grant</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/grant/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/grant/</guid>
+      <description>Arguments and attributes of the plakar_grant resource.</description>
+      
+    </item>
+    
+    <item>
+      <title>Syncing Stores</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/backup-and-restore/sync/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/backup-and-restore/sync/</guid>
+      <description>Copy the restore points of a store to another store.</description>
+      
+    </item>
+    
+    <item>
+      <title>Two-factor authentication</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/access-control/two-factor-authentication/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/access-control/two-factor-authentication/</guid>
+      <description>Secure your Plakar Control Plane account with two-factor authentication.</description>
+      
+    </item>
+    
+    <item>
+      <title>Rclone</title>
+      <link>https://www.stg.plakar.io/docs/community/main/integrations/rclone/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/integrations/rclone/</guid>
+      <description>Back up and restore cloud storage reached through Rclone, and host Kloset stores in it.</description>
+      
+    </item>
+    
+    <item>
+      <title>Rclone</title>
+      <link>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/rclone/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/rclone/</guid>
+      <description>Back up and restore cloud storage reached through Rclone, and host Kloset stores in it.</description>
+      
+    </item>
+    
+    <item>
       <title>OpenShift PVC</title>
       <link>https://www.stg.plakar.io/docs/control-plane/resources/block-storage/openshift-pvc/</link>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
@@ -1950,12 +2150,12 @@
     </item>
     
     <item>
-      <title>Two-factor authentication</title>
-      <link>https://www.stg.plakar.io/docs/control-plane/access-control/two-factor-authentication/</link>
-      <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
+      <title>MTU and Jumbo Frames</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/</link>
+      <pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate>
       
-      <guid>https://www.stg.plakar.io/docs/control-plane/access-control/two-factor-authentication/</guid>
-      <description>Secure your Plakar Control Plane account with two-factor authentication.</description>
+      <guid>https://www.stg.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/</guid>
+      <description>Background on Ethernet MTU, jumbo frames, and TCP MSS, and why they matter for control plane deployments.</description>
       
     </item>
     
@@ -2015,16 +2215,6 @@
       <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
       
       <guid>https://www.stg.plakar.io/docs/community/v1.0.6/integrations/notion/</guid>
-      <description>Back up and restore your Notion workspace with Plakar.</description>
-      
-    </item>
-    
-    <item>
-      <title>Notion</title>
-      <link>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/notion/</link>
-      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/notion/</guid>
       <description>Back up and restore your Notion workspace with Plakar.</description>
       
     </item>
@@ -2136,6 +2326,56 @@
       
       <guid>https://www.stg.plakar.io/docs/community/v1.1.0/quickstart/synchronize-copies/</guid>
       <description>Create a second copy of your Kloset Store to improve the durability of your backups.</description>
+      
+    </item>
+    
+    <item>
+      <title>environment</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/environment/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/environment/</guid>
+      <description>Manage the environments of a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_integration</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/integration/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/integration/</guid>
+      <description>Arguments and attributes of the plakar_integration resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>Managing Secrets</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/secrets/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/secrets/</guid>
+      <description>Declaring secret providers, and taking store, connector and inventory credentials from them.</description>
+      
+    </item>
+    
+    <item>
+      <title>Restore Points</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/backup-and-restore/restore-points/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/backup-and-restore/restore-points/</guid>
+      <description>Every restore point of the organization in one list, grouped by day, with filters and actions.</description>
+      
+    </item>
+    
+    <item>
+      <title>Managing Secrets</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/terraform/secrets/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/terraform/secrets/</guid>
+      <description>Keeping store and connector credentials out of Terraform state with secret providers and write-only fields.</description>
       
     </item>
     
@@ -2420,6 +2660,56 @@
     </item>
     
     <item>
+      <title>grant</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/grant/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/grant/</guid>
+      <description>Manage role grants in a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_inventory</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/inventory/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/inventory/</guid>
+      <description>Arguments and attributes of the plakar_inventory resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>Integrations and Classification</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/integrations-and-classification/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/integrations-and-classification/</guid>
+      <description>Installing integrations with the integration module, and declaring environments and data classes.</description>
+      
+    </item>
+    
+    <item>
+      <title>Integrations and Classification</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/terraform/integrations-and-classification/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/terraform/integrations-and-classification/</guid>
+      <description>Installing integrations with plakar_integration, and declaring environments and data classes.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/resources/database/oracle/</link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/resources/database/oracle/</guid>
+      <description>How to configure an Oracle Database resource in Plakar Control Plane.</description>
+      
+    </item>
+    
+    <item>
       <title>Safe Mode</title>
       <link>https://www.stg.plakar.io/docs/control-plane/operations/safe-mode/</link>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
@@ -2660,6 +2950,36 @@
     </item>
     
     <item>
+      <title>Scheduling</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/scheduling/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/scheduling/</guid>
+      <description>Declaring backup, check, sync and prune schedules with the schedule module.</description>
+      
+    </item>
+    
+    <item>
+      <title>integration</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/integration/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/integration/</guid>
+      <description>Install Plakar integrations from the catalog.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_inventory_resource</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/inventory-resource/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/inventory-resource/</guid>
+      <description>Arguments and attributes of the plakar_inventory_resource resource.</description>
+      
+    </item>
+    
+    <item>
       <title>OpenShift</title>
       <link>https://www.stg.plakar.io/docs/control-plane/inventories/managed/openshift/</link>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
@@ -2756,6 +3076,26 @@
       
       <guid>https://www.stg.plakar.io/docs/community/v1.0.6/guides/logging-in-to-plakar/</guid>
       <description>Log in to unlock optional features like pre-built package installation and alerting.</description>
+      
+    </item>
+    
+    <item>
+      <title>inventory</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/inventory/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/inventory/</guid>
+      <description>Manage Plakar inventories.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_member</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/member/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/member/</guid>
+      <description>Arguments and attributes of the plakar_member resource and data source.</description>
       
     </item>
     
@@ -2860,6 +3200,26 @@
     </item>
     
     <item>
+      <title>inventory_info</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/inventory-info/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/inventory-info/</guid>
+      <description>Read Plakar inventories and their resources.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_organization</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/organization/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/organization/</guid>
+      <description>Arguments and attributes of the plakar_organization resource and data source.</description>
+      
+    </item>
+    
+    <item>
       <title>Users</title>
       <link>https://www.stg.plakar.io/docs/control-plane/references/openapi/v1/users/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -2960,6 +3320,26 @@
     </item>
     
     <item>
+      <title>inventory_resource</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/inventory-resource/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/inventory-resource/</guid>
+      <description>Manage resources in a self-managed Plakar inventory.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_resource</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/resource/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/resource/</guid>
+      <description>Arguments and attributes of the plakar_resource data source.</description>
+      
+    </item>
+    
+    <item>
       <title>Settings</title>
       <link>https://www.stg.plakar.io/docs/control-plane/references/openapi/v1/settings/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -2976,16 +3356,6 @@
       
       <guid>https://www.stg.plakar.io/docs/control-plane/access-control/permissions/compliance-officer/</guid>
       <description>Places and releases legal holds, and reads the state they apply to.</description>
-      
-    </item>
-    
-    <item>
-      <title>MTU and Jumbo Frames</title>
-      <link>https://www.stg.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/</link>
-      <pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/</guid>
-      <description>Background on Ethernet MTU, jumbo frames, and TCP MSS, and why they matter for control plane deployments.</description>
       
     </item>
     
@@ -3070,6 +3440,26 @@
     </item>
     
     <item>
+      <title>inventory_sync</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/inventory-sync/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/inventory-sync/</guid>
+      <description>Synchronize a Plakar inventory against its provider.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_schedule</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/schedule/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/schedule/</guid>
+      <description>Arguments and attributes of the plakar_schedule resource.</description>
+      
+    </item>
+    
+    <item>
       <title>Audit</title>
       <link>https://www.stg.plakar.io/docs/control-plane/references/openapi/v1/audit/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3086,16 +3476,6 @@
       
       <guid>https://www.stg.plakar.io/docs/control-plane/access-control/permissions/residency-admin/</guid>
       <description>Decides where the data of an organization is allowed to live.</description>
-      
-    </item>
-    
-    <item>
-      <title>Hosting a Package Repository</title>
-      <link>https://www.stg.plakar.io/docs/control-plane/guides/self-hosted-package-repository/</link>
-      <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/control-plane/guides/self-hosted-package-repository/</guid>
-      <description>Set up self-hosted repositories so Plakar Control Plane can fetch integrations and appliance components without reaching plakar.io.</description>
       
     </item>
     
@@ -3166,6 +3546,26 @@
       
       <guid>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/protondrive/</guid>
       <description>Back up and restore your Proton Drive with Plakar, and host Kloset stores in Proton Drive.</description>
+      
+    </item>
+    
+    <item>
+      <title>job_info</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/job-info/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/job-info/</guid>
+      <description>Query Plakar job state.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_secret_provider</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/secret-provider/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/secret-provider/</guid>
+      <description>Arguments and attributes of the plakar_secret_provider resource and data source.</description>
       
     </item>
     
@@ -3250,6 +3650,26 @@
     </item>
     
     <item>
+      <title>member</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/member/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/member/</guid>
+      <description>Manage the members of a Plakar organization.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_store</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/store/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/store/</guid>
+      <description>Arguments and attributes of the plakar_store resource and data source.</description>
+      
+    </item>
+    
+    <item>
       <title>Agent</title>
       <link>https://www.stg.plakar.io/docs/control-plane/references/openapi/v1/agent/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3310,6 +3730,16 @@
     </item>
     
     <item>
+      <title>organization</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/organization/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/organization/</guid>
+      <description>Manage Plakar organizations.</description>
+      
+    </item>
+    
+    <item>
       <title>Integrations</title>
       <link>https://www.stg.plakar.io/docs/control-plane/references/openapi/v1/integrations/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3360,12 +3790,12 @@
     </item>
     
     <item>
-      <title>Notion</title>
-      <link>https://www.stg.plakar.io/docs/community/main/integrations/notion/</link>
-      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
+      <title>organization_info</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/organization-info/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
       
-      <guid>https://www.stg.plakar.io/docs/community/main/integrations/notion/</guid>
-      <description>Back up and restore your Notion workspace with Plakar.</description>
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/organization-info/</guid>
+      <description>Read a Plakar organization, its members and its grants.</description>
       
     </item>
     
@@ -3420,6 +3850,16 @@
     </item>
     
     <item>
+      <title>prune</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/prune/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/prune/</guid>
+      <description>Prune snapshots from a Plakar store by retention rule.</description>
+      
+    </item>
+    
+    <item>
       <title>Filesystem</title>
       <link>https://www.stg.plakar.io/docs/community/v1.0.6/integrations/fs/</link>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
@@ -3466,6 +3906,16 @@
       
       <guid>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/mysql/</guid>
       <description>Back up and restore MySQL and MariaDB databases with Plakar using logical dumps from mysqldump and mariadb-dump, including Google Cloud SQL.</description>
+      
+    </item>
+    
+    <item>
+      <title>restore</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/restore/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/restore/</guid>
+      <description>Trigger a Plakar restore.</description>
       
     </item>
     
@@ -3520,6 +3970,16 @@
     </item>
     
     <item>
+      <title>schedule</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/schedule/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/schedule/</guid>
+      <description>Manage scheduled Plakar tasks.</description>
+      
+    </item>
+    
+    <item>
       <title>Bundles</title>
       <link>https://www.stg.plakar.io/docs/control-plane/references/openapi/v1/bundles/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3556,6 +4016,16 @@
       
       <guid>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/gcs/</guid>
       <description>Back up and restore Google Cloud Storage buckets with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>secret_provider</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/secret-provider/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/secret-provider/</guid>
+      <description>Manage Plakar secret providers.</description>
       
     </item>
     
@@ -3600,6 +4070,16 @@
     </item>
     
     <item>
+      <title>store</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/store/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/store/</guid>
+      <description>Manage Plakar stores.</description>
+      
+    </item>
+    
+    <item>
       <title>Environments</title>
       <link>https://www.stg.plakar.io/docs/control-plane/references/openapi/v1/environments/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -3636,6 +4116,16 @@
       
       <guid>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/webdav/</guid>
       <description>Back up and restore WebDAV remotes with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>sync</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/sync/</link>
+      <pubDate>Thu, 26 Nov 2026 12:13:20 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/ansible-collection/sync/</guid>
+      <description>Sync snapshots between Plakar stores.</description>
       
     </item>
     
@@ -4110,6 +4600,586 @@
     </item>
     
     <item>
+      <title>Notion</title>
+      <link>https://www.stg.plakar.io/docs/community/main/integrations/notion/</link>
+      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/integrations/notion/</guid>
+      <description>Back up and restore your Notion workspace with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>Notion</title>
+      <link>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/notion/</link>
+      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/notion/</guid>
+      <description>Back up and restore your Notion workspace with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>OVHcloud</title>
+      <link>https://www.stg.plakar.io/docs/community/main/integrations/ovhcloud/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/integrations/ovhcloud/</guid>
+      <description>Back up and restore OVHcloud Public Cloud instances and Block Storage volumes with the OpenStack integration.</description>
+      
+    </item>
+    
+    <item>
+      <title>OVHcloud</title>
+      <link>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/ovhcloud/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/ovhcloud/</guid>
+      <description>Back up and restore OVHcloud Public Cloud instances and Block Storage volumes with the OpenStack integration.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database</title>
+      <link>https://www.stg.plakar.io/docs/community/main/integrations/oracle/</link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/integrations/oracle/</guid>
+      <description>Back up and restore an Oracle container database with RMAN.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database</title>
+      <link>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/oracle/</link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/oracle/</guid>
+      <description>Back up and restore an Oracle container database with RMAN.</description>
+      
+    </item>
+    
+    <item>
+      <title>HashiCorp Vault</title>
+      <link>https://www.stg.plakar.io/docs/community/main/integrations/vault/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/integrations/vault/</guid>
+      <description>Back up and restore a HashiCorp Vault cluster with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>HashiCorp Vault</title>
+      <link>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/vault/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/v1.1.0/integrations/vault/</guid>
+      <description>Back up and restore a HashiCorp Vault cluster with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database v1.1.2</title>
+      <link></link>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds staging on an NFS share, restore modes to recover to the last commit or clone a database, and clearer RMAN errors.</description>
+      
+    </item>
+    
+    <item>
+      <title>Recent advances in cryptanalysis: what it means for Plakar</title>
+      <link>https://www.stg.plakar.io/posts/2026-12-03/recent-advances-in-cryptanalysis-what-it-means-for-plakar/</link>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/posts/2026-12-03/recent-advances-in-cryptanalysis-what-it-means-for-plakar/</guid>
+      <description>As a company building technology designed to protect data for years, decades and, in some cases, a century or more, we take these developments very seriously. With this article, we want to share our understanding of the current situation, explain what it means for Plakar and its users, and outline what we are doing about it.</description>
+      <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://www.stg.plakar.io/posts/2026-12-03/recent-advances-in-cryptanalysis-what-it-means-for-plakar/featured.jpeg" />
+    </item>
+    
+    <item>
+      <title>Ansible Collection v0.10.0</title>
+      <link></link>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds schedules, secret providers, integrations, environments and data classes, and supports Plakar Control Plane v0.19.0 and later.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar/</guid>
+      <description>effortless backups</description>
+      
+    </item>
+    
+    <item>
+      <title>query</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-query/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-query/</guid>
+      <description>query flags shared among many Plakar subcommands</description>
+      
+    </item>
+    
+    <item>
+      <title>restore</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-restore/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-restore/</guid>
+      <description>Restore files from a Plakar snapshot</description>
+      
+    </item>
+    
+    <item>
+      <title>rm</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-rm/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-rm/</guid>
+      <description>Remove snapshots from a Plakar repository</description>
+      
+    </item>
+    
+    <item>
+      <title>server</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-server/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-server/</guid>
+      <description>Start a Plakar server</description>
+      
+    </item>
+    
+    <item>
+      <title>service</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-service/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-service/</guid>
+      <description>Manage optional Plakar-connected services</description>
+      
+    </item>
+    
+    <item>
+      <title>source</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-source/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-source/</guid>
+      <description>Manage Plakar backup source configuration</description>
+      
+    </item>
+    
+    <item>
+      <title>store</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-store/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-store/</guid>
+      <description>Manage Plakar store configurations</description>
+      
+    </item>
+    
+    <item>
+      <title>sync</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-sync/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-sync/</guid>
+      <description>Synchronize snapshots between Plakar repositories</description>
+      
+    </item>
+    
+    <item>
+      <title>token-create</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-token-create/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-token-create/</guid>
+      <description>Create a token to authenticate to Plakar services</description>
+      
+    </item>
+    
+    <item>
+      <title>ui</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ui/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ui/</guid>
+      <description>Serve the Plakar web user interface</description>
+      
+    </item>
+    
+    <item>
+      <title>version</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-version/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:01 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-version/</guid>
+      <description>Display the current Plakar version</description>
+      
+    </item>
+    
+    <item>
+      <title>archive</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-archive/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-archive/</guid>
+      <description>Create an archive from a Plakar snapshot</description>
+      
+    </item>
+    
+    <item>
+      <title>backup</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-backup/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-backup/</guid>
+      <description>Create a new snapshot in a Kloset store</description>
+      
+    </item>
+    
+    <item>
+      <title>cat</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-cat/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-cat/</guid>
+      <description>Display file contents from a Plakar snapshot</description>
+      
+    </item>
+    
+    <item>
+      <title>check</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-check/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-check/</guid>
+      <description>Check data integrity in a Plakar repository</description>
+      
+    </item>
+    
+    <item>
+      <title>create</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-create/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-create/</guid>
+      <description>Create a new Plakar repository</description>
+      
+    </item>
+    
+    <item>
+      <title>destination</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-destination/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-destination/</guid>
+      <description>Manage Plakar restore destination configuration</description>
+      
+    </item>
+    
+    <item>
+      <title>diag</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-diag/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-diag/</guid>
+      <description>Display detailed information about Plakar internal structures</description>
+      
+    </item>
+    
+    <item>
+      <title>diff</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-diff/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-diff/</guid>
+      <description>Show differences between files in a Plakar snapshots</description>
+      
+    </item>
+    
+    <item>
+      <title>digest</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-digest/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-digest/</guid>
+      <description>Compute digests for files in a Plakar snapshot</description>
+      
+    </item>
+    
+    <item>
+      <title>dup</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-dup/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-dup/</guid>
+      <description>Duplicates an existing snapshot with a different ID</description>
+      
+    </item>
+    
+    <item>
+      <title>info</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-info/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-info/</guid>
+      <description>Display detailed information about internal structures</description>
+      
+    </item>
+    
+    <item>
+      <title>locate</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-locate/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-locate/</guid>
+      <description>Find filenames in a Plakar snapshot</description>
+      
+    </item>
+    
+    <item>
+      <title>login</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-login/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-login/</guid>
+      <description>Authenticate to Plakar services</description>
+      
+    </item>
+    
+    <item>
+      <title>logout</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-logout/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-logout/</guid>
+      <description>Log out from Plakar services</description>
+      
+    </item>
+    
+    <item>
+      <title>ls</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ls/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ls/</guid>
+      <description>List snapshots and their contents in a Plakar repository</description>
+      
+    </item>
+    
+    <item>
+      <title>maintenance</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-maintenance/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-maintenance/</guid>
+      <description>Remove unused data from a Plakar repository</description>
+      
+    </item>
+    
+    <item>
+      <title>mount</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-mount/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-mount/</guid>
+      <description>Mount Plakar snapshots as read-only filesystem</description>
+      
+    </item>
+    
+    <item>
+      <title>pkg-add</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-add/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-add/</guid>
+      <description>Install Plakar plugins</description>
+      
+    </item>
+    
+    <item>
+      <title>pkg-build</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-build/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-build/</guid>
+      <description>Build Plakar plugins from source</description>
+      
+    </item>
+    
+    <item>
+      <title>pkg-create</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-create/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-create/</guid>
+      <description>Package a plugin</description>
+      
+    </item>
+    
+    <item>
+      <title>pkg-manifest.yaml</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-manifest.yaml/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-manifest.yaml/</guid>
+      <description>Manifest for plugin assemblation</description>
+      
+    </item>
+    
+    <item>
+      <title>pkg-recipe.yaml</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-recipe.yaml/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-recipe.yaml/</guid>
+      <description>Recipe to build Plakar plugins from source</description>
+      
+    </item>
+    
+    <item>
+      <title>pkg-rm</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-rm/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-rm/</guid>
+      <description>Uninstall Plakar plugins</description>
+      
+    </item>
+    
+    <item>
+      <title>pkg-show</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-show/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-show/</guid>
+      <description>Show installed Plakar plugins</description>
+      
+    </item>
+    
+    <item>
+      <title>policy</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-policy/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-policy/</guid>
+      <description>Manage Plakar retention policies</description>
+      
+    </item>
+    
+    <item>
+      <title>prune</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-prune/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-prune/</guid>
+      <description>Prune snapshots according to a policy</description>
+      
+    </item>
+    
+    <item>
+      <title>ptar</title>
+      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ptar/</link>
+      <pubDate>Fri, 27 Nov 2026 11:15:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ptar/</guid>
+      <description>generate a self-contained Kloset archive (.ptar)</description>
+      
+    </item>
+    
+    <item>
+      <title>OpenStack v1.1.7</title>
+      <link></link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds the &lt;code&gt;openstack_transfer&lt;/code&gt; option and logs every resource created during a backup or restore.</description>
+      
+    </item>
+    
+    <item>
+      <title>Terraform Provider v0.11.0</title>
+      <link></link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds secret providers, write-only fields, integrations, environments and data classes, and inventory synchronization.</description>
+      
+    </item>
+    
+    <item>
+      <title>Terraform Provider v0.11.1</title>
+      <link></link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Stops replacing a store or a connector when its resource is given by URN in one place and by name in another.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database v1.1.1</title>
+      <link></link>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Builds on integration SDK v1.1.5, and stops restores from looking for backup pieces at the paths they were staged in during the backup.</description>
+      
+    </item>
+    
+    <item>
+      <title>HashiCorp Vault v1.1.13</title>
+      <link></link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Restores now fail when the snapshot cannot be staged locally.</description>
+      
+    </item>
+    
+    <item>
+      <title>MySQL v1.1.3</title>
+      <link></link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Reports errors while writing TLS certificate files instead of connecting with an incomplete file.</description>
+      
+    </item>
+    
+    <item>
+      <title>NFS v1.1.4</title>
+      <link></link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Removes the &lt;code&gt;port&lt;/code&gt; option.</description>
+      
+    </item>
+    
+    <item>
+      <title>PostgreSQL v1.1.4</title>
+      <link></link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Reports errors while writing TLS certificate files instead of connecting with an incomplete file.</description>
+      
+    </item>
+    
+    <item>
       <title>Backup for Freedom: OVHcloud Backup Center runs on Plakar</title>
       <link>https://www.stg.plakar.io/posts/2026-11-20/ovhcloud-backup-center-plakar/</link>
       <pubDate>Fri, 20 Nov 2026 09:00:00 +0100</pubDate>
@@ -4126,6 +5196,26 @@
       
       <guid></guid>
       <description>Backs up a single database, sets the authentication database, and fixes backups and restores that failed with an empty error.</description>
+      
+    </item>
+    
+    <item>
+      <title>OVHcloud v1.1.0-beta.9</title>
+      <link></link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Moves to version 1.1.5 of the Plakar integration SDK.</description>
+      
+    </item>
+    
+    <item>
+      <title>Scaleway v1.1.14</title>
+      <link></link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Deletes temporary snapshots and objects whatever the outcome of a run, waits for restored volumes, and dates snapshot metadata with the backup time.</description>
       
     </item>
     
@@ -4160,12 +5250,32 @@
     </item>
     
     <item>
+      <title>Notion v1.1.0</title>
+      <link></link>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Rewrites the integration on Notion API version 2026-03-11, with files, comments and views, and restores as copies under a page.</description>
+      
+    </item>
+    
+    <item>
       <title>SQLite</title>
       <link>https://www.stg.plakar.io/integrations/sqlite/</link>
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://www.stg.plakar.io/integrations/sqlite/</guid>
       <description></description>
+      
+    </item>
+    
+    <item>
+      <title>OpenStack v1.1.6</title>
+      <link></link>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Fixes stale instance backups and finds attached volumes on virtio-scsi servers.</description>
       
     </item>
     
@@ -4196,6 +5306,16 @@
       
       <guid></guid>
       <description>A security release that keeps restores inside the restore root.</description>
+      
+    </item>
+    
+    <item>
+      <title>OpenStack v1.1.5</title>
+      <link></link>
+      <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Backs up and restores volumes through a direct attachment when plakar runs on a Nova server of the cloud.</description>
       
     </item>
     
@@ -4250,6 +5370,26 @@
     </item>
     
     <item>
+      <title>HashiCorp Vault v1.1.11</title>
+      <link></link>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Keeps TLS on with &lt;code&gt;insecure=false&lt;/code&gt;, parses &lt;code&gt;force&lt;/code&gt; as a boolean, and checks the Vault server when a secret provider is configured.</description>
+      
+    </item>
+    
+    <item>
+      <title>NFS v1.1.3</title>
+      <link></link>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Replaces existing files on restore and keeps directories created by a restore private.</description>
+      
+    </item>
+    
+    <item>
       <title>OpenStack</title>
       <link>https://www.stg.plakar.io/integrations/openstack/</link>
       <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
@@ -4260,12 +5400,42 @@
     </item>
     
     <item>
+      <title>OpenStack v1.1.4</title>
+      <link></link>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Fixes volume backups on Cinder 2025.1 and older, and adds endpoint attributes to the inventory.</description>
+      
+    </item>
+    
+    <item>
+      <title>OVHcloud v1.1.0-beta.8</title>
+      <link></link>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Removes the instance and block storage connectors in favour of the OpenStack integration, and fixes the Secret Manager connection test.</description>
+      
+    </item>
+    
+    <item>
       <title>SQLite v1.1.0</title>
       <link></link>
       <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
       
       <guid></guid>
       <description>Creates new repository databases with restricted permissions and reports failed writes, lock renewals and connection setup instead of ignoring them.</description>
+      
+    </item>
+    
+    <item>
+      <title>OpenStack v1.1.3</title>
+      <link></link>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Updates dependencies.</description>
       
     </item>
     
@@ -4340,6 +5510,16 @@
     </item>
     
     <item>
+      <title>Scaleway v1.1.12</title>
+      <link></link>
+      <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Discovers managed MongoDB instances, and accepts a server ID in the instance source location.</description>
+      
+    </item>
+    
+    <item>
       <title>Backing up MongoDB with Plakar</title>
       <link>https://www.stg.plakar.io/posts/2026-10-13/backing-up-mongodb-with-plakar/</link>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +1400</pubDate>
@@ -4396,396 +5576,6 @@
       
       <guid></guid>
       <description>A security release that hardens restores.</description>
-      
-    </item>
-    
-    <item>
-      <title>diff</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-diff/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-diff/</guid>
-      <description>Show differences between files in a Plakar snapshots</description>
-      
-    </item>
-    
-    <item>
-      <title>digest</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-digest/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-digest/</guid>
-      <description>Compute digests for files in a Plakar snapshot</description>
-      
-    </item>
-    
-    <item>
-      <title>dup</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-dup/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-dup/</guid>
-      <description>Duplicates an existing snapshot with a different ID</description>
-      
-    </item>
-    
-    <item>
-      <title>info</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-info/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-info/</guid>
-      <description>Display detailed information about internal structures</description>
-      
-    </item>
-    
-    <item>
-      <title>locate</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-locate/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-locate/</guid>
-      <description>Find filenames in a Plakar snapshot</description>
-      
-    </item>
-    
-    <item>
-      <title>login</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-login/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-login/</guid>
-      <description>Authenticate to Plakar services</description>
-      
-    </item>
-    
-    <item>
-      <title>logout</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-logout/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-logout/</guid>
-      <description>Log out from Plakar services</description>
-      
-    </item>
-    
-    <item>
-      <title>ls</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ls/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ls/</guid>
-      <description>List snapshots and their contents in a Plakar repository</description>
-      
-    </item>
-    
-    <item>
-      <title>maintenance</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-maintenance/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-maintenance/</guid>
-      <description>Remove unused data from a Plakar repository</description>
-      
-    </item>
-    
-    <item>
-      <title>mount</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-mount/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-mount/</guid>
-      <description>Mount Plakar snapshots as read-only filesystem</description>
-      
-    </item>
-    
-    <item>
-      <title>pkg-add</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-add/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-add/</guid>
-      <description>Install Plakar plugins</description>
-      
-    </item>
-    
-    <item>
-      <title>pkg-build</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-build/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-build/</guid>
-      <description>Build Plakar plugins from source</description>
-      
-    </item>
-    
-    <item>
-      <title>pkg-create</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-create/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-create/</guid>
-      <description>Package a plugin</description>
-      
-    </item>
-    
-    <item>
-      <title>pkg-manifest.yaml</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-manifest.yaml/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-manifest.yaml/</guid>
-      <description>Manifest for plugin assemblation</description>
-      
-    </item>
-    
-    <item>
-      <title>pkg-recipe.yaml</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-recipe.yaml/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-recipe.yaml/</guid>
-      <description>Recipe to build Plakar plugins from source</description>
-      
-    </item>
-    
-    <item>
-      <title>pkg-rm</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-rm/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-rm/</guid>
-      <description>Uninstall Plakar plugins</description>
-      
-    </item>
-    
-    <item>
-      <title>pkg-show</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-show/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-pkg-show/</guid>
-      <description>Show installed Plakar plugins</description>
-      
-    </item>
-    
-    <item>
-      <title>plakar</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar/</guid>
-      <description>effortless backups</description>
-      
-    </item>
-    
-    <item>
-      <title>policy</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-policy/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-policy/</guid>
-      <description>Manage Plakar retention policies</description>
-      
-    </item>
-    
-    <item>
-      <title>prune</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-prune/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-prune/</guid>
-      <description>Prune snapshots according to a policy</description>
-      
-    </item>
-    
-    <item>
-      <title>ptar</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ptar/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ptar/</guid>
-      <description>generate a self-contained Kloset archive (.ptar)</description>
-      
-    </item>
-    
-    <item>
-      <title>query</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-query/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-query/</guid>
-      <description>query flags shared among many Plakar subcommands</description>
-      
-    </item>
-    
-    <item>
-      <title>restore</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-restore/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-restore/</guid>
-      <description>Restore files from a Plakar snapshot</description>
-      
-    </item>
-    
-    <item>
-      <title>rm</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-rm/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-rm/</guid>
-      <description>Remove snapshots from a Plakar repository</description>
-      
-    </item>
-    
-    <item>
-      <title>server</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-server/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-server/</guid>
-      <description>Start a Plakar server</description>
-      
-    </item>
-    
-    <item>
-      <title>service</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-service/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-service/</guid>
-      <description>Manage optional Plakar-connected services</description>
-      
-    </item>
-    
-    <item>
-      <title>source</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-source/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-source/</guid>
-      <description>Manage Plakar backup source configuration</description>
-      
-    </item>
-    
-    <item>
-      <title>store</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-store/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-store/</guid>
-      <description>Manage Plakar store configurations</description>
-      
-    </item>
-    
-    <item>
-      <title>sync</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-sync/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-sync/</guid>
-      <description>Synchronize snapshots between Plakar repositories</description>
-      
-    </item>
-    
-    <item>
-      <title>token-create</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-token-create/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-token-create/</guid>
-      <description>Create a token to authenticate to Plakar services</description>
-      
-    </item>
-    
-    <item>
-      <title>ui</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ui/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-ui/</guid>
-      <description>Serve the Plakar web user interface</description>
-      
-    </item>
-    
-    <item>
-      <title>version</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-version/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:28 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-version/</guid>
-      <description>Display the current Plakar version</description>
-      
-    </item>
-    
-    <item>
-      <title>archive</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-archive/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:27 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-archive/</guid>
-      <description>Create an archive from a Plakar snapshot</description>
-      
-    </item>
-    
-    <item>
-      <title>backup</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-backup/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:27 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-backup/</guid>
-      <description>Create a new snapshot in a Kloset store</description>
-      
-    </item>
-    
-    <item>
-      <title>cat</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-cat/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:27 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-cat/</guid>
-      <description>Display file contents from a Plakar snapshot</description>
-      
-    </item>
-    
-    <item>
-      <title>check</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-check/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:27 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-check/</guid>
-      <description>Check data integrity in a Plakar repository</description>
-      
-    </item>
-    
-    <item>
-      <title>create</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-create/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:27 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-create/</guid>
-      <description>Create a new Plakar repository</description>
-      
-    </item>
-    
-    <item>
-      <title>destination</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-destination/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:27 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-destination/</guid>
-      <description>Manage Plakar restore destination configuration</description>
-      
-    </item>
-    
-    <item>
-      <title>diag</title>
-      <link>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-diag/</link>
-      <pubDate>Fri, 09 Oct 2026 12:35:27 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/references/commands/plakar-diag/</guid>
-      <description>Display detailed information about Plakar internal structures</description>
       
     </item>
     
@@ -5320,6 +6110,16 @@
     </item>
     
     <item>
+      <title>Ansible Collection v0.9.3</title>
+      <link></link>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>The store module no longer creates a store that nothing encrypts.</description>
+      
+    </item>
+    
+    <item>
       <title>Filesystem v1.1.8</title>
       <link></link>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
@@ -5346,6 +6146,16 @@
       
       <guid>https://www.stg.plakar.io/integrations/smb/</guid>
       <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Terraform Provider v0.10.1</title>
+      <link></link>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Fixes inventory resources lost when created together, and requires a store passphrase.</description>
       
     </item>
     
@@ -5380,6 +6190,16 @@
     </item>
     
     <item>
+      <title>Ansible Collection v0.9.1</title>
+      <link></link>
+      <pubDate>Tue, 08 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>First release of the plakarkorp.plakar collection.</description>
+      
+    </item>
+    
+    <item>
       <title>Build a Docs Wayback Machine with Astro</title>
       <link>https://www.stg.plakar.io/posts/2026-09-07/docs-wayback-machine/</link>
       <pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate>
@@ -5387,6 +6207,16 @@
       <guid>https://www.stg.plakar.io/posts/2026-09-07/docs-wayback-machine/</guid>
       <description>Serve any past version of your documentation at a URL, decrypted from a Plakar snapshot on demand, with pages, images, and PDFs restored version-correct.</description>
       <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://www.stg.plakar.io/posts/2026-09-07/docs-wayback-machine/featured.jpg" />
+    </item>
+    
+    <item>
+      <title>Terraform Provider v0.10.0</title>
+      <link></link>
+      <pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds organizations, members and grants.</description>
+      
     </item>
     
     <item>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HashiCorp Vault on Plakar | The Open Standard for Backup and Restore</title>
+    <link>https://www.stg.plakar.io/changelog/vault/</link>
+    <description>Recent content in HashiCorp Vault on Plakar | The Open Standard for Backup and Restore</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <copyright>© 2026 PlakarKorp</copyright>
+    <lastBuildDate>Tue, 08 Dec 2026 16:31:12 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/changelog/vault/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>HashiCorp Vault v1.1.13</title>
+      <link></link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Restores now fail when the snapshot cannot be staged locally.</description>
+      
+    </item>
+    
+    <item>
+      <title>HashiCorp Vault v1.1.11</title>
+      <link></link>
+      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Keeps TLS on with &lt;code&gt;insecure=false&lt;/code&gt;, parses &lt;code&gt;force&lt;/code&gt; as a boolean, and checks the Vault server when a secret provider is configured.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

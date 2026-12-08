@@ -115,7 +115,9 @@ last good restore point.
 inventory as destination.
 
 **Set the credentials.** Give the destination an OpenStack application
-credential ID and secret for the project, and `SBG5` as OpenStack Region.
+credential ID and secret for the project, and `SBG5` as OpenStack Region. See
+[Managing OpenStack Application Credentials](/docs/control-plane/guides/ovhcloud/openstack-application-credentials/)
+for how to create one.
 
 **Choose the network mode.** `preserve` to reattach the networks by name,
 `remove` to boot the instance with no network.

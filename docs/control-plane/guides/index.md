@@ -18,6 +18,14 @@ tutorials related to Plakar and supported platforms.
 
 
 
+## [Hosting a Package Repository](https://www.stg.plakar.io/docs/control-plane/guides/self-hosted-package-repository/index.md)
+
+
+
+## [MTU and Jumbo Frames](https://www.stg.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/index.md)
+
+
+
 ## [Scaleway](https://www.stg.plakar.io/docs/control-plane/guides/scaleway/index.md)
 
 - [Managing IAM Policies and API Keys](https://www.stg.plakar.io/docs/control-plane/guides/scaleway/iam-and-api-keys/index.md): How to create Scaleway IAM policies, applications, and API keys for use with Plakar Control Plane.
@@ -38,6 +46,7 @@ tutorials related to Plakar and supported platforms.
 ## [OVHcloud](https://www.stg.plakar.io/docs/control-plane/guides/ovhcloud/index.md)
 
 - [Managing API Applications and Credentials](https://www.stg.plakar.io/docs/control-plane/guides/ovhcloud/api-keys/index.md): How to generate OVHcloud API credentials for use with Plakar Control Plane.
+- [Managing OpenStack Application Credentials](https://www.stg.plakar.io/docs/control-plane/guides/ovhcloud/openstack-application-credentials/index.md): How to create an OpenStack application credential on OVHcloud Public Cloud for the OpenStack Compute and Block Storage apps.
 
 
 ## [OpenStack](https://www.stg.plakar.io/docs/control-plane/guides/openstack/index.md)
@@ -56,12 +65,17 @@ tutorials related to Plakar and supported platforms.
 - [Kubernetes Service Accounts and RBAC](https://www.stg.plakar.io/docs/control-plane/guides/kubernetes/kubernetes-rbac/index.md): Create least-privilege Kubernetes service accounts for the Kubernetes integration and inventory.
 
 
-## [MTU and Jumbo Frames](https://www.stg.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/index.md)
+## [VMware](https://www.stg.plakar.io/docs/control-plane/guides/vmware/index.md)
+
+- [Setting Up a virt-v2v Edge](https://www.stg.plakar.io/docs/control-plane/guides/vmware/virt-v2v-edge/index.md): Prepare an Ubuntu VM on vSphere as an edge that converts VMware virtual machines with virt-v2v.
 
 
+## [Single Sign-On](https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/index.md)
 
-## [Hosting a Package Repository](https://www.stg.plakar.io/docs/control-plane/guides/self-hosted-package-repository/index.md)
-
+- [Microsoft Entra ID](https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/entra-id/index.md): Register Plakar Control Plane as an application in Microsoft Entra ID, and add it as a single sign-on provider.
+- [Google OAuth](https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/google/index.md): Create an OAuth client for Plakar Control Plane in Google Cloud, and add it as a single sign-on provider.
+- [Okta OIDC](https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/okta/index.md): Create an OIDC app integration for Plakar Control Plane in Okta, and add it as a single sign-on provider.
+- [Keycloak](https://www.stg.plakar.io/docs/control-plane/guides/single-sign-on/keycloak/index.md): Create an OpenID Connect client for Plakar Control Plane in a Keycloak realm, and add it as a single sign-on provider.
 
 
 

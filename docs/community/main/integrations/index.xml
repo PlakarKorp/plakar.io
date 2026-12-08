@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Wed, 25 Nov 2026 20:07:11 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/docs/community/main/integrations/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 16:31:12 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/docs/community/main/integrations/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>S3</title>
@@ -36,6 +36,16 @@
       
       <guid>https://www.stg.plakar.io/docs/community/main/integrations/http/</guid>
       <description>Install and configure the HTTP(S) integration for Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>Rclone</title>
+      <link>https://www.stg.plakar.io/docs/community/main/integrations/rclone/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/integrations/rclone/</guid>
+      <description>Back up and restore cloud storage reached through Rclone, and host Kloset stores in it.</description>
       
     </item>
     
@@ -136,16 +146,6 @@
       
       <guid>https://www.stg.plakar.io/docs/community/main/integrations/etcd/</guid>
       <description>Back up etcd clusters with Plakar.</description>
-      
-    </item>
-    
-    <item>
-      <title>Notion</title>
-      <link>https://www.stg.plakar.io/docs/community/main/integrations/notion/</link>
-      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.stg.plakar.io/docs/community/main/integrations/notion/</guid>
-      <description>Back up and restore your Notion workspace with Plakar.</description>
       
     </item>
     
@@ -386,6 +386,46 @@
       
       <guid>https://www.stg.plakar.io/docs/community/main/integrations/ptar/</guid>
       <description>Package data into a single portable Kloset archive and read it back with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>Notion</title>
+      <link>https://www.stg.plakar.io/docs/community/main/integrations/notion/</link>
+      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/integrations/notion/</guid>
+      <description>Back up and restore your Notion workspace with Plakar.</description>
+      
+    </item>
+    
+    <item>
+      <title>OVHcloud</title>
+      <link>https://www.stg.plakar.io/docs/community/main/integrations/ovhcloud/</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/integrations/ovhcloud/</guid>
+      <description>Back up and restore OVHcloud Public Cloud instances and Block Storage volumes with the OpenStack integration.</description>
+      
+    </item>
+    
+    <item>
+      <title>Oracle Database</title>
+      <link>https://www.stg.plakar.io/docs/community/main/integrations/oracle/</link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/integrations/oracle/</guid>
+      <description>Back up and restore an Oracle container database with RMAN.</description>
+      
+    </item>
+    
+    <item>
+      <title>HashiCorp Vault</title>
+      <link>https://www.stg.plakar.io/docs/community/main/integrations/vault/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/community/main/integrations/vault/</guid>
+      <description>Back up and restore a HashiCorp Vault cluster with Plakar.</description>
       
     </item>
     

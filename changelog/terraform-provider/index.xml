@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Terraform Provider on Plakar | The Open Standard for Backup and Restore</title>
+    <link>https://www.stg.plakar.io/changelog/terraform-provider/</link>
+    <description>Recent content in Terraform Provider on Plakar | The Open Standard for Backup and Restore</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <copyright>© 2026 PlakarKorp</copyright>
+    <lastBuildDate>Tue, 08 Dec 2026 16:31:12 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/changelog/terraform-provider/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Terraform Provider v0.11.0</title>
+      <link></link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds secret providers, write-only fields, integrations, environments and data classes, and inventory synchronization.</description>
+      
+    </item>
+    
+    <item>
+      <title>Terraform Provider v0.11.1</title>
+      <link></link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Stops replacing a store or a connector when its resource is given by URN in one place and by name in another.</description>
+      
+    </item>
+    
+    <item>
+      <title>Terraform Provider v0.10.1</title>
+      <link></link>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Fixes inventory resources lost when created together, and requires a store passphrase.</description>
+      
+    </item>
+    
+    <item>
+      <title>Terraform Provider v0.10.0</title>
+      <link></link>
+      <pubDate>Mon, 07 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds organizations, members and grants.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

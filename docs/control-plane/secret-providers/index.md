@@ -46,6 +46,10 @@ Before you can use a secret provider, you need to configure one. See the
 provider-specific instructions for your secret manager:
 
 
+To declare secret providers and the secrets of apps as code, see
+[Secrets in Terraform](../infrastructure-as-code/terraform/secrets) or
+[Secrets in Ansible](../infrastructure-as-code/ansible/secrets).
+
 
 
 

@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Wed, 25 Nov 2026 20:07:11 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 16:31:12 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Running Operations</title>
@@ -35,7 +35,7 @@
       <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
       
       <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/inventories/</guid>
-      <description>Declaring provider-backed and self-managed inventories, and mirroring an Ansible fleet into one.</description>
+      <description>Declaring managed and self-managed inventories, and mirroring an Ansible fleet into one.</description>
       
     </item>
     
@@ -46,6 +46,36 @@
       
       <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/organizations/</guid>
       <description>Declaring organizations, their members, and the roles those members hold.</description>
+      
+    </item>
+    
+    <item>
+      <title>Managing Secrets</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/secrets/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/secrets/</guid>
+      <description>Declaring secret providers, and taking store, connector and inventory credentials from them.</description>
+      
+    </item>
+    
+    <item>
+      <title>Integrations and Classification</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/integrations-and-classification/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/integrations-and-classification/</guid>
+      <description>Installing integrations with the integration module, and declaring environments and data classes.</description>
+      
+    </item>
+    
+    <item>
+      <title>Scheduling</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/scheduling/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/infrastructure-as-code/ansible/scheduling/</guid>
+      <description>Declaring backup, check, sync and prune schedules with the schedule module.</description>
       
     </item>
     

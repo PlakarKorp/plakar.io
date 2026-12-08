@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Terraform Provider on Plakar | The Open Standard for Backup and Restore</title>
+    <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/</link>
+    <description>Recent content in Terraform Provider on Plakar | The Open Standard for Backup and Restore</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <copyright>© 2026 PlakarKorp</copyright>
+    <lastBuildDate>Tue, 08 Dec 2026 16:31:12 +0300</lastBuildDate><atom:link href="https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>plakar_connector</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/connector/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/connector/</guid>
+      <description>Arguments and attributes of the plakar_connector resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_data_class</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/data-class/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/data-class/</guid>
+      <description>Arguments and attributes of the plakar_data_class resource.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_environment</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/environment/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/environment/</guid>
+      <description>Arguments and attributes of the plakar_environment resource.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_grant</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/grant/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/grant/</guid>
+      <description>Arguments and attributes of the plakar_grant resource.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_integration</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/integration/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/integration/</guid>
+      <description>Arguments and attributes of the plakar_integration resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_inventory</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/inventory/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/inventory/</guid>
+      <description>Arguments and attributes of the plakar_inventory resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_inventory_resource</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/inventory-resource/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/inventory-resource/</guid>
+      <description>Arguments and attributes of the plakar_inventory_resource resource.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_member</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/member/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/member/</guid>
+      <description>Arguments and attributes of the plakar_member resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_organization</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/organization/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/organization/</guid>
+      <description>Arguments and attributes of the plakar_organization resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_resource</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/resource/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/resource/</guid>
+      <description>Arguments and attributes of the plakar_resource data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_schedule</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/schedule/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/schedule/</guid>
+      <description>Arguments and attributes of the plakar_schedule resource.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_secret_provider</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/secret-provider/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/secret-provider/</guid>
+      <description>Arguments and attributes of the plakar_secret_provider resource and data source.</description>
+      
+    </item>
+    
+    <item>
+      <title>plakar_store</title>
+      <link>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/store/</link>
+      <pubDate>Thu, 26 Nov 2026 11:35:02 +0000</pubDate>
+      
+      <guid>https://www.stg.plakar.io/docs/control-plane/references/terraform-provider/store/</guid>
+      <description>Arguments and attributes of the plakar_store resource and data source.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

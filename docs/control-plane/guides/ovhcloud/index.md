@@ -14,4 +14,8 @@ services with Plakar.
 
 
 
+## [Managing OpenStack Application Credentials](https://www.stg.plakar.io/docs/control-plane/guides/ovhcloud/openstack-application-credentials/index.md)
+
+
+
 

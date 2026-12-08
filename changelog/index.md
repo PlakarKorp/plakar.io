@@ -19,6 +19,50 @@
 - [Plakar Operator v0.0.2](index.md): Adds Destination, task, and multi-group CRDs, a Helm chart, and a full regression test suite backed by a fake control plane.
 
 
+## [Terraform Provider](https://www.stg.plakar.io/changelog/terraform-provider/index.md)
+
+- [Terraform Provider v0.11.0](index.md): Adds secret providers, write-only fields, integrations, environments and data classes, and inventory synchronization.
+- [Terraform Provider v0.11.1](index.md): Stops replacing a store or a connector when its resource is given by URN in one place and by name in another.
+- [Terraform Provider v0.10.1](index.md): Fixes inventory resources lost when created together, and requires a store passphrase.
+- [Terraform Provider v0.10.0](index.md): Adds organizations, members and grants.
+
+
+## [Ansible Collection](https://www.stg.plakar.io/changelog/ansible-collection/index.md)
+
+- [Ansible Collection v0.10.0](index.md): Adds schedules, secret providers, integrations, environments and data classes, and supports Plakar Control Plane v0.19.0 and later.
+- [Ansible Collection v0.9.3](index.md): The store module no longer creates a store that nothing encrypts.
+- [Ansible Collection v0.9.1](index.md): First release of the plakarkorp.plakar collection.
+
+
+## [Notion](https://www.stg.plakar.io/changelog/notion/index.md)
+
+- [Notion v1.1.0](index.md): Rewrites the integration on Notion API version 2026-03-11, with files, comments and views, and restores as copies under a page.
+
+
+## [HashiCorp Vault](https://www.stg.plakar.io/changelog/vault/index.md)
+
+- [HashiCorp Vault v1.1.13](index.md): Restores now fail when the snapshot cannot be staged locally.
+- [HashiCorp Vault v1.1.11](index.md): Keeps TLS on with <code>insecure=false</code>, parses <code>force</code> as a boolean, and checks the Vault server when a secret provider is configured.
+
+
+## [NFS](https://www.stg.plakar.io/changelog/nfs/index.md)
+
+- [NFS v1.1.4](index.md): Removes the <code>port</code> option.
+- [NFS v1.1.3](index.md): Replaces existing files on restore and keeps directories created by a restore private.
+
+
+## [OVHcloud](https://www.stg.plakar.io/changelog/ovhcloud/index.md)
+
+- [OVHcloud v1.1.0-beta.9](index.md): Moves to version 1.1.5 of the Plakar integration SDK.
+- [OVHcloud v1.1.0-beta.8](index.md): Removes the instance and block storage connectors in favour of the OpenStack integration, and fixes the Secret Manager connection test.
+
+
+## [Oracle Database](https://www.stg.plakar.io/changelog/oracle/index.md)
+
+- [Oracle Database v1.1.2](index.md): Adds staging on an NFS share, restore modes to recover to the last commit or clone a database, and clearer RMAN errors.
+- [Oracle Database v1.1.1](index.md): Builds on integration SDK v1.1.5, and stops restores from looking for backup pieces at the paths they were staged in during the backup.
+
+
 ## [MongoDB](https://www.stg.plakar.io/changelog/mongodb/index.md)
 
 - [MongoDB v1.1.2](index.md): Backs up a single database, sets the authentication database, and fixes backups and restores that failed with an empty error.
@@ -64,6 +108,7 @@
 
 ## [PostgreSQL](https://www.stg.plakar.io/changelog/postgresql/index.md)
 
+- [PostgreSQL v1.1.4](index.md): Reports errors while writing TLS certificate files instead of connecting with an incomplete file.
 - [PostgreSQL v1.1.3](index.md): Adds parallel directory-format dumps and table exclusions, and documents the risk of restoring untrusted globals.
 - [PostgreSQL v1.1.1](index.md): Validates database names before backup and removes temporary SSL keys when a connector fails to start.
 
@@ -81,6 +126,8 @@
 
 ## [Scaleway](https://www.stg.plakar.io/changelog/scaleway/index.md)
 
+- [Scaleway v1.1.14](index.md): Deletes temporary snapshots and objects whatever the outcome of a run, waits for restored volumes, and dates snapshot metadata with the backup time.
+- [Scaleway v1.1.12](index.md): Discovers managed MongoDB instances, and accepts a server ID in the instance source location.
 - [Scaleway v1.1.11](index.md): Fixes restores that failed with a double close.
 
 
@@ -108,12 +155,18 @@
 
 ## [MySQL](https://www.stg.plakar.io/changelog/mysql/index.md)
 
+- [MySQL v1.1.3](index.md): Reports errors while writing TLS certificate files instead of connecting with an incomplete file.
 - [MySQL v1.1.0](index.md): Hardens Cloud SQL proxy support and dump filename validation.
 - [MySQL v1.1.1](index.md): Adds SSL file parameters and skips account listing for single-database backups.
 
 
 ## [OpenStack](https://www.stg.plakar.io/changelog/openstack/index.md)
 
+- [OpenStack v1.1.7](index.md): Adds the <code>openstack_transfer</code> option and logs every resource created during a backup or restore.
+- [OpenStack v1.1.6](index.md): Fixes stale instance backups and finds attached volumes on virtio-scsi servers.
+- [OpenStack v1.1.5](index.md): Backs up and restores volumes through a direct attachment when plakar runs on a Nova server of the cloud.
+- [OpenStack v1.1.4](index.md): Fixes volume backups on Cinder 2025.1 and older, and adds endpoint attributes to the inventory.
+- [OpenStack v1.1.3](index.md): Updates dependencies.
 - [OpenStack v1.1.2](index.md): Restores Nova servers onto an existing server, keeps the encryption key of restored volumes, and drops Glance images from the inventory.
 - [OpenStack v1.1.1](index.md): Adds block storage and Nova instance backup and restore, and fixes encrypted volume handling.
 - [OpenStack v1.1.0](index.md): First release. Backs up and restores Nova, Cinder, Swift, Trove, and Glance resources.

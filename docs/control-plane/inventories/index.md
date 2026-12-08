@@ -41,7 +41,7 @@ waiting for the next period.
 
 A self-managed inventory holds resources that are added by hand, one at a time
 or in bulk from a CSV file. It covers infrastructure that no managed inventory
-discovers, such as a local MinIO instance or a self-hosted database.
+discovers, such as a local Garage instance or a self-hosted database.
 
 ## Resources
 

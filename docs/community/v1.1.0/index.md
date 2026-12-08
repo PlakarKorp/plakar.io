@@ -43,7 +43,7 @@ through `v1.1.8`.
 - [S3](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/s3/index.md): Back up and restore S3 buckets with Plakar.
 - [SFTP / SSH](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/sftp/index.md): Back up and restore remote directories over SFTP/SSH, and host Kloset stores on remote SFTP servers.
 - [HTTP(S)](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/http/index.md): Install and configure the HTTP(S) integration for Plakar.
-- [Notion](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/notion/index.md): Back up and restore your Notion workspace with Plakar.
+- [Rclone](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/rclone/index.md): Back up and restore cloud storage reached through Rclone, and host Kloset stores in it.
 - [Dropbox](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/dropbox/index.md): Back up and restore your Dropbox with Plakar, and host Kloset stores in Dropbox.
 - [iCloud Drive](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/iclouddrive/index.md): Back up and restore your iCloud Drive with Plakar, and host Kloset stores in iCloud Drive.
 - [Koofr](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/koofr/index.md): Back up and restore your Koofr with Plakar, and host Kloset stores in Koofr.
@@ -78,6 +78,10 @@ through `v1.1.8`.
 - [LDAP](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/ldap/index.md): Back up an LDAP directory with Plakar.
 - [Filesystem](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/fs/index.md): Back up and restore local or mounted filesystems, and keep Kloset stores on them, with Plakar.
 - [PTAR](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/ptar/index.md): Package data into a single portable Kloset archive and read it back with Plakar.
+- [Notion](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/notion/index.md): Back up and restore your Notion workspace with Plakar.
+- [OVHcloud](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/ovhcloud/index.md): Back up and restore OVHcloud Public Cloud instances and Block Storage volumes with the OpenStack integration.
+- [Oracle Database](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/oracle/index.md): Back up and restore an Oracle container database with RMAN.
+- [HashiCorp Vault](https://www.stg.plakar.io/docs/community/v1.1.0/integrations/vault/index.md): Back up and restore a HashiCorp Vault cluster with Plakar.
 
 
 ## [Explanations](https://www.stg.plakar.io/docs/community/v1.1.0/explanations/index.md)

@@ -198,18 +198,22 @@ Each integration tells Plakar how to interact with a specific storage system in 
 - [MySQL / MariaDB](https://www.plakar.io/docs/community/v1.1.0/integrations/mysql/index.md): MySQL and MariaDB databases (source, destination).
 - [MongoDB](https://www.plakar.io/docs/community/v1.1.0/integrations/mongodb/index.md): MongoDB databases (source, destination).
 - [Microsoft SQL Server](https://www.plakar.io/docs/community/v1.1.0/integrations/mssql/index.md): SQL Server on a live Windows system (source, destination).
+- [Oracle Database](https://www.plakar.io/docs/community/v1.1.0/integrations/oracle/index.md): Oracle container databases with RMAN, on the database server (source, destination).
 - [Microsoft Active Directory](https://www.plakar.io/docs/community/v1.1.0/integrations/msad/index.md): Windows System State of Active Directory Domain Controllers (source, destination).
 - [Windows VSS](https://www.plakar.io/docs/community/v1.1.0/integrations/vss/index.md): Live Windows systems through Volume Shadow Copy Service (source, destination).
 - [IMAP](https://www.plakar.io/docs/community/v1.1.0/integrations/imap/index.md): Mailboxes over IMAP (source, destination).
 - [LDAP](https://www.plakar.io/docs/community/v1.1.0/integrations/ldap/index.md): LDAP directory entries, such as OpenLDAP, stored as LDIF (source).
-- [VMware](https://www.plakar.io/docs/community/v1.1.0/integrations/vmware/index.md): VMware vSphere virtual machines (source, destination).
+- [HashiCorp Vault](https://www.plakar.io/docs/community/v1.1.0/integrations/vault/index.md): HashiCorp Vault clusters on integrated storage, as Raft snapshots (source, destination).
+- [VMware](https://www.plakar.io/docs/community/v1.1.0/integrations/vmware/index.md): VMware vSphere virtual machines, restored to vSphere or converted with virt-v2v to KVM, OpenStack or Scaleway (source, destination).
 - [Proxmox](https://www.plakar.io/docs/community/v1.1.0/integrations/proxmox/index.md): Proxmox VMs and containers via vzdump (source, destination).
 - [Scaleway](https://www.plakar.io/docs/community/v1.1.0/integrations/scaleway/index.md): Scaleway instances, block volumes and Secret Manager secrets (source, destination).
 - [OpenStack](https://www.plakar.io/docs/community/v1.1.0/integrations/openstack/index.md): OpenStack Nova servers and Cinder volumes (source, destination).
+- [OVHcloud](https://www.plakar.io/docs/community/v1.1.0/integrations/ovhcloud/index.md): OVHcloud Public Cloud instances and Block Storage volumes, through the OpenStack integration (source, destination).
 - [Kubernetes](https://www.plakar.io/docs/community/v1.1.0/integrations/kubernetes/index.md): Kubernetes cluster resources, manifests, and persistent volumes (source).
 - [OpenShift](https://www.plakar.io/docs/community/v1.1.0/integrations/openshift/index.md): OpenShift manifests (configuration only), PVC contents and OpenShift Virtualization virtual machines (source, destination).
 - [etcd](https://www.plakar.io/docs/community/v1.1.0/integrations/etcd/index.md): etcd cluster snapshots (source).
 - [Notion](https://www.plakar.io/docs/community/v1.1.0/integrations/notion/index.md): Notion workspace via the Notion API (source, destination).
+- [Rclone](https://www.plakar.io/docs/community/v1.1.0/integrations/rclone/index.md): Cloud storage reached through Rclone remotes (store, source, destination).
 - [Dropbox](https://www.plakar.io/docs/community/v1.1.0/integrations/dropbox/index.md): Dropbox via Rclone (store, source, destination).
 - [iCloud Drive](https://www.plakar.io/docs/community/v1.1.0/integrations/iclouddrive/index.md): iCloud Drive via Rclone (store, source, destination).
 - [Koofr](https://www.plakar.io/docs/community/v1.1.0/integrations/koofr/index.md): Koofr via Rclone (store, source, destination).
@@ -314,7 +318,7 @@ Plakar Control Plane is a self-hosted backup management system built on top of P
 - [Block Storage: OpenStack](https://www.plakar.io/docs/control-plane/resources/block-storage/openstack/index.md): Back up and restore OpenStack Cinder volumes.
 - [Block Storage: OpenShift PVC](https://www.plakar.io/docs/control-plane/resources/block-storage/openshift-pvc/index.md): Back up and restore OpenShift PersistentVolumeClaims, through a CSI snapshot or the live volume.
 - [Compute: Scaleway](https://www.plakar.io/docs/control-plane/resources/compute/scaleway/index.md): Back up and restore Scaleway instances.
-- [Compute: VMware](https://www.plakar.io/docs/control-plane/resources/compute/vmware/index.md): Back up and restore VMware virtual machines.
+- [Compute: VMware](https://www.plakar.io/docs/control-plane/resources/compute/vmware/index.md): Back up and restore VMware virtual machines, and the virt-v2v conversion protocols.
 - [Compute: Windows VSS](https://www.plakar.io/docs/control-plane/resources/compute/vss/index.md): Back up and restore Windows systems through Volume Shadow Copy Service.
 - [Compute: OpenStack](https://www.plakar.io/docs/control-plane/resources/compute/openstack/index.md): Back up OpenStack Nova servers and restore them onto an existing server.
 - [Compute: Kubernetes](https://www.plakar.io/docs/control-plane/resources/compute/kubernetes/index.md): Kubernetes cluster and namespace resources, and KubeVirt virtual machines.
@@ -328,6 +332,7 @@ Plakar Control Plane is a self-hosted backup management system built on top of P
 - [Database: PostgreSQL](https://www.plakar.io/docs/control-plane/resources/database/postgres/index.md): Back up and restore PostgreSQL.
 - [Database: etcd](https://www.plakar.io/docs/control-plane/resources/database/etcd/index.md): Back up etcd clusters.
 - [Database: MongoDB](https://www.plakar.io/docs/control-plane/resources/database/mongodb/index.md): Back up and restore MongoDB.
+- [Database: Oracle Database](https://www.plakar.io/docs/control-plane/resources/database/oracle/index.md): Back up and restore an Oracle container database with RMAN.
 - [File Storage: SFTP](https://www.plakar.io/docs/control-plane/resources/file-storage/sftp/index.md): SFTP servers.
 - [File Storage: FTP](https://www.plakar.io/docs/control-plane/resources/file-storage/ftp/index.md): FTP servers.
 - [File Storage: WebDAV](https://www.plakar.io/docs/control-plane/resources/file-storage/webdav/index.md): WebDAV remotes.
@@ -359,9 +364,9 @@ Plakar Control Plane is a self-hosted backup management system built on top of P
 - [Pre-job and Post-job Hooks](https://www.plakar.io/docs/control-plane/edges/hooks/index.md): Run scripts on an edge before and after a backup or restore.
 - [Supervision and Metrics](https://www.plakar.io/docs/control-plane/edges/monitoring/index.md): Health, readiness, and Prometheus metrics endpoints exposed by edges.
 
-### Backup & Restore
+### Data Protection
 
-- [Backup & Restore](https://www.plakar.io/docs/control-plane/backup-and-restore/index.md): Back up, restore, check or sync any resource or store of the organization, immediately or on a schedule.
+- [Data Protection](https://www.plakar.io/docs/control-plane/backup-and-restore/index.md): Back up, restore, check or sync any resource or store of the organization, and browse every restore point.
 
 ### Scheduling
 
@@ -416,11 +421,11 @@ Plakar Control Plane is a self-hosted backup management system built on top of P
 
 - [Infrastructure as Code](https://www.plakar.io/docs/control-plane/infrastructure-as-code/index.md): Manage PCP declaratively instead of through the web interface.
 - [Kubernetes Operator](https://www.plakar.io/docs/control-plane/infrastructure-as-code/kubernetes-operator/index.md): Manage stores, sources, destinations, restores and schedules from Kubernetes with plakar-operator.
-- [Terraform Provider](https://www.plakar.io/docs/control-plane/infrastructure-as-code/terraform/index.md): Manage stores, connectors, schedules, inventories and organizations with the plakarkorp/plakar Terraform provider.
+- [Terraform Provider](https://www.plakar.io/docs/control-plane/infrastructure-as-code/terraform/index.md): Manage stores, connectors, schedules, inventories, organizations, secret providers, integrations and classification with the plakarkorp/plakar Terraform provider.
 - [Ansible Collection](https://www.plakar.io/docs/control-plane/infrastructure-as-code/ansible/index.md): Drive PCP from playbooks with the plakarkorp.plakar Ansible collection.
 - [Reference: Kubernetes Operator](https://www.plakar.io/docs/control-plane/references/kubernetes-operator/index.md): Field-by-field reference for every custom resource defined by plakar-operator.
-- [Reference: Terraform Provider](https://www.plakar.io/docs/control-plane/references/terraform-provider/index.md): Argument-by-argument reference for every resource and data source.
-- [Reference: Ansible Collection](https://www.plakar.io/docs/control-plane/references/ansible-collection/index.md): Option-by-option reference for every module.
+- [Reference: Terraform Provider](https://www.plakar.io/docs/control-plane/references/terraform-provider/index.md): Argument-by-argument reference with examples, one page per resource and its data source.
+- [Reference: Ansible Collection](https://www.plakar.io/docs/control-plane/references/ansible-collection/index.md): Option-by-option reference with examples, one page per module.
 
 ### API Reference
 
@@ -436,8 +441,10 @@ Plakar Control Plane is a self-hosted backup management system built on top of P
 - [Scaleway: SSH Bastion Access](https://www.plakar.io/docs/control-plane/guides/scaleway/ssh-bastion-access/index.md): Reach PCP on a Scaleway Private Network through an SSH bastion.
 - [Google Cloud: IAM Roles & Service Accounts](https://www.plakar.io/docs/control-plane/guides/google-cloud/iam-roles-and-service-accounts/index.md): Configure Google Cloud IAM for PCP.
 - [OVHcloud: API Applications & Credentials](https://www.plakar.io/docs/control-plane/guides/ovhcloud/api-keys/index.md): Generate OVHcloud API credentials for PCP.
+- [OVHcloud: OpenStack Application Credentials](https://www.plakar.io/docs/control-plane/guides/ovhcloud/openstack-application-credentials/index.md): Create an OpenStack user and application credential on OVHcloud Public Cloud for PCP.
 - [OpenStack: Users & Application Credentials](https://www.plakar.io/docs/control-plane/guides/openstack/users-and-application-credentials/index.md): Create an OpenStack user and application credentials with the reader and member roles for PCP.
 - [Windows: OpenSSH Server](https://www.plakar.io/docs/control-plane/guides/windows/windows-openssh-setup/index.md): Install and configure OpenSSH Server on a Windows host.
+- [VMware: virt-v2v Edge](https://www.plakar.io/docs/control-plane/guides/vmware/virt-v2v-edge/index.md): Prepare an Ubuntu VM on vSphere as an edge that converts VMware virtual machines with virt-v2v.
 - [Kubernetes: Plakar with Kubernetes](https://www.plakar.io/docs/control-plane/guides/kubernetes/plakar-with-kubernetes/index.md): The Kubernetes components of the Plakar ecosystem.
 - [Kubernetes: Service Accounts and RBAC](https://www.plakar.io/docs/control-plane/guides/kubernetes/kubernetes-rbac/index.md): Least-privilege service accounts for the Kubernetes and OpenShift integrations.
 - [MTU and Jumbo Frames](https://www.plakar.io/docs/control-plane/guides/mtu-and-jumbo-frames/index.md): Ethernet MTU, jumbo frames and TCP MSS, and why they matter for backups.

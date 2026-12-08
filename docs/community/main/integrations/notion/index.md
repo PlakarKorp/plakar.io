@@ -1,32 +1,23 @@
 
 # Notion
 
-> [!WARNING]+ This integration is currently in beta
->
-> This integration has not yet reached a stable release. It is functional for
-> testing and evaluation but should not be relied upon for production use cases.
->
-> See [Limitations and scope](#limitations-and-scope) for current known issues.
-
-The Notion integration backs up and restores Notion workspaces through the
-official Notion API. Workspace content, including pages, databases, blocks and
-their hierarchical relationships, is captured as structured JSON and stored in a
-Kloset store.
+The Notion integration backs up and restores a Notion workspace through the
+Notion API: pages, databases and their data sources, rows, blocks, files hosted
+by Notion, comments and views.
 
 The integration includes two connectors:
 
 | Connector type            | Description                                     |
 | ------------------------- | ----------------------------------------------- |
 | **Source connector**      | Back up a Notion workspace into a Kloset store. |
-| **Destination connector** | Restore a Notion workspace from a Kloset store. |
+| **Destination connector** | Restore a backup under a page of a workspace.   |
 
 **Requirements**
 
-- An internal Notion integration created in the workspace, with the capabilities
-  described in [Notion API setup](#notion-api-setup).
-- The API token of that integration.
-- At least one page shared with the integration.
-- For restores, a target page shared with the integration, and its Page ID.
+- An internal connection in the workspace, with the capabilities described in
+  [Notion setup](#notion-setup), and its token.
+- The pages and databases to back up shared with the connection.
+- For restores, a page shared with the connection to restore under.
 
 ## Installation
 
@@ -75,12 +66,12 @@ $ plakar pkg build notion
 ```
 
 A package archive will be created in the current directory (e.g.,
-`notion_v1.0.0_darwin_arm64.ptar`).
+`notion_v1.1.1_darwin_arm64.ptar`).
 
 Install the package:
 
 ```bash
-$ plakar pkg add -allow-unsigned ./notion_v1.0.0_darwin_arm64.ptar
+$ plakar pkg add -allow-unsigned ./notion_v1.1.1_darwin_arm64.ptar
 ```
 
 Verify installation:
@@ -96,84 +87,52 @@ $ plakar pkg show
 To list, upgrade, or remove the package, see
 [managing packages guide](../../guides/managing-packages/).
 
-## Notion API setup
+## Notion setup
 
-Plakar accesses a workspace through an internal integration created in that
-workspace. The integration's capabilities determine what Plakar can read and
-write, and only pages shared with it are visible to Plakar.
+Plakar reaches a workspace through an internal connection created in that
+workspace. The connection's capabilities set what Plakar can read and write, and
+Plakar sees only the pages and databases shared with it.
 
-### Create a Notion integration
+### Create a connection
 
-1. Go to
-   [https://www.notion.so/profile/integrations](https://www.notion.so/profile/integrations).
-2. Click **Create a new integration**.
-3. Configure the integration:
-   - **Name**: a descriptive name (e.g., "Plakar Backup")
-   - **Type**: **Internal**
-   - **Associated workspace**: the workspace to back up
-4. Click **Create** to create the integration.
-5. Click **Configure integration settings** in the success popup.
+Open [Developer connections](https://app.notion.com/developers/connections) in
+Notion's developer tools and create a connection. Set **Development workspace**
+to the workspace to back up, and **Authentication method** to **API token**. The
+workspace cannot be changed later.
 
-![Creating a new internal integration](../images/create-new-notion-integration.png)
+{{< figure src="../images/create-notion-connection.png" alt="Creating an internal connection" class="mx-auto max-w-100" >}}
 
-### Configure integration capabilities
+### Set the capabilities
 
-In the **Capabilities** section of the integration settings page, enable the
-following capabilities, then click **Save**:
+On the **Configuration** tab of the connection, enable the capabilities Plakar
+uses:
 
-- **Read content**: required for backing up pages and databases
-- **Update content**: required for restoring pages and databases
-- **Insert content**: required for restoring pages and databases
-- **Read comments**: required for backing up discussion threads
-- **Insert comments**: required for restoring discussion threads
+- **Read content**: backups.
+- **Update content** and **Insert content**: restores.
+- **Read comments**: backing up comments.
+- **Insert comments**: restoring comments.
+- **Read user information without email addresses**: backing up the member list
+  and people properties.
 
-![Enabling integration capabilities](../images/setup-notion-integration-capabilities.png)
+Then copy the **API token** from the **Integration token** section. It starts
+with `ntn_`, and provide it using the `token` option of the integration or the
+`NOTION_TOKEN` environment variable.
 
-### Copy the API token
+![Setting the connection capabilities](../images/notion-capabilities.png)
 
-The token section is on the integration settings page, just before the
-**Capabilities** section. Click **Show** on the "Internal Integration Secret"
-and copy the token (format: `ntn_xxx...`).
+### Share pages with the connection
 
-> [!NOTE]+ Notion Token
->
-> Keep this token secure. Anyone with this token can access and modify pages
-> that have been shared with this integration.
+On the **Content access** tab of the connection, click **Edit access** and
+select the pages and databases to back up. Child pages and databases inherit the
+access, so selecting the top-level pages covers everything below them.
 
-### Share pages with the integration
-
-The integration must be given access to top-level pages:
-
-1. Click **Edit Access**.
-2. Select the top-level pages and databases to back up.
-3. Click **Save**.
-
-![Sharing a page with the integration](../images/select-notion-pages-and-databases.png)
-
-> [!NOTE]+ Sharing Pages
->
-> Once a page is shared with the integration, all child pages are automatically
-> included during backup. Only top-level pages need to be shared.
-
-## What is backed up
-
-A backup captures the following content from every page shared with the
-integration:
-
-- **Pages**: all content, blocks, and page properties
-- **Databases**: structure, properties, views, and all entries
-- **Media**: images, files, and embedded content (stored as references)
-- **Comments**: discussion threads and annotations
-- **Metadata**: creation dates, authors, last edited information
-- **Relationships**: parent-child hierarchies and database links
+{{< figure src="../images/notion-content-access.png" alt="Sharing pages with the connection" class="mx-auto max-w-120" >}}
 
 ## Configuration
 
-The source connector retrieves workspace data through the Notion API and stores
-it as structured JSON, including page content, databases, blocks, metadata and
-hierarchical relationships. The destination connector reads that JSON from a
-Kloset store and recreates pages and content in Notion through the API, under an
-existing target page.
+The source connector reads the workspace through the Notion API and stores each
+page as Markdown, next to the objects the API returns. The destination connector
+recreates the content of a snapshot under a page of the workspace.
 
 #### Backup flow
 
@@ -182,18 +141,14 @@ existing target page.
 flowchart LR
 
 subgraph Source["Notion"]
-  FS["Data"]
+  FS["Pages, databases,<br/>files, comments, views"]
 end
 
-Plakar["Plakar"]
-
-Via["Retrieve data via<br/>Notion source connector"]
-
-Transform["Transform data as a structured JSON document"]
+Plakar["Plakar<br/>Notion source connector"]
 
 Store["Kloset Store"]
 
-FS --> Via --> Plakar --> Transform --> Store
+FS --> Plakar --> Store
 {{< /mermaid >}}
 <!-- prettier-ignore-end -->
 
@@ -205,17 +160,13 @@ flowchart LR
 
 Store["Kloset Store"]
 
-Plakar["Plakar"]
-
-Transform["Reconstruct data from structured JSON document"]
-
-Via["Restore data via<br/>Notion destination connector"]
+Plakar["Plakar<br/>Notion destination connector"]
 
 subgraph Destination["Notion"]
-  FS["Data"]
+  FS["Copy under<br/>the target page"]
 end
 
-Store --> Plakar --> Transform --> Via --> FS
+Store --> Plakar --> FS
 {{< /mermaid >}}
 <!-- prettier-ignore-end -->
 
@@ -223,61 +174,102 @@ Store --> Plakar --> Transform --> Via --> FS
 
 The following options apply to both source and destination connectors.
 
-| Option     | Required | Description                                                                                                |
-| ---------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| `location` | Yes      | Must be set to `notion://`                                                                                 |
-| `token`    | Yes      | Notion API token (format: `ntn_xxx...`). A destination connector requires a token with insert permissions. |
+| Option     | Required | Description                                                                                                                                                                                                       |
+| ---------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `location` | Yes      | `notion://` backs up everything shared with the connection, and `notion://<id>` a single page or database and what is below it. For a destination, `notion://<page id>` is the page the backup is restored under. |
+| `token`    | No       | The connection token. Defaults to the `NOTION_TOKEN` environment variable, which keeps it out of the command line and of Plakar's configuration.                                                                  |
+| `views`    | No       | Back up or recreate the views of each database. Defaults to `true`.                                                                                                                                               |
+| `rate`     | No       | Requests per second sent to Notion. Defaults to `3`. Business and Enterprise workspaces allow `10`.                                                                                                               |
+
+### Source configuration
+
+The following extra options are available to the source connector.
+
+| Option     | Required | Description                                                                                                                                                        |
+| ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `comments` | No       | Which comments to back up: `blocks` (every discussion, one request per block, the default), `pages` (page-level discussions only, one request per page) or `none`. |
+| `users`    | No       | Back up the member list. Defaults to `true`.                                                                                                                       |
 
 ### Destination configuration
 
-The following extra option is required by destination connectors.
+The following extra options are available to the destination connector.
 
-| Option   | Required | Description                                   |
-| -------- | -------- | --------------------------------------------- |
-| `rootID` | Yes      | Notion Page ID where content will be restored |
+| Option     | Required | Description                                |
+| ---------- | -------- | ------------------------------------------ |
+| `comments` | No       | Recreate the comments. Defaults to `true`. |
 
-The Page ID identifies the page under which the backup contents are restored. To
-find it, open the page in Notion, click **Share** in the top right, then **Copy
-link**. The URL has the format `https://www.notion.so/PageName-PAGE_ID`, and the
-Page ID is the long alphanumeric string after the last dash. For example, in
-`https://www.notion.so/MyPage-1234567890abcdef1234567890abcdef`, the Page ID is
-`1234567890abcdef1234567890abcdef`.
+To find a page ID, copy the link of the page in Notion. The ID is the long
+alphanumeric string at the end of the URL, after the last dash.
 
 ### Example
 
-Create a Notion source configuration and back up the workspace to a Kloset
-store:
+Back up the workspace to a Kloset store named `mystore`:
 
 ```bash
-$ plakar source add mynotion location=notion:// token=$NOTION_API_TOKEN
-
-$ plakar at /var/backups backup "@mynotion"
+$ export NOTION_TOKEN=ntn_...
+$ plakar source add mynotion notion://
+$ plakar at @mystore backup @mynotion
 ```
 
-Create a Notion destination configuration, set the target page ID, and restore a
-snapshot:
+Restore a snapshot, or a single page of it, under an existing page:
 
 ```bash
-$ plakar destination add mynotion location=notion:// token=$NOTION_API_TOKEN
+$ plakar destination add mynotion-restore notion://<page id>
+$ plakar at @mystore restore -to @mynotion-restore <snapshot_id>
+$ plakar at @mystore restore -to @mynotion-restore "<snapshot_id>:/pages/Engineering <id>"
+```
 
-$ plakar destination set mynotion rootID=$NOTION_PAGE_ID
+## How a restore works
 
-$ plakar at /var/backups restore -to "@mynotion" <snapshot_id>
+Notion assigns new IDs to everything it creates, so a restore builds a copy of
+the backup under the target page and leaves the originals untouched. Pages,
+databases, rows, blocks, files, comments and views are recreated in their
+original order. Parents, relations, mentions, links and synced blocks point at
+the copies. Restoring twice gives two copies, and restoring a subtree places it
+under the target page.
+
+Restored comments are written by the connection, with the original author as
+display name. Notion adds its default view to every database it creates.
+
+## Snapshot layout
+
+A snapshot holds one directory per page and database, named after its title and
+ID, so a renamed page moves in the snapshot but keeps its ID.
+
+```txt
+/workspace.json            the connection's bot user and workspace
+/users.json                the members
+/pages/<Title id>/         a top-level page
+    about.json             the page object
+    assets/<file id>/      the files Notion hosts for the page
+    blocks.json            the block tree
+    comments.json          the open comments
+    content.md             the page as Markdown, files linked to assets/
+    databases/<Title id>/  child databases
+    pages/<Title id>/      child pages
+/databases/<Title id>/     a top-level database
+    about.json
+    assets/
+    sources/<Title id>/    its data sources
+        about.json         the schema
+        rows/<Title id>/   its rows, laid out like pages
+    views.json
 ```
 
 ## Limitations and scope
 
-Each top-level page must be manually shared with the integration. Pages that are
-not explicitly shared are not backed up, even if they are linked from shared
-pages.
-
-Some third-party or custom Notion blocks may not serialize perfectly. All
-standard Notion blocks are fully supported.
-
-Due to Notion API limitations, media files (images, PDFs, documents) cannot be
-restored directly. Media can be restored to the filesystem and re-uploaded
-manually.
-
-Restoring requires an existing Notion Page ID as the destination. The API does
-not support creating new top-level pages.
+- The connection backs up only what is shared with it. Pages in the trash are
+  not backed up.
+- Notion lets an internal connection create pages only under an existing page,
+  so a restore needs a target page.
+- A child database, and a page inside a toggle or a column, are restored at the
+  end of their page.
+- Blocks the API cannot create, such as templates and meeting notes, are left
+  out with a warning. Link previews become bookmarks. A synced block whose
+  original is out of reach becomes a plain copy.
+- The API does not expose resolved comments.
+- Views are recreated as closely as the API allows. A view it refuses comes back
+  with its name and type only.
+- File uploads follow the workspace plan: 5 MiB per file on free workspaces, 5
+  GiB otherwise.
 
