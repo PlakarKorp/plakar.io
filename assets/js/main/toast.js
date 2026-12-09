@@ -25,15 +25,15 @@
 
     const toast = document.createElement("div");
     toast.className =
-      "pointer-events-auto w-full max-w-sm overflow-hidden rounded-lg bg-neutral-50 shadow-lg border border-neutral-200 transform transition ease-out duration-300 opacity-0 translate-y-2 sm:translate-y-0 sm:translate-x-2";
+      "pointer-events-auto w-full max-w-sm overflow-hidden rounded-lg bg-ui-neutral-50 shadow-lg border border-ui-neutral-200 transform transition ease-out duration-300 opacity-0 translate-y-2 sm:translate-y-0 sm:translate-x-2";
     toast.innerHTML = `
       <div class="p-4 flex items-start gap-3">
         <div class="shrink-0 mt-0.5">${icon}</div>
         <div class="flex-1 min-w-0">
-          <p class="text-sm font-semibold text-neutral-900">${title}</p>
-          ${message ? `<p class="mt-1 text-sm text-neutral-500">${message}</p>` : ""}
+          <p class="text-sm font-semibold text-ui-neutral-900">${title}</p>
+          ${message ? `<p class="mt-1 text-sm text-ui-neutral-500">${message}</p>` : ""}
         </div>
-        <button class="toast-close shrink-0 text-neutral-400 hover:text-neutral-700 transition">
+        <button class="toast-close shrink-0 text-ui-neutral-400 hover:text-ui-neutral-700 transition">
           <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" clip-rule="evenodd"/>
           </svg>
