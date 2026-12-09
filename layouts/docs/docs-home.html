@@ -10,7 +10,7 @@
     <div class="grid md:grid-cols-2 gap-6">
 
       <!-- Community Docs -->
-      <a href="/docs/community/" class="group flex flex-col gap-4 p-8 rounded-2xl border-2 border-ui-neutral-200 hover:border-ui-primary-300 hover:shadow-sm transition-all">
+      <a href="{{ (site.GetPage "/docs/community").Params.redirectTo | default "/docs/community/" }}" class="group flex flex-col gap-4 p-8 rounded-2xl border-2 border-ui-neutral-200 hover:border-ui-primary-300 hover:shadow-sm transition-all">
         <div class="w-10 h-10 rounded-xl bg-ui-primary-50 flex items-center justify-center text-ui-primary-500">
           <span class="w-5 h-5">{{ partial "icon.html" "ri/open-source-line" }}</span>
         </div>

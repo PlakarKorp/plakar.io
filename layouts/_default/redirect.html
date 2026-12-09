@@ -1,6 +1,10 @@
 <!doctype html>
 <html>
   <head>
+    {{ with resources.Get "js/appearance-init.js" | resources.Minify | resources.Fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+    {{ end }}
+    <style>html.dark { color-scheme: dark; background-color: rgb(28, 28, 34); }</style>
     <meta http-equiv="refresh" content="0; url={{ .Params.redirectTo }}">
     <link rel="canonical" href="{{ .Params.redirectTo }}">
   </head>
