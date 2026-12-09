@@ -1,0 +1,7 @@
+{{- $query := cond (isset . "from") (printf "?from=%s" .from) "" -}}
+{{- $temporary := .temporary | default false -}}
+{{- range where site.Pages "RelPermalink" "like" (printf "^%s" .target) -}}
+  {{- $path := printf "docs/community/%s/%sindex.html" $.alias (strings.TrimPrefix $.target .RelPermalink) -}}
+  {{- $html := partial "redirect-page.html" (dict "to" (printf "%s%s" .RelPermalink $query) "canonical" .RelPermalink "temporary" $temporary) -}}
+  {{- (resources.FromString $path (string $html)).Publish -}}
+{{- end -}}

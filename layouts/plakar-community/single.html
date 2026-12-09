@@ -27,7 +27,7 @@
         "bgColor" "bg-secondary-500" "bgHoverColor" "bg-secondary-600"
       ) }}
       {{ partial "components/buttons/base-button.html" (dict
-        "label" "Read the docs" "labelShort" "Docs" "href" ((site.GetPage "/docs/community").Params.redirectTo | default "/docs/community/") "icon" "ri/book-open-line"
+        "label" "Read the docs" "labelShort" "Docs" "href" (partial "docs/community-latest.html" .) "icon" "ri/book-open-line"
         "bgColor" "bg-ui-white" "bgHoverColor" "bg-ui-neutral-100" "textColor" "text-ui-neutral-900" "textHoverColor" "text-ui-neutral-900" "border" "border" "borderColor" "border-ui-neutral-300"
       ) }}
     </div>
@@ -328,7 +328,7 @@
         "bgColor" "bg-secondary-500" "bgHoverColor" "bg-secondary-600"
       ) }}
       {{ partial "components/buttons/base-button.html" (dict
-        "label" "Read the docs" "labelShort" "Docs" "href" ((site.GetPage "/docs/community").Params.redirectTo | default "/docs/community/") "icon" "ri/book-open-line"
+        "label" "Read the docs" "labelShort" "Docs" "href" (partial "docs/community-latest.html" .) "icon" "ri/book-open-line"
         "bgColor" "bg-ui-white" "bgHoverColor" "bg-ui-neutral-100" "textColor" "text-ui-neutral-900" "textHoverColor" "text-ui-neutral-900" "border" "border" "borderColor" "border-ui-neutral-300"
       ) }}
     </div>
