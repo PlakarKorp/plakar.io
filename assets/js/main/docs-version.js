@@ -5,12 +5,20 @@
 (function () {
   const params = new URLSearchParams(window.location.search);
   const from = params.get("from");
-  const docs = window.location.pathname.match(/^\/docs\/community\/(v\d+\.\d+\.\d+)\//);
+  const docs = window.location.pathname.match(
+    /^\/docs\/community\/(v\d+\.\d+\.\d+)\//,
+  );
   if (!from || !docs || !/^v\d+\.\d+\.\d+$/.test(from)) return;
 
   params.delete("from");
   const query = params.toString();
-  history.replaceState(null, "", window.location.pathname + (query ? `?${query}` : "") + window.location.hash);
+  history.replaceState(
+    null,
+    "",
+    window.location.pathname +
+      (query ? `?${query}` : "") +
+      window.location.hash,
+  );
 
   const series = docs[1].replace(/\.\d+$/, ".x");
 
