@@ -204,6 +204,9 @@ network:
       gateway4: 10.0.1.1
       nameservers:
         addresses: [10.0.1.53]
+      routes:
+        - to: 172.16.0.0/16
+          via: 10.0.1.254
 EOF
 ```
 
