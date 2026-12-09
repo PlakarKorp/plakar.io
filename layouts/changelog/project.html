@@ -23,7 +23,7 @@
 
     <!-- Header -->
     <div class="flex flex-wrap items-start gap-5">
-      <div class="w-14 h-14 shrink-0 p-2 rounded-xl bg-ui-neutral-100 border border-ui-neutral-200 flex items-center justify-center">
+      <div class="{{ if $proj.logo }}logo-tile {{ end }}w-14 h-14 shrink-0 p-2 rounded-xl bg-ui-neutral-100 border border-ui-neutral-200 flex items-center justify-center">
         {{ with $proj.logo }}
           <img class="w-full h-full object-contain" src="{{ .RelPermalink }}" alt="">
         {{ else }}
