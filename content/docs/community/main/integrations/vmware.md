@@ -151,6 +151,8 @@ existing virtual machine or creates a new one:
   machine from the configuration and disks stored in the snapshot, and leaves it
   powered off. It adds a suffix to the original name if that name is in use. The
   restore fails if a folder with the new name already exists on the datastore.
+  Each disk is allocated as thin, lazy-zeroed thick or eager-zeroed thick, as
+  recorded in the snapshot, and as thin when the snapshot does not record it.
 
 A restore writes raw disks over `hotadd` when the machine running Plakar meets
 the [hot-add prerequisites](#hot-add-prerequisites), and over `nbd` otherwise.

@@ -40,6 +40,13 @@ at with the disks from the restore point, which must have been taken from that
 same virtual machine. A running virtual machine is shut down before the swap and
 started again afterwards. The disks it had before the restore are deleted.
 
+A restore as a new virtual machine creates it from the configuration and disks
+stored in the restore point, and leaves it powered off. It adds a suffix to the
+original name if that name is in use. The restore fails if a folder with the new
+name already exists on the datastore. Each disk is allocated as thin,
+lazy-zeroed thick or eager-zeroed thick, as recorded in the restore point, and
+as thin when the restore point does not record it.
+
 > [!NOTE]
 >
 > Restoring onto the existing virtual machine is currently the only restore mode
