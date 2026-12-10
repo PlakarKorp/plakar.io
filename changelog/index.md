@@ -126,6 +126,7 @@
 
 ## [Scaleway](https://www.plakar.io/changelog/scaleway/index.md)
 
+- [Scaleway v1.1.15](index.md): Fails an instance or volume backup when a volume cannot be exported.
 - [Scaleway v1.1.14](index.md): Deletes temporary snapshots and objects whatever the outcome of a run, waits for restored volumes, and dates snapshot metadata with the backup time.
 - [Scaleway v1.1.12](index.md): Discovers managed MongoDB instances, and accepts a server ID in the instance source location.
 - [Scaleway v1.1.11](index.md): Fixes restores that failed with a double close.

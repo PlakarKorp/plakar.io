@@ -120,8 +120,9 @@ temporary Glance image.
 To use attachment, tasks must run on an [edge](../../../edges) whose hosts are
 Nova servers in the same cloud, project and region as the volumes. The user
 running the edge must be root or in the `disk` group, so it can read and write
-block devices. Then assign the OpenStack resources to that pool, so their tasks
-run on those edges. See
+block devices. When the metadata service is unreachable from the edge hosts, the
+edge must run as root to find the server it runs on. Then assign the OpenStack
+resources to that pool, so their tasks run on those edges. See
 [selecting an edge](../../../edges/running-tasks#selecting-an-edge).
 
 ## Shared configuration

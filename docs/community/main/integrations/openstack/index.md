@@ -57,7 +57,9 @@ from the snapshot. Plakar then reads the temporary volume in one of two ways:
 - **Attachment**: when Plakar runs on a Nova server in the same cloud, project
   and region, the volume is attached to that server and read as a block device.
   Nothing goes through Glance. Reading a block device requires running Plakar as
-  root or as a user in the `disk` group.
+  root or as a user in the `disk` group. Plakar finds the server it runs on
+  through the metadata service. When the metadata service is unreachable, only
+  root can find it, so attachment requires running Plakar as root.
 - **Glance**: the volume is copied to a temporary Glance image, which Plakar
   reads. The disk must fit within the Glance image size limit of the cloud. The
   limit is 1 TiB by default and can be raised by the operator of the cloud.
