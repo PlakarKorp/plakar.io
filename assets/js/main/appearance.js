@@ -14,7 +14,13 @@
     return root.dataset.appearance || "system";
   }
 
+  // Switches the theme with transitions off, so colours change at once
+  // instead of fading on every element that has a transition.
   function apply(choice) {
+    var freeze = document.createElement("style");
+    freeze.textContent = "*,*::before,*::after{transition:none!important}";
+    document.head.appendChild(freeze);
+
     root.dataset.appearance = choice;
     root.classList.toggle(
       "dark",
@@ -26,6 +32,11 @@
         button.setAttribute("aria-label", labels[choice]);
         button.setAttribute("title", labels[choice]);
       });
+
+    window.getComputedStyle(root).color;
+    requestAnimationFrame(function () {
+      freeze.remove();
+    });
   }
 
   function choose(choice) {
