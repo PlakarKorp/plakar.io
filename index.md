@@ -171,7 +171,7 @@
 
 
 
-## [Changelog](https://www.plakar.io/changelog/index.md)
+## [Changelogs](https://www.plakar.io/changelog/index.md)
 
 - [Plakar](https://www.plakar.io/changelog/plakar/index.md)
 - [Plakar Operator](https://www.plakar.io/changelog/plakar-operator/index.md)
