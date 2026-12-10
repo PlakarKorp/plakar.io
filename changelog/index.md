@@ -47,6 +47,7 @@
 
 ## [NFS](https://www.plakar.io/changelog/nfs/index.md)
 
+- [NFS v1.1.5](index.md): Adds a storage connector to host Kloset stores on an NFS export.
 - [NFS v1.1.4](index.md): Removes the <code>port</code> option.
 - [NFS v1.1.3](index.md): Replaces existing files on restore and keeps directories created by a restore private.
 

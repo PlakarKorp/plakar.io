@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Thu, 10 Dec 2026 11:13:17 +0100</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 10 Dec 2026 11:17:03 +0100</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Microsoft Entra ID</title>
@@ -4385,7 +4385,7 @@
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
       
       <guid>https://www.plakar.io/docs/community/main/integrations/nfs/</guid>
-      <description>Back up and restore NFS exports with Plakar.</description>
+      <description>Back up and restore NFS exports, and host Kloset stores on them.</description>
       
     </item>
     
@@ -4395,7 +4395,7 @@
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
       
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/nfs/</guid>
-      <description>Back up and restore NFS exports with Plakar.</description>
+      <description>Back up and restore NFS exports, and host Kloset stores on them.</description>
       
     </item>
     
@@ -4687,6 +4687,16 @@
       <guid>https://www.plakar.io/posts/2026-12-07/the-physics-of-data/</guid>
       <description>The slides from Julien Mangeard&amp;rsquo;s Tech.Rocks Summit talk, with a short summary of each: eight laws of data physics, three traps, and two things to do on Monday morning.</description>
       <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://www.plakar.io/posts/2026-12-07/the-physics-of-data/featured.png" />
+    </item>
+    
+    <item>
+      <title>NFS v1.1.5</title>
+      <link></link>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds a storage connector to host Kloset stores on an NFS export.</description>
+      
     </item>
     
     <item>

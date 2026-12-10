@@ -259,3 +259,29 @@ The network configuration follows a few rules:
   reachable on all configured interfaces. Restrict access to them with your
   network policy.
 
+### Custom routes
+
+Traffic to a network that is not on a local segment leaves through the default
+gateway. To reach a network behind another router, such as a VPN concentrator,
+add a route on the interface that faces that router. `to` is the destination
+network, with its CIDR suffix, and `via` is the address of the router, on the
+subnet of the interface:
+
+```yaml
+network:
+  ethernets:
+    eth0:
+      addresses: [10.0.1.5/24]
+      gateway4: 10.0.1.1
+      nameservers:
+        addresses: [10.0.1.53]
+      routes:
+        - to: 172.16.0.0/16
+          via: 10.0.1.254
+```
+
+Routes apply to interfaces with a static address. An interface with
+`dhcp4: true` ignores `routes` and uses the routes its DHCP server sends. A
+route without `to` or `via`, or one the appliance cannot add, discards the
+static configuration of its interface, which then uses DHCP.
+

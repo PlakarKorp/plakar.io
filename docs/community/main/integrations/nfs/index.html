@@ -30,7 +30,7 @@
     
   
   
-    <meta name="description" content="Back up and restore NFS exports with Plakar.">
+    <meta name="description" content="Back up and restore NFS exports, and host Kloset stores on them.">
   
   
     <meta name="keywords" content="backup,open-source,deduplication,encryption,plakar,cloud backup,database backup,">
@@ -70,17 +70,17 @@
   <meta property="og:url" content="https://www.plakar.io/docs/community/main/integrations/nfs/">
   <meta property="og:site_name" content="Plakar | The Open Standard for Backup and Restore">
   <meta property="og:title" content="NFS">
-  <meta property="og:description" content="Back up and restore NFS exports with Plakar.">
+  <meta property="og:description" content="Back up and restore NFS exports, and host Kloset stores on them.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-09-21T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-10T11:13:17+01:00">
+    <meta property="article:modified_time" content="2026-12-10T11:17:03+01:00">
 
   
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="NFS">
-  <meta name="twitter:description" content="Back up and restore NFS exports with Plakar.">
+  <meta name="twitter:description" content="Back up and restore NFS exports, and host Kloset stores on them.">
 
   
   
@@ -247,12 +247,12 @@
     "dateCreated": "2026-09-21T00:00:00\u002b00:00",
     "datePublished": "2026-09-21T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-10T11:13:17\u002b01:00",
+    "dateModified": "2026-12-10T11:17:03\u002b01:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/community/main/integrations/nfs/",
-    "wordCount":  786 
+    "wordCount":  884 
   }]
   </script>
 
@@ -4743,8 +4743,8 @@ Kloset store and restores snapshots back to an NFS export. NFS (Network File
 System) is a distributed file system protocol that lets a client access files on
 a remote server as if they were local. It is common in datacenter and enterprise
 environments for shared storage, home directories and appliance exports on NAS
-devices.</p>
-<p>The integration includes two connectors:</p>
+devices. The integration can also host a Kloset store on an NFS export.</p>
+<p>The integration includes three connectors:</p>
 <table>
 	<thead>
 			<tr>
@@ -4760,6 +4760,10 @@ devices.</p>
 			<tr>
 					<td><strong>Destination connector</strong></td>
 					<td>Restore snapshots from a Kloset store back to an NFS export.</td>
+			</tr>
+			<tr>
+					<td><strong>Store connector</strong></td>
+					<td>Host a Kloset store on an NFS export.</td>
 			</tr>
 	</tbody>
 </table>
@@ -4862,7 +4866,7 @@ customization is required.</p>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar pkg build nfs</span></span></code></pre></div></div>
 <p>A package archive will be created in the current directory (e.g.,
-<code>nfs_v1.0.0_darwin_arm64.ptar</code>).</p>
+<code>nfs_v1.1.5_darwin_arm64.ptar</code>).</p>
 <p>Install the package:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
@@ -4875,7 +4879,7 @@ customization is required.</p>
       <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
 </span></span>
     </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar pkg add ./nfs_v1.0.0_darwin_arm64.ptar</span></span></code></pre></div></div>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar pkg add ./nfs_v1.1.5_darwin_arm64.ptar</span></span></code></pre></div></div>
 <p>Verify installation:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
@@ -5072,7 +5076,7 @@ Connector --> Destination
     </button>
   
 </h3>
-<p>The following options apply to both source and destination connectors.</p>
+<p>The following options apply to the source, destination and store connectors.</p>
 <table>
 	<thead>
 			<tr>
@@ -5095,7 +5099,7 @@ Connector --> Destination
 			<tr>
 					<td><code>root</code></td>
 					<td>No</td>
-					<td>Path to walk or restore to, relative to the mounted export. Defaults to the whole export.</td>
+					<td>Path to walk, restore to or hold the store, relative to the mounted export. Defaults to the whole export.</td>
 			</tr>
 			<tr>
 					<td><code>uid</code></td>
@@ -5109,6 +5113,26 @@ Connector --> Destination
 			</tr>
 	</tbody>
 </table>
+
+
+<h3 id="store-requirements" class="group pr-8">Store requirements
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="store-requirements"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>Plakar refuses to create a store in a directory that is not empty. It creates
+the store directory and its contents with access for their owner only, so every
+later access to the store must present the same <code>uid</code>.</p>
 
 
 <h3 id="example" class="group pr-8">Example
@@ -5126,6 +5150,24 @@ Connector --> Destination
     </button>
   
 </h3>
+<p>Create a Kloset store on an export and back up into it:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Shell</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar store add my-nfs-store <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="nv">location</span><span class="o">=</span>nfs://nas.example.com/exports/backups
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">$ plakar at <span class="s2">&#34;@my-nfs-store&#34;</span> create
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">$ plakar at <span class="s2">&#34;@my-nfs-store&#34;</span> backup /etc</span></span></code></pre></div></div>
 <p>Back up an export:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
@@ -5364,7 +5406,7 @@ not restored.</p>
   <nav class="toc docs-font text-sm">
     <p class="text-xs font-semibold text-ui-neutral-400 uppercase tracking-wide mb-3">On this page</p>
     <div class="toc-content text-ui-neutral-600">
-      <ul><li><a href="#installation">Installation</a></li><li><a href="#how-the-integration-accesses-an-export">How the integration accesses an export</a></li><li><a href="#addressing-an-export">Addressing an export</a></li><li><a href="#configuration">Configuration</a><ul><ul><li><a href="#backup-flow">Backup flow</a></li><li><a href="#restore-flow">Restore flow</a></li></ul></li><li><a href="#shared-configuration">Shared configuration</a></li><li><a href="#example">Example</a></li></ul></li><li><a href="#limitations-and-scope">Limitations and scope</a></li></ul>
+      <ul><li><a href="#installation">Installation</a></li><li><a href="#how-the-integration-accesses-an-export">How the integration accesses an export</a></li><li><a href="#addressing-an-export">Addressing an export</a></li><li><a href="#configuration">Configuration</a><ul><ul><li><a href="#backup-flow">Backup flow</a></li><li><a href="#restore-flow">Restore flow</a></li></ul></li><li><a href="#shared-configuration">Shared configuration</a></li><li><a href="#store-requirements">Store requirements</a></li><li><a href="#example">Example</a></li></ul></li><li><a href="#limitations-and-scope">Limitations and scope</a></li></ul>
     </div>
 
     

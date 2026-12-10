@@ -75,7 +75,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-11-12T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-10T11:13:17+01:00">
+    <meta property="article:modified_time" content="2026-12-10T11:17:03+01:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -242,12 +242,12 @@
     "dateCreated": "2026-11-12T00:00:00\u002b00:00",
     "datePublished": "2026-11-12T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-10T11:13:17\u002b01:00",
+    "dateModified": "2026-12-10T11:17:03\u002b01:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/control-plane/resources/identity/ldap/",
-    "wordCount":  396 
+    "wordCount":  413 
   }]
   </script>
 
@@ -11117,8 +11117,8 @@ secured:</p>
 <li><strong><code>ldaps</code></strong>: TLS from the start, usually on port 636.</li>
 <li><strong><code>ldap+starttls</code></strong>: Plain LDAP, upgraded to TLS with StartTLS, usually on
 port 389.</li>
-<li><strong><code>ldap</code></strong>: Cleartext. Backups with this protocol are refused, since the bind
-DN and password would be sent unencrypted. Use <code>ldaps</code> or <code>ldap+starttls</code>.</li>
+<li><strong><code>ldap</code></strong>: Cleartext. Refused unless <strong>Insecure</strong> is enabled, since the bind
+DN and password are sent unencrypted. Use <code>ldaps</code> or <code>ldap+starttls</code>.</li>
 </ul>
 <p>Both TLS protocols verify the server certificate against the resource&rsquo;s
 endpoint.</p>
@@ -11149,6 +11149,8 @@ up.</li>
 <li><strong>Base Dn</strong>: DN of the subtree to back up. Defaults to the <code>dc=</code> components of
 <strong>Bind Dn</strong>, such as <code>dc=example,dc=com</code>. Required when <strong>Bind Dn</strong> has no
 <code>dc=</code> component.</li>
+<li><strong>Insecure</strong>: Allow the <code>ldap</code> protocol and its cleartext bind. Only use it on
+a trusted network. Disabled by default.</li>
 <li><strong>Tls No Verify</strong>: Skip TLS certificate verification. Disabled by default.</li>
 </ul>
 <details

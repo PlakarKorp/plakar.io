@@ -6,14 +6,15 @@ Kloset store and restores snapshots back to an NFS export. NFS (Network File
 System) is a distributed file system protocol that lets a client access files on
 a remote server as if they were local. It is common in datacenter and enterprise
 environments for shared storage, home directories and appliance exports on NAS
-devices.
+devices. The integration can also host a Kloset store on an NFS export.
 
-The integration includes two connectors:
+The integration includes three connectors:
 
 | Connector type            | Description                                                  |
 | ------------------------- | ------------------------------------------------------------ |
 | **Source connector**      | Back up files hosted on an NFS export into a Kloset store.   |
 | **Destination connector** | Restore snapshots from a Kloset store back to an NFS export. |
+| **Store connector**       | Host a Kloset store on an NFS export.                        |
 
 ## Installation
 
@@ -62,12 +63,12 @@ $ plakar pkg build nfs
 ```
 
 A package archive will be created in the current directory (e.g.,
-`nfs_v1.0.0_darwin_arm64.ptar`).
+`nfs_v1.1.5_darwin_arm64.ptar`).
 
 Install the package:
 
 ```bash
-$ plakar pkg add ./nfs_v1.0.0_darwin_arm64.ptar
+$ plakar pkg add ./nfs_v1.1.5_darwin_arm64.ptar
 ```
 
 Verify installation:
@@ -170,17 +171,34 @@ Connector --> Destination
 
 ### Shared configuration
 
-The following options apply to both source and destination connectors.
+The following options apply to the source, destination and store connectors.
 
-| Option     | Required | Description                                                                                      |
-| ---------- | -------- | ------------------------------------------------------------------------------------------------ |
-| `location` | Yes      | NFS target. See [Addressing an export](#addressing-an-export).                                   |
-| `export`   | No       | Server export to mount, such as `/exports/data`. Takes precedence over the export in `location`. |
-| `root`     | No       | Path to walk or restore to, relative to the mounted export. Defaults to the whole export.        |
-| `uid`      | No       | Numeric user ID presented to the server as the AUTH_UNIX identity. Defaults to `0`.              |
-| `gid`      | No       | Numeric group ID presented to the server as the AUTH_UNIX identity. Defaults to `0`.             |
+| Option     | Required | Description                                                                                               |
+| ---------- | -------- | --------------------------------------------------------------------------------------------------------- |
+| `location` | Yes      | NFS target. See [Addressing an export](#addressing-an-export).                                            |
+| `export`   | No       | Server export to mount, such as `/exports/data`. Takes precedence over the export in `location`.          |
+| `root`     | No       | Path to walk, restore to or hold the store, relative to the mounted export. Defaults to the whole export. |
+| `uid`      | No       | Numeric user ID presented to the server as the AUTH_UNIX identity. Defaults to `0`.                       |
+| `gid`      | No       | Numeric group ID presented to the server as the AUTH_UNIX identity. Defaults to `0`.                      |
+
+### Store requirements
+
+Plakar refuses to create a store in a directory that is not empty. It creates
+the store directory and its contents with access for their owner only, so every
+later access to the store must present the same `uid`.
 
 ### Example
+
+Create a Kloset store on an export and back up into it:
+
+```bash
+$ plakar store add my-nfs-store \
+  location=nfs://nas.example.com/exports/backups
+
+$ plakar at "@my-nfs-store" create
+
+$ plakar at "@my-nfs-store" backup /etc
+```
 
 Back up an export:
 

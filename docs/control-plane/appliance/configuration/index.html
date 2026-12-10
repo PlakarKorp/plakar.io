@@ -75,7 +75,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-10-29T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-10T11:13:17+01:00">
+    <meta property="article:modified_time" content="2026-12-10T11:17:03+01:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -232,12 +232,12 @@
     "dateCreated": "2026-10-29T00:00:00\u002b00:00",
     "datePublished": "2026-10-29T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-10T11:13:17\u002b01:00",
+    "dateModified": "2026-12-10T11:17:03\u002b01:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/control-plane/appliance/configuration/",
-    "wordCount":  1250 
+    "wordCount":  1376 
   }]
   </script>
 
@@ -11451,6 +11451,53 @@ reachable on all configured interfaces. Restrict access to them with your
 network policy.</li>
 </ul>
 
+
+<h3 id="custom-routes" class="group pr-8">Custom routes
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="custom-routes"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>Traffic to a network that is not on a local segment leaves through the default
+gateway. To reach a network behind another router, such as a VPN concentrator,
+add a route on the interface that faces that router. <code>to</code> is the destination
+network, with its CIDR suffix, and <code>via</code> is the address of the router, on the
+subnet of the interface:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">YAML</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">network</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">eth0</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="m">10.0.1.5</span><span class="l">/24]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">gateway4</span><span class="p">:</span><span class="w"> </span><span class="m">10.0.1.1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">nameservers</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">addresses</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="m">10.0.1.53</span><span class="p">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">routes</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="m">172.16.0.0</span><span class="l">/16</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="m">10.0.1.254</span></span></span></code></pre></div></div>
+<p>Routes apply to interfaces with a static address. An interface with
+<code>dhcp4: true</code> ignores <code>routes</code> and uses the routes its DHCP server sends. A
+route without <code>to</code> or <code>via</code>, or one the appliance cannot add, discards the
+static configuration of its interface, which then uses DHCP.</p>
+
       </article>
       <footer class="mt-12 flex flex-col gap-6 docs-font border-t border-ui-neutral-200 pt-6">
 
@@ -11522,7 +11569,7 @@ network policy.</li>
   <nav class="toc docs-font text-sm">
     <p class="text-xs font-semibold text-ui-neutral-400 uppercase tracking-wide mb-3">On this page</p>
     <div class="toc-content text-ui-neutral-600">
-      <ul><li><a href="#document-structure">Document structure</a></li><li><a href="#ssh-access">SSH access</a></li><li><a href="#forward-proxy">Forward proxy</a><ul><li><a href="#required-outbound-access">Required outbound access</a></li></ul></li><li><a href="#registry-mirrors">Registry mirrors</a></li><li><a href="#release-server">Release server</a></li><li><a href="#ntp-servers">NTP servers</a></li><li><a href="#network">Network</a></li></ul>
+      <ul><li><a href="#document-structure">Document structure</a></li><li><a href="#ssh-access">SSH access</a></li><li><a href="#forward-proxy">Forward proxy</a><ul><li><a href="#required-outbound-access">Required outbound access</a></li></ul></li><li><a href="#registry-mirrors">Registry mirrors</a></li><li><a href="#release-server">Release server</a></li><li><a href="#ntp-servers">NTP servers</a></li><li><a href="#network">Network</a><ul><li><a href="#custom-routes">Custom routes</a></li></ul></li></ul>
     </div>
 
     

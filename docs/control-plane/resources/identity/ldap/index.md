@@ -56,8 +56,8 @@ secured:
 - **`ldaps`**: TLS from the start, usually on port 636.
 - **`ldap+starttls`**: Plain LDAP, upgraded to TLS with StartTLS, usually on
   port 389.
-- **`ldap`**: Cleartext. Backups with this protocol are refused, since the bind
-  DN and password would be sent unencrypted. Use `ldaps` or `ldap+starttls`.
+- **`ldap`**: Cleartext. Refused unless **Insecure** is enabled, since the bind
+  DN and password are sent unencrypted. Use `ldaps` or `ldap+starttls`.
 
 Both TLS protocols verify the server certificate against the resource's
 endpoint.
@@ -74,6 +74,8 @@ three protocols.
 - **Base Dn**: DN of the subtree to back up. Defaults to the `dc=` components of
   **Bind Dn**, such as `dc=example,dc=com`. Required when **Bind Dn** has no
   `dc=` component.
+- **Insecure**: Allow the `ldap` protocol and its cleartext bind. Only use it on
+  a trusted network. Disabled by default.
 - **Tls No Verify**: Skip TLS certificate verification. Disabled by default.
 
 > [!WARNING]+ TLS Certificate Verification
