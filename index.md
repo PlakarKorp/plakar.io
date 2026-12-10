@@ -211,6 +211,11 @@
 
 
 
+## [Customer stories](https://www.plakar.io/customers/index.md)
+
+- [Resilience as code at Alan: 20 TB of health data, backed up outside AWS](https://www.plakar.io/customers/alan/index.md): How Alan built an independent, HDS-compliant recovery copy of its largest PostgreSQL databases with Plakar and Scaleway Object Storage.
+
+
 ## [Discord](https://www.plakar.io/discord/index.md)
 
 
