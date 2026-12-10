@@ -65,6 +65,9 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   # /openapi/<version>.json.
   current = "v1"
 
+[docs.community]
+  latest = "v1.1.0"
+
 [header]
   layout = "basic"
 

@@ -1,0 +1,13 @@
+{{- $latest := partial "docs/community-latest.html" . -}}
+{{ partial "redirect-page.html" (dict "to" $latest "temporary" true) }}
+
+{{- partial "docs/community-version-redirects.html" (dict "alias" "latest" "target" $latest "temporary" true) -}}
+
+{{- range where site.RegularPages "Section" "download" -}}
+  {{- $version := .Params.version -}}
+  {{- with .Params.docs_version -}}
+    {{- if and (ne $version .) (not (site.GetPage (printf "/docs/community/%s" $version))) -}}
+      {{- partial "docs/community-version-redirects.html" (dict "alias" $version "target" (printf "/docs/community/%s/" .) "from" $version) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

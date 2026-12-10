@@ -1,8 +1,1 @@
-<!doctype html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0; url={{ .Params.redirectTo }}">
-    <link rel="canonical" href="{{ .Params.redirectTo }}">
-  </head>
-  <body></body>
-</html>
+{{ partial "redirect-page.html" .Params.redirectTo }}
