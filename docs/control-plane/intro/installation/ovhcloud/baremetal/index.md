@@ -3,10 +3,12 @@
 
 Plakar Control Plane can be deployed on an OVHcloud dedicated server using the
 official `QCOW2` image. The image can be downloaded from the
-[Downloads Page](/download). Dedicated servers are available in the OVHcloud
-Control Panel under **Bare Metal Cloud -> Dedicated Servers**.
+[Downloads Page](/download).
 
 ## Ordering a Dedicated Server
+
+In the OVHcloud Control Panel, open **Bare Metal Cloud**, select **Dedicated
+servers**, then **Order a dedicated server**.
 
 Choose a server according to [Appliance Sizing](../../../appliance/sizing),
 which gives the CPU, memory and disks for each size of deployment. The server
@@ -27,29 +29,24 @@ a dedicated server, the following setup is required.
 
 ### OS Setup
 
-Set **Type of OS** to **Custom**, then select **Bring your own image**.
+In the **Operating system** step, set **Category** to **Custom** and **Operating
+System** to **Bring Your Own Image**.
 
-{{< figure src="../images/baremetal-1.png" alt="" class="mx-auto max-w-100" >}}
+![](../images/baremetal-1.png)
 
 ### Appliance Image
 
-Provide a publicly accessible URL for the Plakar Control Plane `QCOW2` image in
-**Image URL**. You can use the download link from the
-[Downloads Page](/download/), or host the image yourself on publicly accessible
-storage such as an S3 bucket. Set the **Image Type** to **qcow2**.
+In the **Options** step, provide a publicly accessible URL for the Plakar
+Control Plane `QCOW2` image in **Image URL**. You can use the download link from
+the [Downloads Page](/download/), or host the image yourself on publicly
+accessible storage such as an S3 bucket. Set **Image Type** to **qcow2**.
 
 You can optionally provide a checksum to verify the image during installation.
 The Downloads Page publishes a `SHA-256` checksum for each image. If you provide
-a checksum, enter it in **Image checksum** and set the **checksum type** to
-`SHA-256`.
+a checksum, enter it in **Image checksum** and set **Image checksum type** to
+**sha256**.
 
 ![](../images/baremetal-2.png)
-
-### SSH Public Key
-
-Leave **SSH Public Key** blank. OVHcloud's SSH key configuration is not read by
-the appliance. If you need SSH access, provide your public key through **Config
-Drive UserData**. The appliance uses the `plakar` user for SSH access.
 
 ### Config Drive UserData
 
@@ -60,14 +57,19 @@ information.
 
 ### EFI Bootloader
 
-The appliance boots through `UEFI`. Set **Path of the EFI bootloader from the OS
-installed on the server** to:
+The appliance boots through `UEFI`. Set **EFI bootloader path** to:
 
 ```text
 \EFI\BOOT\BOOTX64.EFI
 ```
 
-![](../images/baremetal-4.png)
+### SSH Key
+
+Leave **Public SSH key** blank. The appliance does not read the SSH key set by
+OVHcloud. If you need SSH access, provide your public key through **Config Drive
+UserData**, as described in
+[SSH access](../../../appliance/configuration#ssh-access). The appliance uses
+the `plakar` user for SSH access.
 
 ## Configuring the Appliance
 

@@ -44,21 +44,26 @@ Plakar -->|Snapshots| S3
 
 ## Create PostgreSQL Database
 
+{{< steps >}}
+
+{{< step >}}
+
 ### Provision database
 
 1. Log in to OVHcloud Control Panel
-2. Go to **Public Cloud** → **Databases & Analytics** → **Databases**
+2. Go to **Public Cloud** -> **Databases** -> **PostgreSQL**
 3. Click **Create a service**
 4. Configure:
-   - Database name
-   - Engine: PostgreSQL
-   - Version: 14-18 (OVHcloud supported)
-   - Instance: Select vCores, memory, storage
    - Network: Public network
-5. Click **Order**
+   - Choose the other settings, such as version, region and plan, according to
+     the needs of your organization
+5. Create the service
 
-![OVHcloud Databases Page](../images/ovhcloud-databases.png)
-![Create PostgreSQL database](../images/create-pg-database-2.png)
+![Create PostgreSQL database](../images/postgres-database.png)
+
+{{< /step >}}
+
+{{< step >}}
 
 ### Create backup user
 
@@ -70,9 +75,11 @@ Plakar -->|Snapshots| S3
    - Role: `replication`
 5. Save connection string
 
-![Create Backup User](../images/create-user-1.png)
-![Create Backup User](../images/create-user-2.png)
-![Create Backup User](../images/create-user-3.png)
+![Create Backup User](../images/database-user.png)
+
+{{< /step >}}
+
+{{< /steps >}}
 
 {{< /step >}}
 
@@ -128,7 +135,7 @@ $ plakar pkg add s3
 ### Create Object Storage bucket
 
 If not already configured, follow:
-[OVHcloud Object Storage setup](../ovhcloud-as-a-dedicated-backup-server/#configure-object-storage)
+[OVHcloud Object Storage setup](../ovhcloud-as-a-dedicated-backup-server/#create-object-storage)
 
 ### Add Kloset store
 

@@ -1,13 +1,13 @@
 
-# Using OVHcloud VPS as a Dedicated Backup Server
+# Using an OVHcloud Instance as a Dedicated Backup Server
 
-This guide configures an OVHcloud VPS to automatically back up your servers to
-Object Storage. The setup uses Plakar to create encrypted, deduplicated
-snapshots on a scheduled interval with web UI monitoring.
+This guide configures an OVHcloud Public Cloud instance to automatically back up
+your servers to Object Storage. The setup uses Plakar to create encrypted,
+deduplicated snapshots on a scheduled interval with web UI monitoring.
 
 ## Architecture
 
-- **Backup VPS**: Runs Plakar and schedules backups
+- **Backup instance**: Runs Plakar and schedules backups
 - **Source servers**: OVHcloud servers to back up
 - **OVHcloud Object Storage**: Stores encrypted backups
 
@@ -21,16 +21,16 @@ subgraph Sources["Source Servers"]
   ServerN["Server N"]
 end
 
-BackupVPS["Backup VPS<br/>Plakar + Scheduler"]
+BackupInstance["Backup instance<br/>Plakar + Scheduler"]
 
 subgraph Storage["OVHcloud Object Storage"]
   Kloset["Kloset Store<br/>Encrypted & Deduplicated<br/>Backup"]
 end
 
-Server1 -->|SSH/SFTP| BackupVPS
-Server2 -->|SSH/SFTP| BackupVPS
-ServerN -->|SSH/SFTP| BackupVPS
-BackupVPS -->|Store Snapshots| Kloset
+Server1 -->|SSH/SFTP| BackupInstance
+Server2 -->|SSH/SFTP| BackupInstance
+ServerN -->|SSH/SFTP| BackupInstance
+BackupInstance -->|Store Snapshots| Kloset
 
 {{< /mermaid >}}
 <!-- prettier-ignore-end -->
@@ -47,68 +47,75 @@ BackupVPS -->|Store Snapshots| Kloset
 
 ## Create Object Storage
 
+{{< steps >}}
+
+{{< step >}}
+
 ### Create storage user
 
 1. Log in to OVHcloud Control Panel
-2. Navigate to **Public Cloud** → **Storage & Backup** → **Object Storage** →
-   **Users**
-3. Click **Create User**
-4. Enter description and click **Create**
-5. Download and store credentials securely
+2. Navigate to **Public Cloud** -> **Storage** -> **Object Storage**
+3. Open the **Users** tab
+4. Click **Create User**
+5. Enter description and click **Create**
+6. Download and store credentials securely
 
-![Create a user in OVHcloud Object Storage](../images/ovhcloud-object-storage-create-user.png)
-![Download user information](../images/download-user-information.png)
+![Create a user in OVHcloud Object Storage](../images/object-storage-user.png)
+
+{{< /step >}}
+
+{{< step >}}
 
 ### Create storage container
 
-1. Navigate to **Public Cloud** → **Storage & Backup** → **Object Storage**
-2. Click **Create an Object Storage** container
+1. Navigate to **Public Cloud** -> **Storage** -> **Object Storage**
+2. Click **Create an object container**
 3. Configure:
    - Name: `plakar-backups`
    - Container API: S3-compatible API
    - User: Select the user created above
-   - Deployment: Choose 3-AZ (high availability) or 1-AZ (cost efficient)
-   - Region: Select location closest to your servers
+   - Choose the other settings, such as deployment mode and region, according to
+     the needs of your organization
 4. Click **Create**
 
-![Create a new object storage](../images/create-object-storage-1.png)
-![Create a new object storage](../images/create-object-storage-2.png)
+![Create a new object storage](../images/object-storage.png)
 
 Reference:
 [OVHcloud S3 Object Storage documentation](https://help.ovhcloud.com/csm/fr-documentation-public-cloud-storage-object-storage-s3?id=kb_browse_cat&kb_id=574a8325551974502d4c6e78b7421938&kb_category=8eaef5882c21fe144a4e082b79ed2fb9&spa=1)
 
 {{< /step >}}
 
+{{< /steps >}}
+
+{{< /step >}}
+
 {{< step >}}
 
-## Provision Backup VPS
+## Create Backup Instance
 
-### Order VPS
+### Create the instance
 
-1. Go to **Bare Metal Cloud** → **Dedicated and Virtual Servers** → **Virtual
-   Private Servers**
-2. Click **Order** → **Configure your VPS**
+1. Go to **Public Cloud** → **Compute** → **Instances**
+2. Click **Create instance**
 3. Select configuration:
-   - Model: VPS-1 (2 vCores, 8 GB RAM, 75GB Storage) or larger
-   - Region: Same as Object Storage
-   - Image: Ubuntu 25.04
-4. Complete order
+   - Model: Choose the size your backups need
+   - Region: Any
+   - Image: Any Linux distribution. This guide uses Ubuntu
+   - SSH key: Add your public SSH key
+4. Create the instance
 
-![Order VPS from OVHcloud](../images/order-vps.png)
-![Configure your VPS](../images/configure-vps.png)
+![Create a new instance](../images/compute-instances.png)
 
 ### Initial connection
 
-Connect using credentials from delivery email:
+Connect with the SSH key added at creation:
 
 ```bash
-ssh ubuntu@your_vps_ip
+ssh ubuntu@your-instance-ip
 ```
 
-Change the temporary password when prompted, then reconnect.
-
 Reference:
-[OVHcloud VPS Getting Started guide](https://help.ovhcloud.com/csm/fr-vps-getting-started?id=kb_article_view&sysparm_article=KB0047736)
+[OVHcloud Public Cloud instance guide](https://help.ovhcloud.com/csm/en-public-cloud-compute-getting-started?id=kb_article_view&sysparm_article=KB0051009)
 
 {{< /step >}}
 
@@ -116,14 +123,8 @@ Reference:
 
 ## Install Plakar
 
-SSH to the backup VPS and install Plakar:
-
-```bash
-ssh ubuntu@your-vps-ip
-```
-
-Follow the
-[Plakar Installation Guide](../../../../../docs/community/main/quickstart/installation/)
+On the backup instance, install Plakar by following the
+[Plakar Installation Guide](../../../../../docs/community/main/quickstart/installation/).
 
 {{< /step >}}
 
@@ -316,7 +317,7 @@ WantedBy=timers.target
 EOF
 ```
 
-`Persistent=true` runs a missed backup as soon as the VPS is back up. See
+`Persistent=true` runs a missed backup as soon as the instance is back up. See
 [Scheduling Backups](../../setup-scheduler-daily-backups/) for cron and other
 scheduling options.
 
@@ -376,7 +377,7 @@ $ sudo systemctl daemon-reload
 $ sudo systemctl restart plakar-ui
 ```
 
-Access: `http://your-vps-ip:8080?plakar_token=your-secure-token-here`
+Access: `http://your-instance-ip:8080?plakar_token=your-secure-token-here`
 
 ### Option 2: Auto-generated token
 
@@ -392,7 +393,7 @@ Look for:
 launching webUI at http://:8080?plakar_token=d9fccdbd-77a3-41a0-8657-24d77a6d00ac
 ```
 
-Access: `http://your-vps-ip:8080` with the token from the URL.
+Access: `http://your-instance-ip:8080` with the token from the URL.
 
 > [!WARNING]+
 >
@@ -426,5 +427,5 @@ Access: `http://your-vps-ip:8080` with the token from the URL.
 **Alternative UI access**
 
 - Install Plakar locally and configure the same store with OVHcloud S3
-  credentials to access backups without VPS connection
+  credentials to access backups without connecting to the instance
 

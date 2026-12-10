@@ -9,7 +9,7 @@ Guides on running backups in OVHcloud
 
 
 
-## [Using OVHcloud VPS as a Dedicated Backup Server](https://www.plakar.io/docs/community/main/guides/ovhcloud/ovhcloud-as-a-dedicated-backup-server/index.md)
+## [Using an OVHcloud Instance as a Dedicated Backup Server](https://www.plakar.io/docs/community/main/guides/ovhcloud/ovhcloud-as-a-dedicated-backup-server/index.md)
 
 
 

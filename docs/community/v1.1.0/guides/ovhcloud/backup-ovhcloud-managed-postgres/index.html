@@ -75,7 +75,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-03-19T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-10T11:10:07+01:00">
+    <meta property="article:modified_time" content="2026-12-10T11:13:17+01:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -242,12 +242,12 @@
     "dateCreated": "2026-03-19T00:00:00\u002b00:00",
     "datePublished": "2026-03-19T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-10T11:10:07\u002b01:00",
+    "dateModified": "2026-12-10T11:13:17\u002b01:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/community/v1.1.0/guides/ovhcloud/backup-ovhcloud-managed-postgres/",
-    "wordCount":  418 
+    "wordCount":  421 
   }]
   </script>
 
@@ -1244,7 +1244,7 @@
       <a href="/docs/community/v1.1.0/guides/ovhcloud/ovhcloud-as-a-dedicated-backup-server/"
          class="block px-2 py-1.5 rounded-lg text-ui-neutral-600 hover:text-ui-primary-500 hover:bg-ui-neutral-100
          ">
-        Using OVHcloud VPS as a Dedicated Backup Server
+        Using an OVHcloud Instance as a Dedicated Backup Server
       </a>
     
   
@@ -3322,7 +3322,7 @@
       <a href="/docs/community/v1.1.0/guides/ovhcloud/ovhcloud-as-a-dedicated-backup-server/"
          class="block px-2 py-1.5 rounded-lg text-ui-neutral-600 hover:text-ui-primary-500 hover:bg-ui-neutral-100
          ">
-        Using OVHcloud VPS as a Dedicated Backup Server
+        Using an OVHcloud Instance as a Dedicated Backup Server
       </a>
     
   
@@ -4871,8 +4871,8 @@ Plakar -->|Snapshots| S3
     </button>
   
 </h2>
-
-
+<div class="steps">
+<div class="step">
 <h3 id="provision-database" class="group pr-8">Provision database
     <button
       type="button"
@@ -4886,51 +4886,34 @@ Plakar -->|Snapshots| S3
       <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
 </span></span>
     </button>
-  
 </h3>
 <ol>
 <li>Log in to OVHcloud Control Panel</li>
-<li>Go to <strong>Public Cloud</strong> → <strong>Databases &amp; Analytics</strong> → <strong>Databases</strong></li>
+<li>Go to <strong>Public Cloud</strong> -&gt; <strong>Databases</strong> -&gt; <strong>PostgreSQL</strong></li>
 <li>Click <strong>Create a service</strong></li>
 <li>Configure:
 <ul>
-<li>Database name</li>
-<li>Engine: PostgreSQL</li>
-<li>Version: 14-18 (OVHcloud supported)</li>
-<li>Instance: Select vCores, memory, storage</li>
 <li>Network: Public network</li>
+<li>Choose the other settings, such as version, region and plan, according to
+the needs of your organization</li>
 </ul>
 </li>
-<li>Click <strong>Order</strong></li>
+<li>Create the service</li>
 </ol>
-<p><figure><img
-    class="my-0 rounded-md"
-    loading="lazy"
-    decoding="async"
-    fetchpriority="auto"
-    alt="OVHcloud Databases Page"
-    width="1920"
-    height="982"
-    src="/docs/community/v1.1.0/guides/ovhcloud/images/ovhcloud-databases_hu_fd95e913f43627d7.webp"
-    srcset="/docs/community/v1.1.0/guides/ovhcloud/images/ovhcloud-databases_hu_fd95e913f43627d7.webp 400w, /docs/community/v1.1.0/guides/ovhcloud/images/ovhcloud-databases_hu_e28dea9b759073e2.webp 800w, /docs/community/v1.1.0/guides/ovhcloud/images/ovhcloud-databases_hu_8baaeae4364e7d86.webp 1200w"
-    sizes="(min-width: 768px) 50vw, 65vw"
-    data-zoom-src="/docs/community/v1.1.0/guides/ovhcloud/images/ovhcloud-databases_hu_8baaeae4364e7d86.webp"></figure>
-
 <figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="auto"
     alt="Create PostgreSQL database"
-    width="1919"
-    height="880"
-    src="/docs/community/v1.1.0/guides/ovhcloud/images/create-pg-database-2_hu_12f85faaef768ba.webp"
-    srcset="/docs/community/v1.1.0/guides/ovhcloud/images/create-pg-database-2_hu_12f85faaef768ba.webp 400w, /docs/community/v1.1.0/guides/ovhcloud/images/create-pg-database-2_hu_350b457940323498.webp 800w, /docs/community/v1.1.0/guides/ovhcloud/images/create-pg-database-2_hu_e78098b8e2d1c407.webp 1200w"
+    width="2940"
+    height="549"
+    src="/docs/community/v1.1.0/guides/ovhcloud/images/postgres-database_hu_7eadb42598b9a2df.webp"
+    srcset="/docs/community/v1.1.0/guides/ovhcloud/images/postgres-database_hu_7eadb42598b9a2df.webp 400w, /docs/community/v1.1.0/guides/ovhcloud/images/postgres-database_hu_8db4591389d7d82a.webp 800w, /docs/community/v1.1.0/guides/ovhcloud/images/postgres-database_hu_4d6a47d19b535ace.webp 1200w"
     sizes="(min-width: 768px) 50vw, 65vw"
-    data-zoom-src="/docs/community/v1.1.0/guides/ovhcloud/images/create-pg-database-2_hu_e78098b8e2d1c407.webp"></figure>
-</p>
-
-
+    data-zoom-src="/docs/community/v1.1.0/guides/ovhcloud/images/postgres-database_hu_52b64ba659a11444.webp"></figure>
+</div>
+<div class="step">
 <h3 id="create-backup-user" class="group pr-8">Create backup user
     <button
       type="button"
@@ -4944,7 +4927,6 @@ Plakar -->|Snapshots| S3
       <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
 </span></span>
     </button>
-  
 </h3>
 <ol>
 <li>Open PostgreSQL database in dashboard</li>
@@ -4958,46 +4940,20 @@ Plakar -->|Snapshots| S3
 </li>
 <li>Save connection string</li>
 </ol>
-<p><figure><img
-    class="my-0 rounded-md"
-    loading="lazy"
-    decoding="async"
-    fetchpriority="auto"
-    alt="Create Backup User"
-    width="1908"
-    height="874"
-    src="/docs/community/v1.1.0/guides/ovhcloud/images/create-user-1_hu_3df4f1974b1c341b.webp"
-    srcset="/docs/community/v1.1.0/guides/ovhcloud/images/create-user-1_hu_3df4f1974b1c341b.webp 400w, /docs/community/v1.1.0/guides/ovhcloud/images/create-user-1_hu_10da52c2a288d203.webp 800w, /docs/community/v1.1.0/guides/ovhcloud/images/create-user-1_hu_4c55f7ee9bae8be7.webp 1200w"
-    sizes="(min-width: 768px) 50vw, 65vw"
-    data-zoom-src="/docs/community/v1.1.0/guides/ovhcloud/images/create-user-1_hu_4c55f7ee9bae8be7.webp"></figure>
-
 <figure><img
     class="my-0 rounded-md"
     loading="lazy"
     decoding="async"
     fetchpriority="auto"
     alt="Create Backup User"
-    width="1914"
-    height="879"
-    src="/docs/community/v1.1.0/guides/ovhcloud/images/create-user-2_hu_bb69db23dbf0b917.webp"
-    srcset="/docs/community/v1.1.0/guides/ovhcloud/images/create-user-2_hu_bb69db23dbf0b917.webp 400w, /docs/community/v1.1.0/guides/ovhcloud/images/create-user-2_hu_507b436887d38736.webp 800w, /docs/community/v1.1.0/guides/ovhcloud/images/create-user-2_hu_7a9d2e9d96563748.webp 1200w"
+    width="2937"
+    height="854"
+    src="/docs/community/v1.1.0/guides/ovhcloud/images/database-user_hu_b75a0e3bb8f326a3.webp"
+    srcset="/docs/community/v1.1.0/guides/ovhcloud/images/database-user_hu_b75a0e3bb8f326a3.webp 400w, /docs/community/v1.1.0/guides/ovhcloud/images/database-user_hu_c40e46a3902a2b90.webp 800w, /docs/community/v1.1.0/guides/ovhcloud/images/database-user_hu_bdd6f988f47a665e.webp 1200w"
     sizes="(min-width: 768px) 50vw, 65vw"
-    data-zoom-src="/docs/community/v1.1.0/guides/ovhcloud/images/create-user-2_hu_7a9d2e9d96563748.webp"></figure>
-
-<figure><img
-    class="my-0 rounded-md"
-    loading="lazy"
-    decoding="async"
-    fetchpriority="auto"
-    alt="Create Backup User"
-    width="1916"
-    height="883"
-    src="/docs/community/v1.1.0/guides/ovhcloud/images/create-user-3_hu_8cfb1bdcf298118f.webp"
-    srcset="/docs/community/v1.1.0/guides/ovhcloud/images/create-user-3_hu_8cfb1bdcf298118f.webp 400w, /docs/community/v1.1.0/guides/ovhcloud/images/create-user-3_hu_ad10df06c6e6221.webp 800w, /docs/community/v1.1.0/guides/ovhcloud/images/create-user-3_hu_d15d0019e2031a07.webp 1200w"
-    sizes="(min-width: 768px) 50vw, 65vw"
-    data-zoom-src="/docs/community/v1.1.0/guides/ovhcloud/images/create-user-3_hu_d15d0019e2031a07.webp"></figure>
-</p>
+    data-zoom-src="/docs/community/v1.1.0/guides/ovhcloud/images/database-user_hu_15d2b3bd064b573b.webp"></figure>
 </div>
+</div></div>
 
 
 <div class="step">
@@ -5150,7 +5106,7 @@ Plakar -->|Snapshots| S3
   
 </h3>
 <p>If not already configured, follow:
-<a href="../ovhcloud-as-a-dedicated-backup-server/#configure-object-storage" >OVHcloud Object Storage setup</a></p>
+<a href="../ovhcloud-as-a-dedicated-backup-server/#create-object-storage" >OVHcloud Object Storage setup</a></p>
 
 
 <h3 id="add-kloset-store" class="group pr-8">Add Kloset store
@@ -5426,7 +5382,7 @@ Plakar -->|Snapshots| S3
             <span class="text-sm font-medium text-ui-neutral-700 group-hover:text-ui-primary-600 text-left transition-colors flex items-center gap-2">
               <span class="w-3 h-3"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z"></path></svg>
 </span></span>
-              Using OVHcloud VPS as a Dedicated Backup Server
+              Using an OVHcloud Instance as a Dedicated Backup Server
             </span>
           </a>
         

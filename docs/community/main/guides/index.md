@@ -72,7 +72,7 @@ advanced configurations, so you can quickly find the instructions you need.
 
 ## [OVHcloud](https://www.plakar.io/docs/community/main/guides/ovhcloud/index.md)
 
-- [Using OVHcloud VPS as a Dedicated Backup Server](https://www.plakar.io/docs/community/main/guides/ovhcloud/ovhcloud-as-a-dedicated-backup-server/index.md): Automate backups of OVHcloud servers to Object Storage using a dedicated VPS.
+- [Using an OVHcloud Instance as a Dedicated Backup Server](https://www.plakar.io/docs/community/main/guides/ovhcloud/ovhcloud-as-a-dedicated-backup-server/index.md): Automate backups of OVHcloud servers to Object Storage using a dedicated Public Cloud instance.
 - [Backing Up an OVHcloud Managed PostgreSQL Database](https://www.plakar.io/docs/community/main/guides/ovhcloud/backup-ovhcloud-managed-postgres/index.md): Backing up an OVHcloud Managed PostgreSQL database to Object Storage using pg_dump and Plakar.
 
 
