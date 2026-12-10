@@ -4,6 +4,10 @@
 
 
 
+## [Back up Notion from your terminal, restore it with one command](https://www.plakar.io/posts/2026-12-10/notion-backup-and-restore/index.md)
+
+
+
 ## [The physics of data: who controls your center of gravity?](https://www.plakar.io/posts/2026-12-07/the-physics-of-data/index.md)
 
 

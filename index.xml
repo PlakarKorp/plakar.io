@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Thu, 10 Dec 2026 13:33:44 +0300</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 00:14:44 +0300</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Microsoft Entra ID</title>
@@ -4677,6 +4677,16 @@
       <guid>https://www.plakar.io/docs/community/v1.1.0/integrations/vault/</guid>
       <description>Back up and restore a HashiCorp Vault cluster with Plakar.</description>
       
+    </item>
+    
+    <item>
+      <title>Back up Notion from your terminal, restore it with one command</title>
+      <link>https://www.plakar.io/posts/2026-12-10/notion-backup-and-restore/</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +1400</pubDate>
+      
+      <guid>https://www.plakar.io/posts/2026-12-10/notion-backup-and-restore/</guid>
+      <description>Version 1.1 of the Plakar Notion integration backs up pages, databases, files, comments and views, and restores them as a copy inside Notion. Rebuilt on the new integration SDK.</description>
+      <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://www.plakar.io/posts/2026-12-10/notion-backup-and-restore/featured.png" />
     </item>
     
     <item>

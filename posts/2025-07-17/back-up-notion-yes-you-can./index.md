@@ -1,4 +1,8 @@
 
+_Update, December 2026: version 1.1 can also
+[restore a Notion workspace](/posts/2026-12-10/notion-backup-and-restore/).
+Install it with `plakar pkg add notion`._
+
 You didn't ask. We still listened. And now — it’s here 🎉
 
 ## Notion backup integration is live !
@@ -15,8 +19,6 @@ and for a tool so central to everyday work, that’s… a bit scary.
 
 brrrrrr, that changes today.
 
-[Notion Integration GitHub](https://github.com/PlakarKorp/integration-notion)
-
 With our new Notion integration, you can now:
 
 - Import your Notion pages as versioned snapshots
@@ -24,40 +26,13 @@ With our new Notion integration, you can now:
 
 All using the same Plakar tooling you already know and love 💜
 
-## Attention
-
-This feature only works on our development branch for the time being, you can
-give it a try by installing our latest devel release:
-
-```sh
-$ go install github.com/PlakarKorp/plakar@v1.0.3-devel.889b4b6
-```
-
 ## Install in seconds
 
-Since this is still a testing version, we don't provide pre-built binaries yet,
-but you can easily build the plugin and install from source as `plakar` comes
-with its own tooling.
-
-Typing the following command will fetch the latest version of the integration
-and build a plugin out of it:
+Log in to Plakar, then install the pre-built integration:
 
 ```sh
-$ plakar pkg build notion
-/usr/bin/make -C /tmp/build-notion-v0.1.0-devel.b66af0a-644909591
-ea7b3ad6: OK ✓ /manifest.yaml
-ea7b3ad6: OK ✓ /notion-importer
-ea7b3ad6: OK ✓ /notion-exporter
-ea7b3ad6: OK ✓ /
-Plugin created successfully: notion_v0.1.0-devel.b66af0a_darwin_arm64.ptar
-```
-
-The resulting file, `/tmp/notion_v0.1.0-devel.b66af0a_darwin_arm64.ptar`, is a
-plugin that's exactly like the ones that will be pre-built and distributed by
-us, ready to be installed:
-
-```sh
-$ plakar pkg add ./notion-v0.1.0-devel.b66af0a_darwin_arm64.ptar
+$ plakar login
+$ plakar pkg add notion
 ```
 
 You can verify that it's properly installed (see how notion appears now):
