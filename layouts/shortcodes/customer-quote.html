@@ -1,0 +1,13 @@
+{{- $photo := resources.Get (.Get "photo") -}}
+<figure class="not-prose my-8 border-l-4 border-ui-primary-500 bg-ui-neutral-50 rounded-r-xl p-6 flex flex-col gap-5">
+  <blockquote class="text-lg lg:text-xl text-ui-neutral-900 leading-relaxed font-medium">
+    &ldquo;{{ .Inner | strings.TrimSpace }}&rdquo;
+  </blockquote>
+  <figcaption class="flex items-center gap-3">
+    {{ with $photo }}{{ partial "components/image.html" (dict "resource" . "alt" ($.Get "name") "class" "w-12 h-12 rounded-full object-cover" "widths" (slice 96)) }}{{ end }}
+    <div>
+      <span class="block font-bold text-ui-neutral-900">{{ .Get "name" }}</span>
+      <span class="block text-ui-neutral-500 text-sm">{{ .Get "role" }}</span>
+    </div>
+  </figcaption>
+</figure>

@@ -1,0 +1,37 @@
+{{ define "main" }}
+
+<!-- SECTION: hero -->
+<section class="section-light-2 grid-background pt-38 pb-14">
+  <div class="max-w-350 mx-auto px-4 flex flex-col items-center text-center gap-6">
+    <h1 class="font-medium text-4xl lg:text-6xl text-ui-neutral-900 leading-tighter">{{ .Title }}</h1>
+    <p class="max-w-2xl text-ui-neutral-600 text-lg lg:text-xl">{{ .Description }}</p>
+  </div>
+</section>
+
+<!-- SECTION: stories -->
+<section class="section-light-1 py-14 lg:py-20">
+  <div class="max-w-350 mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {{ range .Pages }}
+      {{ $p := . }}
+      {{ $image := index (.Resources.Match "featured.*") 0 }}
+      {{ $logo := resources.Get (.Params.logo | default "") }}
+      <a href="{{ .RelPermalink }}" class="group/card flex flex-col overflow-hidden rounded-2xl border border-ui-neutral-200 hover:border-ui-primary-300 bg-ui-neutral-50 shadow-sm hover:shadow-none outline-4 outline-transparent hover:outline-ui-primary-400/20 transition-all duration-300">
+        {{ with $image }}
+          {{ partial "components/image.html" (dict "resource" . "alt" "" "class" "w-full h-auto" "widths" (slice 480 800) "sizes" "(min-width: 1024px) 440px, 100vw") }}
+        {{ end }}
+        <div class="p-6 flex flex-col gap-3 flex-1">
+          {{ with $logo }}
+            {{ partial "components/image.html" (dict "resource" . "alt" $p.Params.customer "class" "h-6 w-auto self-start" "widths" (slice 160)) }}
+          {{ end }}
+          <h2 class="font-bold text-lg text-ui-neutral-900 group-hover/card:text-ui-primary-500 transition-colors">{{ .Title }}</h2>
+          <p class="text-ui-neutral-600 text-sm flex-1">{{ .Description }}</p>
+          <span class="inline-flex items-center gap-1.5 text-ui-primary-600 font-semibold text-sm group-hover/card:text-ui-primary-700 transition-colors">
+            Read the story <span class="w-4 h-4">{{ partial "icon.html" "ri/arrow-right-line" }}</span>
+          </span>
+        </div>
+      </a>
+    {{ end }}
+  </div>
+</section>
+
+{{ end }}
