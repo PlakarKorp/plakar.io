@@ -316,6 +316,9 @@ network:
       gateway4: 10.0.1.1
       nameservers:
         addresses: [10.0.1.53]
+      routes:
+        - to: 172.16.0.0/16
+          via: 10.0.1.254
 ```
 
 Each key, including the network options and their rules, is described in
@@ -325,11 +328,19 @@ The network configuration can come from several places on vSphere. The appliance
 uses the first one that defines at least one network interface, and ignores the
 others:
 
-1. An OVF property set during the Deploy-OVF wizard's Customize Template step,
+1. A netplan document in `guestinfo.metadata`, in the format of the `network:`
+   key
+2. An OVF property set during the Deploy-OVF wizard's Customize Template step,
    if the deployed OVA defines one
-2. The `guestinfo.plakar.*` parameters, from the Basic tab
-3. The `network:` key inside `guestinfo.userdata`
-4. DHCP
+3. The `guestinfo.plakar.*` parameters, from the Basic tab
+4. The `network:` key inside `guestinfo.userdata`
+5. DHCP
+
+The OVF properties and the `guestinfo.plakar.*` parameters configure `eth0` only
+and have no setting for routes. To add
+[custom routes](../../../appliance/configuration#custom-routes), set them in
+`guestinfo.metadata`, or in the `network:` key with no OVF property or
+`guestinfo.plakar.ip` set.
 
 The `guestinfo.userdata` field holds a single line, so line breaks are lost when
 a YAML document is pasted into it. Encode the document in `base64` instead, and
