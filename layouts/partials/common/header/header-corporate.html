@@ -2,7 +2,7 @@
 
 {{ $logo := resources.Get .Site.Params.logos.dark }}
 {{ $logoKit := resources.Get "img/branding/logo.zip" }}
-{{ $logoOutlineBlack := resources.Get "img/branding/logo-outline-black.svg" }}
+{{ $logoCircle := resources.Get "img/branding/logo-circle-white.svg" }}
 {{ $logoOutlineWhite := resources.Get "img/branding/logo-outline-white.svg" }}
 
 <header id="site-header" class="fixed flex px-2 py-2 md:py-3 top-5 rounded-2xl mx-auto inset-x-4 md:inset-x-10 max-w-350 z-50 bg-ui-neutral-50 border border-ui-neutral-200">
@@ -27,7 +27,7 @@
               Download this logo (svg)
             </a>
           {{ end }}
-          {{ with $logoOutlineBlack }}
+          {{ with $logoCircle }}
             <a href="{{ .RelPermalink }}" download class="px-4 py-2 hover:bg-ui-neutral-100 text-ui-neutral-900 text-sm">
               Download black logo (svg)
             </a>
