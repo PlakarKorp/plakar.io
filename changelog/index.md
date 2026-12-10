@@ -118,12 +118,6 @@
 - [PTAR v1.1.1](index.md): Hardens reading .ptar archives over HTTP.
 
 
-## [RouterOS](https://www.plakar.io/changelog/routeros/index.md)
-
-- [RouterOS v1.1.0-alpha.2](index.md): Adds host key verification and SSH agent support, and redacts credentials from errors.
-- [RouterOS v1.1.0-alpha.1](index.md): First alpha release of the RouterOS integration.
-
-
 ## [Scaleway](https://www.plakar.io/changelog/scaleway/index.md)
 
 - [Scaleway v1.1.15](index.md): Fails an instance or volume backup when a volume cannot be exported.

@@ -192,7 +192,6 @@
 - [LDAP](https://www.plakar.io/changelog/ldap/index.md)
 - [PostgreSQL](https://www.plakar.io/changelog/postgresql/index.md)
 - [PTAR](https://www.plakar.io/changelog/ptar/index.md)
-- [RouterOS](https://www.plakar.io/changelog/routeros/index.md)
 - [Scaleway](https://www.plakar.io/changelog/scaleway/index.md)
 - [Tar](https://www.plakar.io/changelog/tar/index.md)
 - [Kubernetes](https://www.plakar.io/changelog/k8s/index.md)
