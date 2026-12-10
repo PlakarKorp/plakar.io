@@ -33,13 +33,13 @@ Notion does
 few minutes, on its own servers. You cannot download those backups. What you can
 do is export: Settings, "Export all workspace content", wait for the email,
 download the ZIP before the link expires after 7 days, then store it somewhere
-safe. Someone does that by hand every time, because Notion has no scheduled
-backups.
+safe. There's no way to schedule it, so someone has to remember to do it every
+time.
 
-Every export is a full export. Four weekly exports are four near-identical
-copies of your workspace. A real backup does the opposite: it runs on a
-schedule, keeps a series of snapshots you can go back to, and lives on your disk
-or in your bucket, not in Notion.
+And each export is the whole workspace. Export once a week for a month and you
+end up with four ZIP files that are almost identical. With a proper backup, you
+set the schedule once and forget about it. You get a history of snapshots to go
+back to, stored on your own disk or bucket.
 
 ## Why we rewrote the Notion integration
 
