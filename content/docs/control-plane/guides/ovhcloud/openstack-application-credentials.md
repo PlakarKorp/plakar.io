@@ -26,10 +26,10 @@ credential under that user.
 
 ## Creating a Dedicated User
 
-In the OVHcloud Control Panel, go to **Public Cloud > Settings > Users & Roles**
-and create a user for PCP. Assign it the following roles, which cover
-snapshotting instances, exporting volumes to images, and recreating instances
-and volumes during a restore:
+In the OVHcloud Control Panel, open **Public Cloud**, select the project, then
+go to **Project Management -> Users** and click **Create a user**. Assign the
+user the following roles, which cover snapshotting instances, exporting volumes
+to images, and recreating instances and volumes during a restore:
 
 - `Compute Operator`
 - `Image Operator`

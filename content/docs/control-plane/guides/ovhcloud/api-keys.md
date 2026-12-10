@@ -31,9 +31,9 @@ credentials in a single step. You can reach it in two ways:
   - **Europe**: `https://auth.eu.ovhcloud.com/api/createToken`
   - **US**: `https://auth.us.ovhcloud.com/api/createToken`
   - **Canada**: `https://auth.ca.ovhcloud.com/api/createToken`
-- From the OVHcloud Control Panel, go to **IAM / Security** > **Identities and
-  Access Management** > **API keys** and click **Create API key**. See
-  screenshot in [last section](#managing-and-revoking-credentials)
+- From the OVHcloud Control Panel, go to **Transverse** -> **Identity and Access
+  Management** -> **API keys** and click **Create API key**. See the screenshot
+  in the [last section](#managing-and-revoking-credentials).
 
 Open the portal for your region and log in with your OVHcloud account
 credentials. If two-factor authentication is enabled, you will also be prompted
@@ -98,7 +98,7 @@ Plane.
 ## Managing and Revoking Credentials
 
 Existing API credentials can be viewed and revoked from the OVHcloud Control
-Panel under **IAM / Security** > **Identities and Access Management** > **API
+Panel under **Transverse** -> **Identity and Access Management** -> **API
 keys**.
 
-![](../images/managing-api-keys.png)
+![](../images/manage-api-keys.png)
