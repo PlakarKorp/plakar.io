@@ -13,7 +13,9 @@ Scaleway Compute resources represent virtual machine instances managed by
 Scaleway, backed up and restored through the `scaleway-instance` protocol of the
 Scaleway integration. Plakar Control Plane backs up an instance by exporting it
 and all its attached block volumes as QCOW2 images to a Scaleway Object Storage
-bucket, then backs up those images into the Kloset store.
+bucket, then backs up those images into the Kloset store. When a volume cannot
+be exported, for example because the snapshot quota of the Scaleway project is
+reached, the backup fails and commits no snapshot.
 
 During restore, Plakar Control Plane uploads the QCOW2 images back to the
 bucket, then creates a new block volume from each one, including the source

@@ -73,6 +73,9 @@ with `bucket`, reads the images from there, and stores them in the Kloset store
 with encryption and deduplication. The bucket is used as a staging area. A
 dedicated bucket keeps these images separate from other data.
 
+When a volume cannot be exported, for example because the snapshot quota of the
+Scaleway project is reached, the backup fails and commits no snapshot.
+
 ## Permissions
 
 The API key used by Plakar must belong to an IAM application with the
