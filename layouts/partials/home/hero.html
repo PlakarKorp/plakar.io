@@ -50,6 +50,7 @@
     {{ $select := "flex items-center gap-6 rounded-md border border-ui-neutral-200 bg-ui-neutral-50 pl-2.5 pr-1.5 py-1 text-[11px] text-ui-neutral-700" }}
     <div class="relative w-full max-w-6xl mt-16 lg:mt-24" aria-hidden="true">
       <div class="absolute left-1/2 -translate-x-1/2 -top-24 w-[120%] h-152 home-glow"></div>
+      {{ partial "home/nestor.html" (dict "name" "nestor-rocket.png" "class" "hidden lg:block absolute -right-10 -top-28 w-40 z-10") }}
 
       <div class="relative home-fade-bottom">
         <div class="rounded-[1.25rem] border border-ui-neutral-200 bg-ui-neutral-50/60 p-1.5 lg:p-2 backdrop-blur home-frame">

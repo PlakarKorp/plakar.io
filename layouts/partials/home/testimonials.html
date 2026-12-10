@@ -20,9 +20,9 @@
       <!-- Featured -->
       <figure class="relative overflow-hidden md:col-span-2 lg:row-span-2 flex flex-col justify-between gap-12 rounded-2xl border border-ui-neutral-200 bg-ui-neutral-50 p-8 lg:p-12">
         <div class="absolute inset-0 grid-background home-hero-grid opacity-60" aria-hidden="true"></div>
-        <div class="absolute -left-40 -top-40 w-[32rem] h-[32rem] home-glow" aria-hidden="true"></div>
+        <div class="absolute -left-40 -top-40 w-lg h-128 home-glow" aria-hidden="true"></div>
         <span class="relative font-serif text-8xl leading-[0.6] text-ui-primary-500 select-none" aria-hidden="true">“</span>
-        <blockquote class="relative home-heading font-medium tracking-tight leading-[1.25] text-2xl md:text-3xl lg:text-[2.25rem]">
+        <blockquote class="relative home-heading font-medium tracking-tight leading-tight text-2xl md:text-3xl lg:text-[2.25rem]">
           Plakar deduplicates and encrypts at the source so your cloud provider never sees your keys.
           And the snapshot model has no chain dependencies. You can delete any backup without breaking the others.
         </blockquote>
@@ -65,12 +65,10 @@
       {{ end }}
       <!-- Invite -->
       <a href="{{ .Site.Params.socials.discord }}" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between gap-8 rounded-2xl border border-dashed border-ui-neutral-300 p-6 lg:p-8 hover:border-ui-primary-400 hover:bg-ui-neutral-50 transition-colors">
-        <span class="grid place-items-center w-10 h-10 rounded-xl bg-ui-primary-50 text-ui-primary-500">
-          <span class="block w-5 h-5">{{ partial "icon.html" "ri/questionnaire-line" }}</span>
-        </span>
+        {{ partial "home/nestor.html" (dict "name" "nestor-support.png" "class" "block w-20") }}
         <span class="flex flex-col gap-2">
-          <span class="text-lg font-semibold text-ui-neutral-900">Running Plakar?</span>
-          <span class="text-ui-neutral-600">Tell us what you protect with it and how it is going.</span>
+          <span class="text-lg font-semibold text-ui-neutral-900">Using Plakar?</span>
+          <span class="text-ui-neutral-600">Share what you back up with it, and how it is working for you.</span>
           <span class="mt-2 inline-flex items-center gap-1.5 font-medium text-ui-primary-600">
             Share on Discord <span class="block w-4 h-4 group-hover:translate-x-0.5 transition-transform">{{ partial "icon.html" "ri/arrow-right-line" }}</span>
           </span>

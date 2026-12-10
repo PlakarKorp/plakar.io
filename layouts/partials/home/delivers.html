@@ -25,7 +25,7 @@
     <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-6 gap-4">
 
       <!-- Efficient -->
-      <div class="{{ $card }} md:col-span-2 lg:col-span-4 flex flex-col overflow-hidden">
+      <div class="{{ $card }} md:col-span-2 lg:col-span-4 flex flex-col overflow-hidden relative">
         <div class="flex-1 flex flex-col justify-center gap-3 p-6 lg:p-10 border-b border-ui-neutral-200 bg-ui-neutral-100/40" aria-hidden="true">
           {{ range slice
             (dict "label" "Monday" "new" (slice 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1))
@@ -37,7 +37,7 @@
             {{ range .new }}{{ $count = add $count . }}{{ end }}
             <div class="flex items-center gap-4">
               <span class="hidden sm:block w-20 shrink-0 font-mono text-xs text-ui-neutral-500">{{ .label }}</span>
-              <div class="flex-1 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1">
+              <div class="flex-1 grid grid-cols-18 gap-1">
                 {{ range .new }}
                   <span class="h-6 rounded-[3px] {{ if eq . 1 }}bg-ui-primary-500{{ else }}bg-ui-neutral-200/70{{ end }}"></span>
                 {{ end }}
@@ -56,6 +56,7 @@
             Data is deduplicated and compressed before it leaves your system. Each snapshot only stores
             what changed, so protecting the whole estate costs a fraction of legacy tools.
           </p>
+          {{ partial "home/nestor.html" (dict "name" "backup-done.png" "class" "hidden lg:block absolute right-8 -bottom-6 w-36") }}
         </div>
       </div>
 

@@ -60,7 +60,7 @@
       </div>
 
       <!-- Protect -->
-      <div class="{{ $card }} flex flex-col overflow-hidden">
+      <div class="{{ $card }} flex flex-col overflow-hidden relative">
         <div class="h-64 flex flex-col justify-center p-6 border-b border-ui-neutral-200 bg-ui-neutral-100/40" aria-hidden="true">
           <div class="rounded-lg border border-ui-neutral-200 bg-ui-neutral-50 text-xs">
             <div class="flex items-center gap-2 px-3 py-2 border-b border-ui-neutral-200">
@@ -84,7 +84,8 @@
         <div class="p-6 lg:p-8">
           <span class="font-mono text-xs text-ui-neutral-400">02</span>
           <h3 class="mt-2 text-lg font-semibold text-ui-neutral-900">Protect</h3>
-          <p class="mt-2 text-ui-neutral-600">Policies set schedules, retention and storage for the resources they match, including new ones.</p>
+          <p class="mt-2 text-ui-neutral-600 lg:pr-24">Policies set schedules, retention and storage for the resources they match, including new ones.</p>
+          {{ partial "home/nestor.html" (dict "name" "nestor-v2.png" "class" "hidden lg:block absolute -right-3 -bottom-4 w-32") }}
         </div>
       </div>
 
