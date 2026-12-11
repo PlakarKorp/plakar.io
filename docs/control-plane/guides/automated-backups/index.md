@@ -133,8 +133,8 @@ narrow the scope further.
 
 The [policy scheduler](../../scheduling/policy-scheduler) then creates a backup
 schedule for every source app that matches the scope and shares the residency of
-the store. When the scopes of several policies overlap, a source app follows the
-one with the lowest RPO. See [Scope](../../compliance/policies#scope).
+the store. When the scopes of several policies overlap, a source app is backed
+up for each of them. See [Scope](../../compliance/policies#scope).
 
 {{< /step >}}
 

@@ -208,9 +208,8 @@ store checked over a chosen period.
 ![](../images/store-integrity.png)
 
 When an object fails its check or has been replaced, Plakar Control Plane raises
-a store integrity alert. It is sent by [email](../../operations/email-and-smtp)
-and to [webhooks](../../operations/webhooks) subscribed to the **Store
-integrity** event.
+a store integrity alert. It is sent by email and webhook, as set by the
+[alert rules](../../operations/alerts).
 
 ## Store structure
 

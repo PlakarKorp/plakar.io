@@ -21,6 +21,9 @@ Three mechanisms enforce different obligations:
 Policies and residency describe requirements the system applies going forward. A
 legal hold applies to restore points that already exist.
 
+[SLA adherence](./sla-adherence) reports how well each policy kept its plan, in
+a signed report that can be handed to an auditor.
+
 The **audit log** complements them by recording what was done. It keeps a
 chronological record of the administrative and configuration changes made in an
 organization, with who made each change and when, so that it can be reviewed
@@ -37,6 +40,10 @@ held there.
 
 
 ## [SLA Policies](https://www.plakar.io/docs/control-plane/compliance/policies/index.md)
+
+
+
+## [SLA Adherence](https://www.plakar.io/docs/control-plane/compliance/sla-adherence/index.md)
 
 
 

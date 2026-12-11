@@ -99,6 +99,7 @@
 ## [Compliance](https://www.plakar.io/docs/control-plane/compliance/index.md)
 
 - [SLA Policies](https://www.plakar.io/docs/control-plane/compliance/policies/index.md): How to create and manage SLA policies in Plakar Control Plane.
+- [SLA Adherence](https://www.plakar.io/docs/control-plane/compliance/sla-adherence/index.md): How Plakar Control Plane judges whether the backups of an SLA policy were taken on time, reports and attests its adherence, and alerts on deviations.
 - [Data Residency](https://www.plakar.io/docs/control-plane/compliance/residency/index.md): Constrain where backup data is allowed to live in Plakar Control Plane.
 - [Legal Hold](https://www.plakar.io/docs/control-plane/compliance/legal-hold/index.md): Protect a restore point from deletion, or a resource from being used, while a hold is in place.
 - [Audit Log](https://www.plakar.io/docs/control-plane/compliance/audit-log/index.md): The record of administrative and configuration activity in an organization.
@@ -108,6 +109,7 @@
 
 - [Control Plane Settings](https://www.plakar.io/docs/control-plane/operations/control-plane-settings/index.md): Configure the Plakar Control Plane instance itself, from version and networking to diagnostics.
 - [Email & SMTP Setup](https://www.plakar.io/docs/control-plane/operations/email-and-smtp/index.md): Configure SMTP for email notifications.
+- [Alerts](https://www.plakar.io/docs/control-plane/operations/alerts/index.md): Choose who receives each alert of an organization, per alert type, SLA and environment.
 - [Webhook Setup](https://www.plakar.io/docs/control-plane/operations/webhooks/index.md): Configure webhooks to receive event notifications from Plakar Control Plane.
 - [Updating Control Plane](https://www.plakar.io/docs/control-plane/operations/updating/index.md): How to update Plakar Control Plane and its underlying deployment infrastructure.
 - [Backup and Restore](https://www.plakar.io/docs/control-plane/operations/backup-and-restore/index.md): How to back up and restore the Plakar Control Plane configuration and data.

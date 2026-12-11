@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Fri, 11 Dec 2026 13:03:57 +0300</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 17:29:15 +0300</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Microsoft Entra ID</title>
@@ -770,6 +770,16 @@
     </item>
     
     <item>
+      <title>SLA Adherence</title>
+      <link>https://www.plakar.io/docs/control-plane/compliance/sla-adherence/</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/compliance/sla-adherence/</guid>
+      <description>How Plakar Control Plane judges whether the backups of an SLA policy were taken on time, reports and attests its adherence, and alerts on deviations.</description>
+      
+    </item>
+    
+    <item>
       <title>Google OAuth</title>
       <link>https://www.plakar.io/docs/control-plane/guides/single-sign-on/google/</link>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
@@ -916,16 +926,6 @@
       
       <guid>https://www.plakar.io/docs/control-plane/infrastructure-as-code/terraform/scheduling/</guid>
       <description>Declaring backup, prune, sync and check schedules with plakar_schedule.</description>
-      
-    </item>
-    
-    <item>
-      <title>Data Residency</title>
-      <link>https://www.plakar.io/docs/control-plane/compliance/residency/</link>
-      <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/docs/control-plane/compliance/residency/</guid>
-      <description>Constrain where backup data is allowed to live in Plakar Control Plane.</description>
       
     </item>
     
@@ -1480,6 +1480,16 @@
     </item>
     
     <item>
+      <title>Alerts</title>
+      <link>https://www.plakar.io/docs/control-plane/operations/alerts/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/operations/alerts/</guid>
+      <description>Choose who receives each alert of an organization, per alert type, SLA and environment.</description>
+      
+    </item>
+    
+    <item>
       <title>Okta OIDC</title>
       <link>https://www.plakar.io/docs/control-plane/guides/single-sign-on/okta/</link>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
@@ -1580,12 +1590,12 @@
     </item>
     
     <item>
-      <title>Legal Hold</title>
-      <link>https://www.plakar.io/docs/control-plane/compliance/legal-hold/</link>
+      <title>Data Residency</title>
+      <link>https://www.plakar.io/docs/control-plane/compliance/residency/</link>
       <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
       
-      <guid>https://www.plakar.io/docs/control-plane/compliance/legal-hold/</guid>
-      <description>Protect a restore point from deletion, or a resource from being used, while a hold is in place.</description>
+      <guid>https://www.plakar.io/docs/control-plane/compliance/residency/</guid>
+      <description>Constrain where backup data is allowed to live in Plakar Control Plane.</description>
       
     </item>
     
@@ -1656,16 +1666,6 @@
       
       <guid>https://www.plakar.io/docs/control-plane/resources/compute/vss/</guid>
       <description>How to configure a Volume Shadow Copy Service (VSS) resource in Plakar Control Plane.</description>
-      
-    </item>
-    
-    <item>
-      <title>Webhook Setup</title>
-      <link>https://www.plakar.io/docs/control-plane/operations/webhooks/</link>
-      <pubDate>Wed, 05 Aug 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/docs/control-plane/operations/webhooks/</guid>
-      <description>Configure webhooks to receive event notifications from Plakar Control Plane.</description>
       
     </item>
     
@@ -2060,16 +2060,6 @@
     </item>
     
     <item>
-      <title>Audit Log</title>
-      <link>https://www.plakar.io/docs/control-plane/compliance/audit-log/</link>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/docs/control-plane/compliance/audit-log/</guid>
-      <description>The record of administrative and configuration activity in an organization.</description>
-      
-    </item>
-    
-    <item>
       <title>Account</title>
       <link>https://www.plakar.io/docs/control-plane/references/openapi/v1/account/</link>
       <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
@@ -2120,6 +2110,16 @@
     </item>
     
     <item>
+      <title>Legal Hold</title>
+      <link>https://www.plakar.io/docs/control-plane/compliance/legal-hold/</link>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/compliance/legal-hold/</guid>
+      <description>Protect a restore point from deletion, or a resource from being used, while a hold is in place.</description>
+      
+    </item>
+    
+    <item>
       <title>Administrator</title>
       <link>https://www.plakar.io/docs/control-plane/access-control/permissions/administrator/</link>
       <pubDate>Tue, 08 Sep 2026 00:00:00 +0000</pubDate>
@@ -2146,6 +2146,16 @@
       
       <guid>https://www.plakar.io/docs/control-plane/resources/database/etcd/</guid>
       <description>How to configure an etcd resource in Plakar Control Plane.</description>
+      
+    </item>
+    
+    <item>
+      <title>Webhook Setup</title>
+      <link>https://www.plakar.io/docs/control-plane/operations/webhooks/</link>
+      <pubDate>Wed, 05 Aug 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/operations/webhooks/</guid>
+      <description>Configure webhooks to receive event notifications from Plakar Control Plane.</description>
       
     </item>
     
@@ -2386,6 +2396,16 @@
       
       <guid>https://www.plakar.io/docs/control-plane/access-control/sso/</guid>
       <description>Let members sign in to Plakar Control Plane through an OpenID Connect provider such as Google, Okta, Entra ID, Keycloak or Auth0.</description>
+      
+    </item>
+    
+    <item>
+      <title>Audit Log</title>
+      <link>https://www.plakar.io/docs/control-plane/compliance/audit-log/</link>
+      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/compliance/audit-log/</guid>
+      <description>The record of administrative and configuration activity in an organization.</description>
       
     </item>
     
@@ -2710,16 +2730,6 @@
     </item>
     
     <item>
-      <title>Safe Mode</title>
-      <link>https://www.plakar.io/docs/control-plane/operations/safe-mode/</link>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://www.plakar.io/docs/control-plane/operations/safe-mode/</guid>
-      <description>Put Plakar Control Plane on hold, stopping all tasks and limiting access to the instance administrators.</description>
-      
-    </item>
-    
-    <item>
       <title>OpenStack</title>
       <link>https://www.plakar.io/docs/control-plane/inventories/managed/openstack/</link>
       <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
@@ -2976,6 +2986,16 @@
       
       <guid>https://www.plakar.io/docs/control-plane/references/terraform-provider/inventory-resource/</guid>
       <description>Arguments and attributes of the plakar_inventory_resource resource.</description>
+      
+    </item>
+    
+    <item>
+      <title>Safe Mode</title>
+      <link>https://www.plakar.io/docs/control-plane/operations/safe-mode/</link>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/operations/safe-mode/</guid>
+      <description>Put Plakar Control Plane on hold, stopping all tasks and limiting access to the instance administrators.</description>
       
     </item>
     

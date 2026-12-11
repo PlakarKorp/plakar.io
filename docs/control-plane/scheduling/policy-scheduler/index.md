@@ -14,7 +14,8 @@ When creating a policy, you define:
 Once the policy is active, Plakar Control Plane looks at all source apps and
 finds those whose environment and data class match the policy. All matching
 sources are automatically scheduled according to the rules defined in the
-policy.
+policy. A source matched by several policies is scheduled for each of them, as
+described in [Scope](../../compliance/policies#scope).
 
 [Data residency](../../compliance/residency) narrows this further. A matching
 source is only scheduled when it and the policy's store carry the same

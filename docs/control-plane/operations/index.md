@@ -4,9 +4,10 @@
 
 Operating Plakar Control Plane covers the appliance itself rather than the data
 it protects. Its settings apply to every organization it hosts. It sends email
-notifications through an SMTP server and events to webhooks, is updated to new
-releases, and is backed up and restored like any other system. Safe mode puts it
-on hold when it needs to be recovered.
+notifications through an SMTP server and events to webhooks, and rules decide
+who receives each alert. It is updated to new releases, and is backed up and
+restored like any other system. Safe mode puts it on hold when it needs to be
+recovered.
 
 
 
@@ -18,6 +19,10 @@ on hold when it needs to be recovered.
 
 
 ## [Email & SMTP Setup](https://www.plakar.io/docs/control-plane/operations/email-and-smtp/index.md)
+
+
+
+## [Alerts](https://www.plakar.io/docs/control-plane/operations/alerts/index.md)
 
 
 
