@@ -14,8 +14,8 @@
 
   
   
-    <title>Google Cloud (GCP) &middot; Plakar</title>
-    <meta name="title" content="Google Cloud (GCP) &middot; Plakar">
+    <title>Google Cloud Backup for Cloud SQL and Cloud Storage &middot; Plakar</title>
+    <meta name="title" content="Google Cloud Backup for Cloud SQL and Cloud Storage &middot; Plakar">
   
 
   
@@ -30,11 +30,11 @@
     
   
   
-    <meta name="description" content="Connect a Google Cloud project to Plakar Control Plane and automatically discover the resources running in it, keeping an up-to-date inventory as Cloud Storage buckets and CloudSQL instances are created or removed.
+    <meta name="description" content="Plakar Control Plane lists the Cloud SQL instances and buckets of a GCP project, backs them up to a store outside it and reads credentials from Secret Manager.
 ">
   
   
-    <meta name="keywords" content="Google Cloud inventory,GCP resource discovery,Cloud Storage inventory,CloudSQL inventory,cloud inventory management,">
+    <meta name="keywords" content="Google Cloud backup,GCP backup,Cloud SQL MySQL backup,back up Cloud SQL to another cloud,Cloud SQL backup deleted instance,GCP Secret Manager backup credentials,Google Cloud inventory,">
   
   
   
@@ -70,18 +70,18 @@
   
   <meta property="og:url" content="https://www.plakar.io/integrations/gcp/">
   <meta property="og:site_name" content="Plakar | The Open Standard for Backup and Restore">
-  <meta property="og:title" content="Google Cloud (GCP)">
-  <meta property="og:description" content="Connect a Google Cloud project to Plakar Control Plane and automatically discover the resources running in it, keeping an up-to-date inventory as Cloud Storage buckets and CloudSQL instances are created or removed.">
+  <meta property="og:title" content="Google Cloud Backup for Cloud SQL and Cloud Storage">
+  <meta property="og:description" content="Plakar Control Plane lists the Cloud SQL instances and buckets of a GCP project, backs them up to a store outside it and reads credentials from Secret Manager.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="integrations">
     <meta property="article:published_time" content="2026-09-02T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-11T10:51:01+03:00">
+    <meta property="article:modified_time" content="2026-12-11T13:03:57+03:00">
 
   
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Google Cloud (GCP)">
-  <meta name="twitter:description" content="Connect a Google Cloud project to Plakar Control Plane and automatically discover the resources running in it, keeping an up-to-date inventory as Cloud Storage buckets and CloudSQL instances are created or removed.">
+  <meta name="twitter:title" content="Google Cloud Backup for Cloud SQL and Cloud Storage">
+  <meta name="twitter:description" content="Plakar Control Plane lists the Cloud SQL instances and buckets of a GCP project, backs them up to a store outside it and reads credentials from Secret Manager.">
 
   
   
@@ -222,7 +222,7 @@
     "articleSection": "Plakar Integrations",
     "name": "Google Cloud (GCP)",
     "headline": "Google Cloud (GCP)",
-    "description": "Connect a Google Cloud project to Plakar Control Plane and automatically discover the resources running in it, keeping an up-to-date inventory as Cloud Storage buckets and CloudSQL instances are created or removed.\n",
+    "description": "Plakar Control Plane lists the Cloud SQL instances and buckets of a GCP project, backs them up to a store outside it and reads credentials from Secret Manager.\n",
     "inLanguage": "en-us",
     "url" : "https://www.plakar.io/integrations/gcp/",
     "author" : {
@@ -233,12 +233,12 @@
     "dateCreated": "2026-09-02T00:00:00\u002b00:00",
     "datePublished": "2026-09-02T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-11T10:51:01\u002b03:00",
+    "dateModified": "2026-12-11T13:03:57\u002b03:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/integrations/gcp/",
-    "wordCount":  279 
+    "wordCount":  2152 
   }]
   </script>
 
@@ -2235,10 +2235,10 @@
               
             </div>
             <h1 class="text-3xl lg:text-6xl font-medium">
-              Discovery for Google Cloud projects
+              <span class="text-primary-500">GCP</span> backup outside the project
             </h1>
             <p class="text-lg lg:text-2xl text-ui-neutral-600 font-medium pt-6">
-              Connect a Google Cloud project to Plakar Control Plane and automatically discover the resources running in it, keeping an up-to-date inventory as Cloud Storage buckets and CloudSQL instances are created or removed.
+              Plakar Control Plane lists the Cloud SQL instances and buckets of a GCP project, backs them up to a store outside it and reads credentials from Secret Manager.
 
             </p>
             <div class="flex flex-col gap-2">
@@ -2296,7 +2296,7 @@
                     <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 21V23H11V21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H9C10.1947 3 11.2671 3.52375 12 4.35418C12.7329 3.52375 13.8053 3 15 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H13ZM20 19V5H15C13.8954 5 13 5.89543 13 7V19H20ZM11 19V7C11 5.89543 10.1046 5 9 5H4V19H11Z"></path></svg>
 </span>
                   </span>
-                  GCP Secret Manager
+                  GCP Secret Manager secret provider
                 </a>
               
             </div>
@@ -2341,12 +2341,91 @@
   <div class="max-w-350 mx-auto px-4">
     <div class="flex flex-row gap-12 items-center justify-end w-full">
       
+        
+          <div class="technology-illustration hidden lg:flex lg:w-1/3 justify-center">
+            
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460" role="img" aria-label="A GCP project holds a Cloud SQL for MySQL instance with its standard backups, a Cloud SQL for PostgreSQL instance, a Cloud Storage bucket and Secret Manager. The standard backups sit inside the project. Plakar Control Plane lists the project every 15 minutes, reads the backup password from Secret Manager and keeps snapshots in a store outside the project." font-family="Inter, system-ui, sans-serif" class="w-full h-auto">
+  <defs>
+    <marker id="gcp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="rgb(82,76,255)"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="26" font-size="15" font-weight="600" fill="rgb(28,28,30)">GCP project</text>
+  <rect x="20" y="40" width="250" height="400" rx="14" fill="#fff" stroke="rgb(231,230,240)" stroke-width="2"/>
+
+  <rect x="40" y="62" width="210" height="50" rx="8" fill="rgb(218,217,255)"/>
+  <text x="54" y="84" font-size="12" font-weight="600" fill="rgb(82,76,255)">Cloud SQL</text>
+  <text x="130" y="84" font-size="13" font-weight="500" fill="rgb(82,76,255)">orders-eu</text>
+  <text x="54" y="101" font-size="11" fill="rgb(79,78,102)">MySQL</text>
+
+  <rect x="56" y="120" width="194" height="60" rx="8" fill="none" stroke="rgb(79,78,102)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g fill="rgb(245,244,251)" stroke="rgb(231,230,240)">
+    <rect x="68" y="130" width="20" height="20" rx="3"/>
+    <rect x="94" y="130" width="20" height="20" rx="3"/>
+    <rect x="120" y="130" width="20" height="20" rx="3"/>
+    <rect x="146" y="130" width="20" height="20" rx="3"/>
+    <rect x="172" y="130" width="20" height="20" rx="3"/>
+    <rect x="198" y="130" width="20" height="20" rx="3"/>
+    <rect x="224" y="130" width="20" height="20" rx="3"/>
+  </g>
+  <text x="68" y="171" font-size="11" fill="rgb(79,78,102)">7 standard backups, same project</text>
+
+  <rect x="40" y="196" width="210" height="50" rx="8" fill="rgb(245,244,251)" stroke="rgb(231,230,240)"/>
+  <text x="54" y="218" font-size="12" font-weight="600" fill="rgb(79,78,102)">Cloud SQL</text>
+  <text x="130" y="218" font-size="13" font-weight="500" fill="rgb(79,78,102)">billing</text>
+  <text x="54" y="235" font-size="11" fill="rgb(79,78,102)">PostgreSQL</text>
+
+  <rect x="40" y="254" width="210" height="50" rx="8" fill="rgb(218,217,255)"/>
+  <text x="54" y="276" font-size="12" font-weight="600" fill="rgb(82,76,255)">Bucket</text>
+  <text x="130" y="276" font-size="13" font-weight="500" fill="rgb(82,76,255)">acme-reports</text>
+  <text x="54" y="293" font-size="11" fill="rgb(79,78,102)">Cloud Storage</text>
+
+  <rect x="40" y="370" width="210" height="50" rx="8" fill="rgb(79,78,102)"/>
+  <text x="58" y="400" font-size="14" font-weight="600" fill="#fff">Secret Manager</text>
+
+  <text x="294" y="26" font-size="15" font-weight="600" fill="rgb(82,76,255)">Plakar Control Plane</text>
+  <rect x="294" y="40" width="146" height="400" rx="14" fill="#fff" stroke="rgb(82,76,255)" stroke-width="2"/>
+
+  <g fill="none" stroke="rgb(82,76,255)" stroke-width="2" stroke-linecap="round">
+    <path d="M256 62 H262 V304 H256"/>
+    <path d="M262 112 H304" stroke-dasharray="5 5" marker-end="url(#gcp-arrow)"/>
+    <path d="M250 395 H304" stroke-dasharray="5 5" marker-end="url(#gcp-arrow)"/>
+    <path d="M367 168 V188" marker-end="url(#gcp-arrow)"/>
+  </g>
+
+  <g fill="rgb(218,217,255)">
+    <rect x="308" y="62" width="118" height="104" rx="8"/>
+    <rect x="308" y="194" width="118" height="110" rx="8"/>
+  </g>
+  <g font-size="15" font-weight="600" fill="rgb(82,76,255)">
+    <text x="322" y="106">Inventory</text>
+    <text x="322" y="230">Snapshots</text>
+  </g>
+  <g font-size="12" fill="rgb(79,78,102)">
+    <text x="322" y="126">every 15 minutes</text>
+    <text x="322" y="250">in a store</text>
+    <text x="322" y="266">outside the</text>
+    <text x="322" y="282">project</text>
+  </g>
+
+  <rect x="308" y="370" width="118" height="50" rx="8" fill="rgb(82,76,255)"/>
+  <text x="322" y="392" font-size="13" font-weight="600" fill="#fff">Service</text>
+  <text x="322" y="410" font-size="13" font-weight="600" fill="#fff">account</text>
+</svg>
+
+            
+          </div>
+        
+      
       <div class="flex flex-col w-full lg:w-2/3">
         <h2 class="text-3xl lg:text-5xl font-medium text-right">
-          Google Cloud projects grow faster than anyone can track by hand
+          Cloud SQL backups live in the <span class="text-primary-500">GCP</span> project they protect
         </h2>
         <div class="flex flex-col gap-4 pt-8">
-          <p class="text-lg lg:text-xl text-ui-neutral-700 font-medium w-full">Google Cloud makes it fast to provision storage and databases, but that speed cuts both ways: resources created by different teams or automation can drift out of sight, and keeping track of everything across a growing project becomes increasingly difficult. Plakar adds an inventory for Google Cloud, so resources can be discovered and kept synchronized automatically.</p>
+          <p class="text-lg lg:text-xl text-ui-neutral-700 font-medium w-full">Cloud SQL keeps its standard backups in the project of the instance. Deleting the instance removes them unless someone set retained backups or asked for a final backup, and deleting the project removes them all. Deletion protection stops neither the project deletion nor a backup deletion.</p>
+          <p class="text-lg lg:text-xl text-ui-neutral-700 font-medium w-full">New instances and buckets keep appearing, created from the console, from Terraform or by a coding agent, and nothing in the project says which ones have a copy anywhere else.</p>
+          <p class="text-lg lg:text-xl text-ui-neutral-700 font-medium w-full">With Plakar Control Plane, a new Cloud SQL instance shows up in the inventory within 15 minutes. Its databases are dumped to a store in another project or at another provider, and a lost database comes back as a MySQL dump you load into a new instance or any MySQL server.</p>
         </div>
       </div>
     </div>
@@ -2358,11 +2437,12 @@
   <div class="max-w-350 mx-auto px-4">
     <article class="prose max-w-full integration-body">
       
-<h2 id="why-protecting-your-google-cloud-environment-matters" class="group pr-8">Why protecting your Google Cloud environment matters
+<p class="lp-kicker" data-pagefind-ignore>Overview</p>
+<h2 id="what-the-google-cloud-integration-does" class="group pr-8">What the Google Cloud integration does
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
-      data-anchor="why-protecting-your-google-cloud-environment-matters"
+      data-anchor="what-the-google-cloud-integration-does"
       aria-label="Copy link to this section"
       title="Copy link to this section"
       data-pagefind-ignore>
@@ -2373,25 +2453,63 @@
     </button>
   
 </h2>
-<p>Google Cloud projects grow continuously as resources are provisioned by
-different teams, applications, and automation. That makes it easy for resources
-to become difficult to track.</p>
-<ul>
-<li><strong>No built-in inventory discipline</strong>: resources created by hand or by
-automation can drift out of sight, making it hard to know what&rsquo;s actually
-running, let alone what&rsquo;s protected.</li>
-<li><strong>Manual upkeep doesn&rsquo;t scale</strong>: registering every resource and keeping track
-of changes by hand quickly falls behind as a Google Cloud project grows.</li>
-<li><strong>A compromised project can affect everything</strong>: credentials with broad
-permissions can give an attacker access to multiple resources across the
-project at once.</li>
-</ul>
+<p>The Google Cloud integration connects Plakar Control Plane to a GCP project,
+whether Control Plane runs on Compute Engine, at another cloud provider or in a
+data center. Its inventory lists the Cloud Storage buckets, Cloud SQL instances
+and Compute Engine VMs of the project every 15 minutes. Plakar backs up the
+buckets and the Cloud SQL for MySQL databases into encrypted snapshots in a
+store outside the project, and restores them to Google Cloud or anywhere else.
+Its secret provider reads the passwords and keys of those backups from Secret
+Manager.</p>
+<p>The backups run through the integration that matches each resource. The
+<a href="/integrations/gcs/" >Google Cloud Storage</a> integration backs up a bucket, or one
+prefix of it, and can also hold the store. The <a href="/integrations/mysql/" >MySQL</a>
+integration dumps the databases of a Cloud SQL for MySQL instance with
+<code>mysqldump</code>, through <code>mysql+gcsql://</code>. Each snapshot is deduplicated against the
+store before upload.</p>
+<p>Each discovered resource gets a class and its endpoints. Cloud SQL instances are
+classified by engine, so MySQL and PostgreSQL instances are told apart without a
+label:</p>
+<div class="lp-table not-prose">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Google Cloud resource</th>
+        <th scope="col">Class in Plakar Control Plane</th>
+        <th scope="col">Endpoints discovered</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Cloud Storage bucket</th>
+        <td>Object Storage, subclass GCS</td>
+        <td>Bucket name</td>
+      </tr>
+      <tr>
+        <th scope="row">Cloud SQL for MySQL</th>
+        <td>Database, subclass MySQL</td>
+        <td>Connection name <code>project:region:instance</code>, IPs</td>
+      </tr>
+      <tr>
+        <th scope="row">Cloud SQL for PostgreSQL</th>
+        <td>Database, subclass PostgreSQL</td>
+        <td>Connection name <code>project:region:instance</code>, IPs</td>
+      </tr>
+      <tr>
+        <th scope="row">Compute Engine VM</th>
+        <td>Compute, with its zone as region</td>
+        <td>Internal and external IPv4 and IPv6 addresses</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-<h2 id="security-and-compromise" class="group pr-8">Security and Compromise
+<p class="lp-kicker" data-pagefind-ignore>Why Plakar</p>
+<h2 id="why-use-plakar-for-google-cloud-backup" class="group pr-8">Why use Plakar for Google Cloud backup
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
-      data-anchor="security-and-compromise"
+      data-anchor="why-use-plakar-for-google-cloud-backup"
       aria-label="Copy link to this section"
       title="Copy link to this section"
       data-pagefind-ignore>
@@ -2402,25 +2520,89 @@ project at once.</li>
     </button>
   
 </h2>
-<p>Access to Google Cloud resources is controlled through IAM roles and service
-account keys. If those credentials leak or permissions are too broad, the impact
-can extend well beyond a single resource:</p>
-<ul>
-<li><strong>Project-wide impact</strong>: an attacker with sufficiently broad permissions can
-create, modify, or delete resources across the project.</li>
-<li><strong>Data loss and disruption</strong>: compromised resources can be deleted,
-reconfigured, or used to access and exfiltrate data.</li>
-<li><strong>No clear view of what is affected</strong>: without an up-to-date inventory, it is
-harder to determine which resources exist and what may have been impacted.</li>
-</ul>
-<p>Plakar mitigates this by continuously discovering Google Cloud resources and
-keeping their inventory synchronized.</p>
+<div class="lp-cards lp-cards--ruled lp-cols-3 not-prose">
 
-<h2 id="how-plakar-protects-your-google-cloud-environment" class="group pr-8">How Plakar protects your Google Cloud environment
+<div class="lp-card"><span class="lp-card-label">egress</span><div class="lp-card-body prose max-w-none">
+<h3 id="google-cloud-backups-at-another-provider-for-the-cost-of-what-changed" class="group pr-8">Google Cloud backups at another provider for the cost of what changed
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
-      data-anchor="how-plakar-protects-your-google-cloud-environment"
+      data-anchor="google-cloud-backups-at-another-provider-for-the-cost-of-what-changed"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>An edge in <code>europe-west1</code> reads the <code>acme-reports</code> bucket and dumps the
+<code>orders-eu</code> instance inside Google Cloud. Only the chunks the store does not
+hold yet leave for the store at another provider, so the nightly copy is billed
+for the day&rsquo;s changes.</p>
+</div>
+</div>
+
+
+<div class="lp-card"><span class="lp-card-label">outside the project</span><div class="lp-card-body prose max-w-none">
+<h3 id="cloud-sql-backups-that-survive-the-project" class="group pr-8">Cloud SQL backups that survive the project
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="cloud-sql-backups-that-survive-the-project"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>The standard backups of <code>orders-eu</code> live in its project, <code>acme-prod</code>, under the
+same admins as the instance. Its nightly dump goes to a store in another project
+or at another provider, opened with a passphrase no <code>acme-prod</code> role grants, and
+stays there if the instance or the project is deleted.</p>
+</div>
+</div>
+
+
+<div class="lp-card"><span class="lp-card-label">one tool</span><div class="lp-card-body prose max-w-none">
+<h3 id="google-cloud-and-the-rest-of-the-stack-with-one-tool" class="group pr-8">Google Cloud and the rest of the stack with one tool
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="google-cloud-and-the-rest-of-the-stack-with-one-tool"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>The same policies and stores cover the Cloud SQL instances and buckets of each
+project, the <a href="/integrations/aws/" >AWS</a> accounts and the
+<a href="/integrations/kubernetes/" >Kubernetes</a> clusters next to them. One retention
+rule then applies to every production database, wherever it runs.</p>
+</div>
+</div>
+
+
+</div>
+
+
+<p class="lp-kicker" data-pagefind-ignore>Scenarios</p>
+<h2 id="google-cloud-backup-scenarios" class="group pr-8">Google Cloud backup scenarios
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="google-cloud-backup-scenarios"
       aria-label="Copy link to this section"
       title="Copy link to this section"
       data-pagefind-ignore>
@@ -2431,21 +2613,635 @@ keeping their inventory synchronized.</p>
     </button>
   
 </h2>
-<p>Plakar integrates with Google Cloud in one way:</p>
-<ul>
-<li><strong>Inventory</strong>: connect to a Google Cloud project and automatically discover
-the resources running in it, such as Cloud Storage buckets and CloudSQL
-instances, keeping that inventory synchronized as resources are created or
-removed.</li>
-</ul>
-<p>Once discovered, resources can be protected with encrypted, deduplicated backups
-and restores through their respective integrations.</p>
+<div class="lp-cards lp-cards--accent lp-cols-3 not-prose">
+
+<div class="lp-card"><span class="lp-card-label">gcloud sql instances delete</span><div class="lp-card-body prose max-w-none">
+<h3 id="an-ai-agent-deletes-a-cloud-sql-instance-and-its-backups" class="group pr-8">An AI agent deletes a Cloud SQL instance and its backups
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="an-ai-agent-deletes-a-cloud-sql-instance-and-its-backups"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>An ops agent asked to remove idle databases, working with a developer&rsquo;s <code>gcloud</code>
+session, runs <code>gcloud sql instances delete orders-eu</code>. The command has no
+<code>--enable-final-backup</code> and the instance kept no backups after deletion, so its
+standard backups go with it. Last night&rsquo;s Plakar snapshot sits in a store the
+agent had no credentials for. Create a new instance and restore the dump into it
+with <code>mysql+gcsql://</code>.</p>
+</div>
+</div>
+
+
+<div class="lp-card"><span class="lp-card-label">service account key in a repository</span><div class="lp-card-body prose max-w-none">
+<h3 id="a-google-cloud-service-account-key-pushed-to-a-repository" class="group pr-8">A Google Cloud service account key pushed to a repository
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="a-google-cloud-service-account-key-pushed-to-a-repository"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>A JSON key with read access to the production project lands in a shared
+repository. When Plakar Control Plane runs on Compute Engine, the inventory and
+the secret provider use the service account attached to the instance, so no key
+file exists to leak. The MySQL password of each source is a path such as
+<code>acme-prod#orders-backup-password</code>, and a new secret version is read at the next
+backup.</p>
+</div>
+</div>
+
+
+<div class="lp-card"><span class="lp-card-label">gcp_location=europe-west1</span><div class="lp-card-body prose max-w-none">
+<h3 id="backup-credentials-that-stay-in-one-google-cloud-region" class="group pr-8">Backup credentials that stay in one Google Cloud region
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="backup-credentials-that-stay-in-one-google-cloud-region"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>Database passwords for EU workloads must stay in the EU. A Secret Manager
+provider with <strong>GCP Location</strong> set to <code>europe-west1</code> reads regional secrets
+through <code>secretmanager.europe-west1.rep.googleapis.com</code>, with the same
+<code>project#secret</code> path as global secrets.</p>
+</div>
+</div>
+
+
+</div>
+
+
+<p class="lp-kicker" data-pagefind-ignore>How-to</p>
+<h2 id="how-to-back-up-cloud-sql-for-mysql-to-another-cloud" class="group pr-8">How to back up Cloud SQL for MySQL to another cloud
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-to-back-up-cloud-sql-for-mysql-to-another-cloud"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<div class="lp-columns lp-columns--5-7 lp-columns--sticky-right">
+
+<div class="lp-column prose max-w-none"><p>The MySQL integration reaches a Cloud SQL instance by its connection name,
+through the Cloud SQL Go connector. Plakar opens the encrypted connection
+itself, so there is no Auth Proxy to run and no authorized network to open. The
+dump is a plain <code>mysqldump</code> file, stored wherever the store lives.</p>
+<ol>
+<li>Create a MySQL user for backups on the instance, with the privileges listed
+in the <a href="/docs/community/main/integrations/mysql/" >MySQL documentation</a>.</li>
+<li>Grant <code>roles/cloudsql.client</code> to the service account of the edge that runs
+the backup. The Cloud SQL Go connector signs in with Application Default
+Credentials.</li>
+<li>Add a source with the <code>mysql+gcsql</code> protocol. <code>host</code> holds the connection
+name shown on the discovered resource, and the password can come from Secret
+Manager.</li>
+<li>Point a policy at a store outside Google Cloud, such as an S3-compatible
+bucket at another provider.</li>
+<li>To restore, write the dump to a new Cloud SQL instance with the same
+protocol, or to any MySQL server with <code>mysql://</code>.</li>
+</ol>
+</div>
+
+
+<div class="lp-column prose max-w-none"><figure class="lp-term not-prose" aria-label="Terminal: edge">
+  <div class="lp-term-bar" aria-hidden="true">
+    <span class="lp-term-dot lp-term-dot--r"></span>
+    <span class="lp-term-dot lp-term-dot--y"></span>
+    <span class="lp-term-dot lp-term-dot--g"></span>
+    <span class="lp-term-title">edge</span>
+  </div>
+  <pre class="lp-term-body"><code><span class="lp-term-comment"># Cloud SQL for MySQL, reached by its connection name</span>
+<span class="lp-term-prompt">$</span> <span class="lp-term-cmd"><span class="lp-term-bin">plakar</span> source add orders-eu mysql+gcsql://plakar_backup@localhost/orders \</span>
+<span class="lp-term-cmd">    host=acme-prod:europe-west1:orders-eu password=s3cr3t-Example</span>
+<span class="lp-term-prompt">$</span> <span class="lp-term-cmd"><span class="lp-term-bin">plakar</span> at /var/backups backup &#34;@orders-eu&#34;</span>
+<span class="lp-term-comment"># Load the dump into a MySQL server outside Google Cloud</span>
+<span class="lp-term-prompt">$</span> <span class="lp-term-cmd"><span class="lp-term-bin">plakar</span> destination add orders-dr mysql://admin@db.dr.example.net/orders \</span>
+<span class="lp-term-cmd">    password=s3cr3t-Example</span>
+<span class="lp-term-prompt">$</span> <span class="lp-term-cmd"><span class="lp-term-bin">plakar</span> at /var/backups restore -to &#34;@orders-dr&#34; &lt;snapshot_id&gt;</span></code></pre>
+</figure>
+</div>
+
+
+</div>
+
+<p>The same commands run in the free, open-source <code>plakar</code> CLI, where the MySQL
+integration is available too.</p>
+
+<p class="lp-kicker" data-pagefind-ignore>Discovery</p>
+<h2 id="how-to-find-google-cloud-resources-with-no-backup" class="group pr-8">How to find Google Cloud resources with no backup
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-to-find-google-cloud-resources-with-no-backup"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<div class="steps">
+
+<div class="step"><p><strong>Create a Google Cloud inventory.</strong> Give it the project ID. Leave the service
+account key empty when Plakar Control Plane runs on Compute Engine with an
+attached service account, or paste a JSON key otherwise. Create one inventory
+per project.</p>
+</div>
+
+
+<div class="step"><p><strong>Share the credentials with a configuration bundle.</strong> A bundle scoped to the
+Database class and the MySQL subclass holds the backup user and its Secret
+Manager path. Every MySQL source set up on an instance of the project receives
+them, and PostgreSQL instances stay out of its scope.</p>
+</div>
+
+
+<div class="step"><p><strong>Filter on Not protected.</strong> The resource list shows which buckets and Cloud SQL
+instances have no backup task yet. Set up a source on each one, with its
+environment and data class.</p>
+</div>
+
+
+<div class="step"><p><strong>Let a policy schedule them.</strong> A policy scoped to that environment and data
+class schedules every matching source, including the ones added after it.</p>
+</div>
+
+
+</div>
+
+
+<p class="lp-kicker" data-pagefind-ignore>Secrets</p>
+<h2 id="how-to-read-backup-credentials-from-gcp-secret-manager" class="group pr-8">How to read backup credentials from GCP Secret Manager
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-to-read-backup-credentials-from-gcp-secret-manager"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<div class="lp-columns lp-columns--5-7 lp-columns--sticky-right">
+
+<div class="lp-column prose max-w-none"><p>Plakar Control Plane stores the path of a secret, never its value, and reads the
+<code>latest</code> version each time a task needs it. Plakar checks the CRC32C checksum
+Secret Manager returns with every value before using it.</p>
+<ol>
+<li>Create one secret per credential. A secret holds a single value, such as the
+password of the MySQL backup user.</li>
+<li>Add a GCP Secret Manager provider in Plakar Control Plane. Leave <strong>GCP
+Location</strong> empty for global secrets, or set it for regional ones. The
+<strong>Endpoint</strong> field takes a Private Service Connect address.</li>
+<li>In any credential field of an app or an inventory, switch to the provider and
+enter <code>project_id#secret_name</code>.</li>
+</ol>
+</div>
+
+
+<div class="lp-column prose max-w-none"><figure class="lp-term not-prose" aria-label="Terminal: workstation">
+  <div class="lp-term-bar" aria-hidden="true">
+    <span class="lp-term-dot lp-term-dot--r"></span>
+    <span class="lp-term-dot lp-term-dot--y"></span>
+    <span class="lp-term-dot lp-term-dot--g"></span>
+    <span class="lp-term-title">workstation</span>
+  </div>
+  <pre class="lp-term-body"><code><span class="lp-term-comment"># A regional secret for the password of the MySQL backup user</span>
+<span class="lp-term-prompt">$</span> <span class="lp-term-cmd">gcloud secrets create orders-backup-password \</span>
+<span class="lp-term-cmd">    --project=acme-prod --location=europe-west1</span>
+<span class="lp-term-prompt">$</span> <span class="lp-term-cmd">gcloud secrets versions add orders-backup-password \</span>
+<span class="lp-term-cmd">    --project=acme-prod --location=europe-west1 --data-file=password.txt</span>
+<span class="lp-term-comment"># Path entered in the password field of the source:</span>
+<span class="lp-term-comment"># acme-prod#orders-backup-password</span></code></pre>
+</figure>
+</div>
+
+
+</div>
+
+
+<p class="lp-kicker" data-pagefind-ignore>Egress</p>
+<h2 id="how-to-reduce-google-cloud-egress-costs-for-backups-stored-elsewhere" class="group pr-8">How to reduce Google Cloud egress costs for backups stored elsewhere
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-to-reduce-google-cloud-egress-costs-for-backups-stored-elsewhere"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<p>A copy at another provider survives a deleted project, a suspended billing
+account or a leaked owner key. Teams often skip it because of its cost: a full
+export of every database each night is billed as data leaving Google Cloud, then
+stored again on the other side. Plakar keeps both to what changed, on one
+condition: the edge that runs the task sits in the Google Cloud region of the
+resource.</p>
+<div class="lp-pairs not-prose">
+
+<div class="lp-pair">
+  <p class="lp-pair-lead">Reading stays in the region.</p>
+  <div class="lp-pair-body prose max-w-none"><p>The edge lists and reads the bucket, or runs <code>mysqldump</code> against the Cloud SQL
+instance, from inside Google Cloud. An edge pool on the inventory, or on a
+single resource, keeps its tasks on edges in that region.</p>
+</div>
+</div>
+
+
+<div class="lp-pair">
+  <p class="lp-pair-lead">Unchanged chunks stay in Google Cloud.</p>
+  <div class="lp-pair-body prose max-w-none"><p>Objects and dumps are cut into content-defined chunks, and a chunk goes to the
+store only when the store lacks it. A dump in which only this week&rsquo;s orders
+changed sends the chunks holding those rows.</p>
+</div>
+</div>
+
+
+<div class="lp-pair">
+  <p class="lp-pair-lead">New chunks leave compressed and encrypted.</p>
+  <div class="lp-pair-body prose max-w-none"><p>Each new chunk is compressed with LZ4, then encrypted on the edge. SQL dumps and
+logs shrink before they cross the network, and the other provider stores only
+ciphertext.</p>
+</div>
+</div>
+
+
+<div class="lp-pair">
+  <p class="lp-pair-lead">Thirty restore points, one copy.</p>
+  <div class="lp-pair-body prose max-w-none"><p>Every snapshot restores in full, and the store keeps each chunk once. A month of
+nightly snapshots costs the first copy plus the changes, in the storage class
+you pick.</p>
+</div>
+</div>
+
+
+</div>
+
+
+<p class="lp-kicker" data-pagefind-ignore>IAM role</p>
+<h2 id="iam-permissions-for-google-cloud-discovery-and-secret-manager" class="group pr-8">IAM permissions for Google Cloud discovery and Secret Manager
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="iam-permissions-for-google-cloud-discovery-and-secret-manager"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<div class="lp-columns lp-columns--5-7">
+
+<div class="lp-column prose max-w-none"><p>The inventory reads the project and changes nothing in it. Give its service
+account a custom role with the permissions on the right.
+<code>compute.instances.list</code> lets it list the Compute Engine VMs of every zone.</p>
+<p>The secret provider needs <code>secretmanager.versions.access</code> on the secrets it
+reads, which the Secret Manager Secret Accessor role grants. Grant it on each
+secret rather than on the whole project.</p>
+<p>Backups use credentials of their own: <code>roles/cloudsql.client</code> and a MySQL user
+for <code>mysql+gcsql</code>, <code>storage.buckets.get</code>, <code>storage.objects.list</code> and
+<code>storage.objects.get</code> for a bucket.</p>
+</div>
+
+
+<div class="lp-column prose max-w-none"><figure class="lp-term not-prose" aria-label="Terminal: workstation">
+  <div class="lp-term-bar" aria-hidden="true">
+    <span class="lp-term-dot lp-term-dot--r"></span>
+    <span class="lp-term-dot lp-term-dot--y"></span>
+    <span class="lp-term-dot lp-term-dot--g"></span>
+    <span class="lp-term-title">workstation</span>
+  </div>
+  <pre class="lp-term-body"><code><span class="lp-term-comment"># Custom role for the Google Cloud inventory</span>
+<span class="lp-term-prompt">$</span> <span class="lp-term-cmd">gcloud iam roles create plakarInventory --project=acme-prod \</span>
+<span class="lp-term-cmd">    --title=&#34;Plakar inventory&#34; \</span>
+<span class="lp-term-cmd">    --permissions=cloudasset.assets.searchAllResources,cloudsql.instances.get,cloudsql.instances.list,storage.buckets.get,storage.buckets.list,compute.instances.list</span>
+<span class="lp-term-comment"># Read access to one secret for the Control Plane service account</span>
+<span class="lp-term-prompt">$</span> <span class="lp-term-cmd">gcloud secrets add-iam-policy-binding orders-backup-password \</span>
+<span class="lp-term-cmd">    --project=acme-prod --location=europe-west1 \</span>
+<span class="lp-term-cmd">    --member=serviceAccount:plakar@acme-prod.iam.gserviceaccount.com \</span>
+<span class="lp-term-cmd">    --role=roles/secretmanager.secretAccessor</span></code></pre>
+</figure>
+</div>
+
+
+</div>
+
+
+<p class="lp-kicker" data-pagefind-ignore>Control Plane</p>
+<h2 id="plakar-control-plane-for-google-cloud-projects" class="group pr-8">Plakar Control Plane for Google Cloud projects
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="plakar-control-plane-for-google-cloud-projects"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<p>The Google Cloud integration is part of Plakar Control Plane. A residency on the
+inventory keeps the backups of its resources in stores of the same residency,
+and an edge pool runs its tasks on edges inside the right network. The GCS and
+MySQL integrations it hands resources to are free and open source in the
+<code>plakar</code> CLI as well.</p>
+<p><a href="/solutions/control-plane/" >See how Plakar Control Plane works</a>, read the
+<a href="/docs/control-plane/inventories/managed/google-cloud/" >Google Cloud inventory documentation</a>,
+or <a href="/contact/" >contact us</a>.</p>
+
+<p class="lp-kicker" data-pagefind-ignore>FAQ</p>
+<h2 id="google-cloud-backup-faq" class="group pr-8">Google Cloud backup FAQ
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="google-cloud-backup-faq"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<div class="lp-columns lp-columns--1-1">
+
+<div class="lp-column prose max-w-none">
+<h3 id="which-google-cloud-resources-does-plakar-discover" class="group pr-8">Which Google Cloud resources does Plakar discover?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="which-google-cloud-resources-does-plakar-discover"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>Cloud Storage buckets, Cloud SQL instances and Compute Engine VMs, one GCP
+project per inventory. Cloud SQL instances are classified MySQL or PostgreSQL
+and come with their connection name and IP addresses. VMs come with their zone
+and their IPv4 and IPv6 addresses.</p>
+
+<h3 id="how-does-plakar-back-up-cloud-sql-for-mysql" class="group pr-8">How does Plakar back up Cloud SQL for MySQL?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-does-plakar-back-up-cloud-sql-for-mysql"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>With the MySQL integration and its <code>mysql+gcsql://</code> protocol. It connects by
+instance connection name through the Cloud SQL Go connector, runs <code>mysqldump</code>
+and stores the dump as an encrypted snapshot. No Auth Proxy runs next to it.</p>
+
+<h3 id="how-long-does-cloud-sql-keep-automated-backups" class="group pr-8">How long does Cloud SQL keep automated backups?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-long-does-cloud-sql-keep-automated-backups"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>7 automated backups by default on Enterprise edition and 15 on Enterprise Plus,
+set with <code>--retained-backups-count</code> between 1 and 365. They stay in the project
+of the instance. Plakar snapshots follow the retention of the policy that
+schedules them.</p>
+
+<h3 id="what-happens-to-cloud-sql-backups-when-the-instance-is-deleted" class="group pr-8">What happens to Cloud SQL backups when the instance is deleted?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="what-happens-to-cloud-sql-backups-when-the-instance-is-deleted"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>Standard backups are deleted with the instance unless retained backups
+(<code>--retain-backups-on-delete</code>) or a final backup (<code>--enable-final-backup</code>, kept
+30 days by default) were set. Retained automated backups then expire one per
+day. A Plakar snapshot follows its own retention, in its own store.</p>
+
+<h3 id="how-do-i-restore-a-cloud-sql-database-outside-google-cloud" class="group pr-8">How do I restore a Cloud SQL database outside Google Cloud?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-do-i-restore-a-cloud-sql-database-outside-google-cloud"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>Add a <code>mysql://</code> destination for the target server and restore the snapshot to
+it. The dump loads into any MySQL server, self-hosted or at another provider. A
+<code>mysql+gcsql://</code> destination loads it into a new Cloud SQL instance instead.</p>
+</div>
+
+
+<div class="lp-column prose max-w-none">
+<h3 id="how-does-plakar-back-up-a-cloud-storage-bucket" class="group pr-8">How does Plakar back up a Cloud Storage bucket?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-does-plakar-back-up-a-cloud-storage-bucket"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>With the Google Cloud Storage integration, which reads the current version of
+every object of a bucket, or of one prefix, into an encrypted snapshot. GCS soft
+delete keeps deleted objects 7 days by default, and a snapshot keeps them as
+long as its policy says.</p>
+
+<h3 id="how-does-plakar-cut-google-cloud-egress-for-backups-at-another-provider" class="group pr-8">How does Plakar cut Google Cloud egress for backups at another provider?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-does-plakar-cut-google-cloud-egress-for-backups-at-another-provider"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>It reads each resource from an edge in the resource&rsquo;s region and sends only the
+chunks the store does not hold, compressed with LZ4 and encrypted. After the
+first backup, data leaving Google Cloud follows what changed.</p>
+
+<h3 id="which-credentials-does-plakar-control-plane-use-for-google-cloud" class="group pr-8">Which credentials does Plakar Control Plane use for Google Cloud?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="which-credentials-does-plakar-control-plane-use-for-google-cloud"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>The service account attached to its Compute Engine instance, for both the
+inventory and Secret Manager. A Control Plane running elsewhere uses a service
+account JSON key, pasted in the inventory or provider settings.</p>
+
+<h3 id="how-does-plakar-read-a-secret-from-gcp-secret-manager" class="group pr-8">How does Plakar read a secret from GCP Secret Manager?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-does-plakar-read-a-secret-from-gcp-secret-manager"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>By path, <code>project_id#secret_name</code>. It reads the <code>latest</code> version, global or from
+the location set on the provider, and checks its CRC32C checksum. A rotated
+secret is picked up at the next task, with no app to edit.</p>
+
+<h3 id="how-do-i-cover-several-gcp-projects" class="group pr-8">How do I cover several GCP projects?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-do-i-cover-several-gcp-projects"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>Create one Google Cloud inventory per project ID. Each can use its own service
+account, edge pool and residency, and one Secret Manager provider reads secrets
+from any project its service account can access.</p>
+
+<h3 id="how-often-does-the-google-cloud-inventory-refresh" class="group pr-8">How often does the Google Cloud inventory refresh?
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="how-often-does-the-google-cloud-inventory-refresh"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<p>Every 15 minutes by default. The interval goes down to 30 seconds, and <strong>Sync
+now</strong> refreshes the inventory at any time.</p>
+</div>
+
+
+</div>
+
 
     </article>
   </div>
 </section>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.plakar.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://www.plakar.io/integrations/","name":"Integrations","position":2},{"@type":"ListItem","item":"https://www.plakar.io/integrations/gcp/","name":"Google Cloud (GCP)","position":3}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","applicationCategory":"UtilitiesApplication","description":"Connect a Google Cloud project to Plakar Control Plane and automatically discover the resources running in it, keeping an up-to-date inventory as Cloud Storage buckets and CloudSQL instances are created or removed.","name":"Plakar Google Cloud (GCP) integration","operatingSystem":"Linux, macOS, Windows, FreeBSD","publisher":{"@type":"Organization","name":"Plakar","url":"https://www.plakar.io/"},"url":"https://www.plakar.io/integrations/gcp/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.plakar.io/","name":"Home","position":1},{"@type":"ListItem","item":"https://www.plakar.io/integrations/","name":"Integrations","position":2},{"@type":"ListItem","item":"https://www.plakar.io/integrations/gcp/","name":"Google Cloud (GCP)","position":3}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","applicationCategory":"UtilitiesApplication","description":"Plakar Control Plane lists the Cloud SQL instances and buckets of a GCP project, backs them up to a store outside it and reads credentials from Secret Manager.","name":"Plakar Google Cloud (GCP) integration","operatingSystem":"Linux, macOS, Windows, FreeBSD","publisher":{"@type":"Organization","name":"Plakar","url":"https://www.plakar.io/"},"url":"https://www.plakar.io/integrations/gcp/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Cloud Storage buckets, Cloud SQL instances and Compute Engine VMs, one GCP project per inventory. Cloud SQL instances are classified MySQL or PostgreSQL and come with their connection name and IP addresses. VMs come with their zone and their IPv4 and IPv6 addresses."},"name":"Which Google Cloud resources does Plakar discover?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"With the MySQL integration and its mysql+gcsql:// protocol. It connects by instance connection name through the Cloud SQL Go connector, runs mysqldump and stores the dump as an encrypted snapshot. No Auth Proxy runs next to it."},"name":"How does Plakar back up Cloud SQL for MySQL?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"7 automated backups by default on Enterprise edition and 15 on Enterprise Plus, set with --retained-backups-count between 1 and 365. They stay in the project of the instance. Plakar snapshots follow the retention of the policy that schedules them."},"name":"How long does Cloud SQL keep automated backups?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Standard backups are deleted with the instance unless retained backups (--retain-backups-on-delete) or a final backup (--enable-final-backup, kept 30 days by default) were set. Retained automated backups then expire one per day. A Plakar snapshot follows its own retention, in its own store."},"name":"What happens to Cloud SQL backups when the instance is deleted?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Add a mysql:// destination for the target server and restore the snapshot to it. The dump loads into any MySQL server, self-hosted or at another provider. A mysql+gcsql:// destination loads it into a new Cloud SQL instance instead."},"name":"How do I restore a Cloud SQL database outside Google Cloud?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"With the Google Cloud Storage integration, which reads the current version of every object of a bucket, or of one prefix, into an encrypted snapshot. GCS soft delete keeps deleted objects 7 days by default, and a snapshot keeps them as long as its policy says."},"name":"How does Plakar back up a Cloud Storage bucket?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"It reads each resource from an edge in the resource’s region and sends only the chunks the store does not hold, compressed with LZ4 and encrypted. After the first backup, data leaving Google Cloud follows what changed."},"name":"How does Plakar cut Google Cloud egress for backups at another provider?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"The service account attached to its Compute Engine instance, for both the inventory and Secret Manager. A Control Plane running elsewhere uses a service account JSON key, pasted in the inventory or provider settings."},"name":"Which credentials does Plakar Control Plane use for Google Cloud?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"By path, project_id#secret_name. It reads the latest version, global or from the location set on the provider, and checks its CRC32C checksum. A rotated secret is picked up at the next task, with no app to edit."},"name":"How does Plakar read a secret from GCP Secret Manager?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Create one Google Cloud inventory per project ID. Each can use its own service account, edge pool and residency, and one Secret Manager provider reads secrets from any project its service account can access."},"name":"How do I cover several GCP projects?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Every 15 minutes by default. The interval goes down to 30 seconds, and Sync now refreshes the inventory at any time."},"name":"How often does the Google Cloud inventory refresh?"}]}</script>
 
 
 
@@ -2456,8 +3252,47 @@ and restores through their respective integrations.</p>
 
 
 
+  
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+    
+  
+
+  
+  
+  
+  
+    
+  
 
 
+
+  
+    
+      
+    
+      
+        
+      
+    
+      
+    
+      
+        
+      
+    
+      
+        
+      
+    
   
 
   
@@ -2473,15 +3308,9 @@ and restores through their respective integrations.</p>
       
     
       
-        
-      
     
       
-        
-      
     
-      
-        
       
     
       
@@ -2525,24 +3354,24 @@ and restores through their respective integrations.</p>
 
 
 <a
-  href="/integrations/openshift/"
-  data-categories="source,destination,inventory"
+  href="/integrations/gcs/"
+  data-categories="source,destination,storage"
   data-editions="community,control-plane"
   data-author="official"
-  data-name="openshift"
-  data-date="1792972800"
-  data-search="openshift openshift"
+  data-name="google cloud storage"
+  data-date="1781740800"
+  data-search="google cloud storage gcs"
   class="group/card relative flex flex-col gap-3 p-5 rounded-2xl border border-ui-neutral-200 hover:border-ui-primary-300 bg-ui-neutral-50 shadow-sm hover:shadow-none outline-4 outline-transparent hover:outline-ui-primary-400/20 transition-all duration-300"
 >
   <div class="flex items-start gap-3.5">
     <div class="logo-tile h-13 min-w-13 max-w-28 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
       
         <img
-      src="/img/integrations/openshift_hu_977550e098c51132.webp"
-      srcset="/img/integrations/openshift_hu_977550e098c51132.webp 64w, /img/integrations/openshift_hu_ae947cd3b3fb9641.webp 128w, /img/integrations/openshift_hu_9be3d17129264148.webp 256w" sizes="auto"
+      src="/img/integrations/gcs_hu_1d223efcf619912b.webp"
+      srcset="/img/integrations/gcs_hu_1d223efcf619912b.webp 64w, /img/integrations/gcs_hu_3d6cc54319f908e.webp 128w, /img/integrations/gcs_hu_3dc9e307e6847b8d.webp 256w" sizes="auto"
       width="64"
       height="64"
-      alt="OpenShift"
+      alt="Google Cloud Storage"
       class="h-full w-auto max-w-full object-contain"
       loading="lazy"
       decoding="async"
@@ -2558,7 +3387,7 @@ and restores through their respective integrations.</p>
   <div class="flex flex-col mt-3">
     <div class="flex items-center gap-2 flex-wrap">
       <h3 class="text-lg lg:text-xl font-semibold text-ui-neutral-900 group-hover/card:text-ui-primary-500 transition-colors">
-        OpenShift
+        Google Cloud Storage
       </h3>
       
     </div>
@@ -2570,7 +3399,7 @@ and restores through their respective integrations.</p>
         
            / Destination
         
-           / Inventory
+           / Storage
         
       </div>
     
@@ -2578,7 +3407,7 @@ and restores through their respective integrations.</p>
 
   
   
-    <p class="text-sm text-ui-neutral-500 line-clamp-3 mt-1">Manage OpenShift from Plakar Control Plane end to end. Discover namespaces, persistent volumes and OpenShift Virtualization virtual machines, and protect manifests, volume data and virtual machines with encrypted, deduplicated backups and restores.
+    <p class="text-sm text-ui-neutral-500 line-clamp-3 mt-1">Protect your Google Cloud Storage buckets against accidental deletion, ransomware, and misconfiguration. Plakar provides immutable, encrypted snapshots for GCS, restorable across any provider or environment.
 </p>
   
 
@@ -2624,24 +3453,24 @@ and restores through their respective integrations.</p>
 
 
 <a
-  href="/integrations/openstack/"
-  data-categories="source,destination,inventory"
+  href="/integrations/mysql/"
+  data-categories="source,destination"
   data-editions="community,control-plane"
   data-author="official"
-  data-name="openstack"
-  data-date="1792540800"
-  data-search="openstack openstack"
+  data-name="mysql / mariadb"
+  data-date="1775088000"
+  data-search="mysql / mariadb mysql"
   class="group/card relative flex flex-col gap-3 p-5 rounded-2xl border border-ui-neutral-200 hover:border-ui-primary-300 bg-ui-neutral-50 shadow-sm hover:shadow-none outline-4 outline-transparent hover:outline-ui-primary-400/20 transition-all duration-300"
 >
   <div class="flex items-start gap-3.5">
     <div class="logo-tile h-13 min-w-13 max-w-28 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
       
         <img
-      src="/img/integrations/openstack_hu_be1ffcda9f151f99.webp"
-      srcset="/img/integrations/openstack_hu_be1ffcda9f151f99.webp 64w, /img/integrations/openstack_hu_c1ddd2649344b35a.webp 128w, /img/integrations/openstack_hu_694f28e17e364160.webp 256w" sizes="auto"
+      src="/img/integrations/mysql_hu_6a47db47197a1717.webp"
+      srcset="/img/integrations/mysql_hu_6a47db47197a1717.webp 64w, /img/integrations/mysql_hu_226eb68f9f8d298.webp 128w, /img/integrations/mysql_hu_707a9aa31193f967.webp 240w" sizes="auto"
       width="64"
       height="64"
-      alt="OpenStack"
+      alt="MySQL / MariaDB"
       class="h-full w-auto max-w-full object-contain"
       loading="lazy"
       decoding="async"
@@ -2657,7 +3486,7 @@ and restores through their respective integrations.</p>
   <div class="flex flex-col mt-3">
     <div class="flex items-center gap-2 flex-wrap">
       <h3 class="text-lg lg:text-xl font-semibold text-ui-neutral-900 group-hover/card:text-ui-primary-500 transition-colors">
-        OpenStack
+        MySQL / MariaDB
       </h3>
       
     </div>
@@ -2669,116 +3498,13 @@ and restores through their respective integrations.</p>
         
            / Destination
         
-           / Inventory
-        
       </div>
     
   </div>
 
   
   
-    <p class="text-sm text-ui-neutral-500 line-clamp-3 mt-1">Manage OpenStack from Plakar Control Plane end to end. Discover Nova servers, Cinder volumes and the other resources of a project automatically, and protect servers and volumes with encrypted, deduplicated backups and restores.
-</p>
-  
-
-  
-  <div class="mt-auto pt-3 border-t border-ui-neutral-200 flex items-center gap-4">
-    <div class="flex flex-col gap-0.5 min-w-0">
-      <span class="text-xxs font-semibold uppercase tracking-wide text-ui-neutral-400">Platform</span>
-      <span class="text-xs font-semibold flex items-center gap-1.5 flex-wrap">
-        <span class="text-ui-green-600">Community</span>
-        <span class="text-ui-neutral-300">·</span>
-        <span class="text-ui-primary-600">Control Plane</span>
-      </span>
-    </div>
-    <div class="flex flex-col gap-0.5 min-w-0 pl-4 border-l border-ui-neutral-200">
-      <span class="text-xxs font-semibold uppercase tracking-wide text-ui-neutral-400">Author</span>
-      <span class="text-xs font-semibold text-ui-neutral-900 flex items-center gap-1.5 flex-wrap">
-        
-          <img class="w-4 h-4 shrink-0" src="/img/logos/plakar-logo-icon.svg" alt="">
-          <span>Plakar</span>
-        
-      </span>
-    </div>
-    <div class="ml-auto shrink-0 text-ui-neutral-300 group-hover/card:text-ui-primary-500 group-hover/card:translate-x-0.5 transition-all">
-      <div class="w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg>
-</span></div>
-    </div>
-  </div>
-</a>
-
-      
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-<a
-  href="/integrations/scaleway/"
-  data-categories="source,destination,secrets-manager,inventory"
-  data-editions="community,control-plane"
-  data-author="official"
-  data-name="scaleway"
-  data-date="1787702400"
-  data-search="scaleway scaleway"
-  class="group/card relative flex flex-col gap-3 p-5 rounded-2xl border border-ui-neutral-200 hover:border-ui-primary-300 bg-ui-neutral-50 shadow-sm hover:shadow-none outline-4 outline-transparent hover:outline-ui-primary-400/20 transition-all duration-300"
->
-  <div class="flex items-start gap-3.5">
-    <div class="logo-tile h-13 min-w-13 max-w-28 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
-      
-        <img
-      src="/img/integrations/scaleway_hu_60b49566e3caca97.webp"
-      srcset="/img/integrations/scaleway_hu_60b49566e3caca97.webp 64w, /img/integrations/scaleway_hu_2e42222a3beca5e9.webp 128w, /img/integrations/scaleway_hu_667b3d19c462bd35.webp 256w" sizes="auto"
-      width="64"
-      height="64"
-      alt="Scaleway"
-      class="h-full w-auto max-w-full object-contain"
-      loading="lazy"
-      decoding="async"
-      >
-      
-    </div>
-    <span class="ml-auto"><span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase px-2.5 py-1 rounded-full shrink-0 text-ui-green-800 bg-ui-green-50">
-    <span class="w-1.5 h-1.5 rounded-full bg-current shrink-0"></span>stable
-  </span></span>
-  </div>
-
-  
-  <div class="flex flex-col mt-3">
-    <div class="flex items-center gap-2 flex-wrap">
-      <h3 class="text-lg lg:text-xl font-semibold text-ui-neutral-900 group-hover/card:text-ui-primary-500 transition-colors">
-        Scaleway
-      </h3>
-      
-    </div>
-
-    
-      <div class="text-xs text-ui-primary-500 font-semibold mt-4">
-        
-          Source
-        
-           / Destination
-        
-           / Secrets Manager
-        
-           / Inventory
-        
-      </div>
-    
-  </div>
-
-  
-  
-    <p class="text-sm text-ui-neutral-500 line-clamp-3 mt-1">Free, agentless Scaleway backup of Instances, Block Storage volumes and Secret Manager secrets, encrypted and restored as new resources in any zone or project.
+    <p class="text-sm text-ui-neutral-500 line-clamp-3 mt-1">Free, open-source MySQL and MariaDB backup: mysqldump or mariadb-dump into encrypted snapshots. Restore a dropped table through a side database.
 </p>
   
 
@@ -2886,6 +3612,107 @@ and restores through their respective integrations.</p>
       <span class="text-xs font-semibold flex items-center gap-1.5 flex-wrap">
         
         
+        <span class="text-ui-primary-600">Control Plane</span>
+      </span>
+    </div>
+    <div class="flex flex-col gap-0.5 min-w-0 pl-4 border-l border-ui-neutral-200">
+      <span class="text-xxs font-semibold uppercase tracking-wide text-ui-neutral-400">Author</span>
+      <span class="text-xs font-semibold text-ui-neutral-900 flex items-center gap-1.5 flex-wrap">
+        
+          <img class="w-4 h-4 shrink-0" src="/img/logos/plakar-logo-icon.svg" alt="">
+          <span>Plakar</span>
+        
+      </span>
+    </div>
+    <div class="ml-auto shrink-0 text-ui-neutral-300 group-hover/card:text-ui-primary-500 group-hover/card:translate-x-0.5 transition-all">
+      <div class="w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg>
+</span></div>
+    </div>
+  </div>
+</a>
+
+      
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a
+  href="/integrations/scaleway/"
+  data-categories="source,destination,secrets-manager,inventory"
+  data-editions="community,control-plane"
+  data-author="official"
+  data-name="scaleway"
+  data-date="1787702400"
+  data-search="scaleway scaleway"
+  class="group/card relative flex flex-col gap-3 p-5 rounded-2xl border border-ui-neutral-200 hover:border-ui-primary-300 bg-ui-neutral-50 shadow-sm hover:shadow-none outline-4 outline-transparent hover:outline-ui-primary-400/20 transition-all duration-300"
+>
+  <div class="flex items-start gap-3.5">
+    <div class="logo-tile h-13 min-w-13 max-w-28 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
+      
+        <img
+      src="/img/integrations/scaleway_hu_60b49566e3caca97.webp"
+      srcset="/img/integrations/scaleway_hu_60b49566e3caca97.webp 64w, /img/integrations/scaleway_hu_2e42222a3beca5e9.webp 128w, /img/integrations/scaleway_hu_667b3d19c462bd35.webp 256w" sizes="auto"
+      width="64"
+      height="64"
+      alt="Scaleway"
+      class="h-full w-auto max-w-full object-contain"
+      loading="lazy"
+      decoding="async"
+      >
+      
+    </div>
+    <span class="ml-auto"><span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase px-2.5 py-1 rounded-full shrink-0 text-ui-green-800 bg-ui-green-50">
+    <span class="w-1.5 h-1.5 rounded-full bg-current shrink-0"></span>stable
+  </span></span>
+  </div>
+
+  
+  <div class="flex flex-col mt-3">
+    <div class="flex items-center gap-2 flex-wrap">
+      <h3 class="text-lg lg:text-xl font-semibold text-ui-neutral-900 group-hover/card:text-ui-primary-500 transition-colors">
+        Scaleway
+      </h3>
+      
+    </div>
+
+    
+      <div class="text-xs text-ui-primary-500 font-semibold mt-4">
+        
+          Source
+        
+           / Destination
+        
+           / Secrets Manager
+        
+           / Inventory
+        
+      </div>
+    
+  </div>
+
+  
+  
+    <p class="text-sm text-ui-neutral-500 line-clamp-3 mt-1">Free, agentless Scaleway backup of Instances, Block Storage volumes and Secret Manager secrets, encrypted and restored as new resources in any zone or project.
+</p>
+  
+
+  
+  <div class="mt-auto pt-3 border-t border-ui-neutral-200 flex items-center gap-4">
+    <div class="flex flex-col gap-0.5 min-w-0">
+      <span class="text-xxs font-semibold uppercase tracking-wide text-ui-neutral-400">Platform</span>
+      <span class="text-xs font-semibold flex items-center gap-1.5 flex-wrap">
+        <span class="text-ui-green-600">Community</span>
+        <span class="text-ui-neutral-300">·</span>
         <span class="text-ui-primary-600">Control Plane</span>
       </span>
     </div>
