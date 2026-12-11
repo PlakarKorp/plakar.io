@@ -33,9 +33,9 @@ Platform Engineer.
 
 ## The problem
 
-Alan runs on AWS and manages all of it as code. Its main PostgreSQL database
-holds member health data: about 20 TB on disk, a single database with a few very
-large tables.
+Alan runs on AWS, in a setup that is already HDS-compliant, and manages all of
+it as code. Its main PostgreSQL database holds member health data: about 20 TB
+on disk, a single database with a few very large tables.
 
 For Alan this was not a political question. It was an operational one: never
 lose the ability to operate, change or leave. If member data only exists inside
@@ -43,8 +43,9 @@ one cloud, Alan's ability to run depends on a supplier it doesn't control. An
 outage, a pricing change or a contract dispute would land directly on operations
 and costs.
 
-So Alan wanted a second copy that did not depend on AWS, hosted in France under
-health-data (HDS) rules, and always fresh enough to restore from at any time.
+So Alan wanted a second copy that did not depend on AWS, held to the same HDS
+standard as its AWS production, hosted in France, and always fresh enough to
+restore from at any time.
 
 Before Plakar, Alan relied on AWS's own backups. They work, but they live in the
 same cloud as production. Getting a copy out with standard tools is costly at
