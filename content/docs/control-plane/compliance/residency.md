@@ -1,7 +1,7 @@
 ---
 title: "Data Residency"
 date: "2026-09-09T00:00:00Z"
-weight: 2
+weight: 3
 summary:
   "Constrain where backup data is allowed to live in Plakar Control Plane."
 ---

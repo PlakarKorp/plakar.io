@@ -1,7 +1,7 @@
 ---
 title: "Legal Hold"
 date: "2026-09-09T00:00:00Z"
-weight: 3
+weight: 4
 summary:
   "Protect a restore point from deletion, or a resource from being used, while a
   hold is in place."

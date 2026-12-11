@@ -44,8 +44,8 @@ the [permissions](../../access-control/permissions) you hold there.
 ## Creating a policy
 
 A policy is created in two steps, its rules and then its scope. It needs a name,
-at least one retention tier with a store, an environment and at least one data
-class. Everything can then be changed later.
+a time zone, at least one retention tier with a store, an environment and at
+least one data class. Everything can then be changed later.
 
 ### Rules
 
@@ -68,6 +68,9 @@ Any combination of tiers can be enabled. For each tier, you configure:
   [Start time and window](#start-time-and-window).
 - **Stored on:** the [store](../../apps/stores) the backups of the tier are
   written to. Each tier can use a different store.
+
+The form previews the restore points each tier keeps, and how far back they
+reach.
 
 ![](../images/creating-a-policy.png)
 
@@ -118,7 +121,10 @@ A matched source is only scheduled when it and its store share the same
 
 Scopes can overlap, for example a general policy for all production sources and
 a stricter one for production databases. A source app matched by several
-policies follows the one with the lowest RPO.
+policies is backed up for each of them. On each store, the most frequent backup
+runs, and a less frequent one is added only when its start window would not
+otherwise be met. One prune keeps the restore points every policy needs, and
+each store gets one check.
 
 ![](../images/scoping-a-policy.png)
 
@@ -129,6 +135,14 @@ data loss window, based on the most frequent backup. The lookback is how far
 back data can be restored, based on the longest retention. The summary also
 shows the approximate number of restore points kept and how many resources the
 scope covers.
+
+## Status
+
+A policy is **Draft** until it has a data class and a tier with a store, then
+**Active**. How well a policy keeps its plan is measured by its
+[adherence rate](./sla-adherence#adherence-rate).
+
+![](../images/all-sla-policies.png)
 
 ## Scheduling
 

@@ -1,7 +1,7 @@
 ---
 title: "Audit Log"
 date: "2026-10-20T00:00:00Z"
-weight: 4
+weight: 5
 summary:
   "The record of administrative and configuration activity in an organization."
 ---
