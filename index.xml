@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Fri, 11 Dec 2026 17:29:15 +0300</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 17:35:29 +0300</lastBuildDate><atom:link href="https://www.plakar.io/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Microsoft Entra ID</title>
@@ -4727,6 +4727,16 @@
       <guid>https://www.plakar.io/posts/2026-12-07/the-physics-of-data/</guid>
       <description>The slides from Julien Mangeard&amp;rsquo;s Tech.Rocks Summit talk, with a short summary of each: eight laws of data physics, three traps, and two things to do on Monday morning.</description>
       <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://www.plakar.io/posts/2026-12-07/the-physics-of-data/featured.png" />
+    </item>
+    
+    <item>
+      <title>VMware v1.1.4</title>
+      <link></link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds the hotadd transport and makes auto the default, runs virt-v2v on the edge itself, keeps disk provisioning on spawn, and fixes restores that could damage the source virtual machine.</description>
+      
     </item>
     
     <item>

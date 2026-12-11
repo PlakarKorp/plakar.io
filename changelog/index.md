@@ -34,6 +34,11 @@
 - [Ansible Collection v0.9.1](index.md): First release of the plakarkorp.plakar collection.
 
 
+## [VMware](https://www.plakar.io/changelog/vmware/index.md)
+
+- [VMware v1.1.4](index.md): Adds the hotadd transport and makes auto the default, runs virt-v2v on the edge itself, keeps disk provisioning on spawn, and fixes restores that could damage the source virtual machine.
+
+
 ## [Notion](https://www.plakar.io/changelog/notion/index.md)
 
 - [Notion v1.1.0](index.md): Rewrites the integration on Notion API version 2026-03-11, with files, comments and views, and restores as copies under a page.

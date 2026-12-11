@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>VMware on Plakar | The Open Standard for Backup and Restore</title>
+    <link>https://www.plakar.io/changelog/vmware/</link>
+    <description>Recent content in VMware on Plakar | The Open Standard for Backup and Restore</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <copyright>© 2026 PlakarKorp</copyright>
+    <lastBuildDate>Fri, 11 Dec 2026 17:35:29 +0300</lastBuildDate><atom:link href="https://www.plakar.io/changelog/vmware/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>VMware v1.1.4</title>
+      <link></link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid></guid>
+      <description>Adds the hotadd transport and makes auto the default, runs virt-v2v on the edge itself, keeps disk provisioning on spawn, and fixes restores that could damage the source virtual machine.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

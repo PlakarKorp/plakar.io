@@ -178,6 +178,7 @@
 - [Plakar Operator](https://www.plakar.io/changelog/plakar-operator/index.md)
 - [Terraform Provider](https://www.plakar.io/changelog/terraform-provider/index.md)
 - [Ansible Collection](https://www.plakar.io/changelog/ansible-collection/index.md)
+- [VMware](https://www.plakar.io/changelog/vmware/index.md)
 - [Notion](https://www.plakar.io/changelog/notion/index.md)
 - [HashiCorp Vault](https://www.plakar.io/changelog/vault/index.md)
 - [NFS](https://www.plakar.io/changelog/nfs/index.md)
