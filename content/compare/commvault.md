@@ -425,10 +425,11 @@ sections:
       are mature."
     plakar_text:
       "Control Plane verifies snapshots with scheduled check tasks but does not
-      boot them in a clean room. There is no anomaly detection, no SAML single
-      sign-on and no ISO or SOC certification yet. Hyper-V, Nutanix, Oracle, SAP
-      and tape are not covered, and Microsoft 365 is coming soon. If those are
-      must-haves, Commvault is the safer choice today."
+      boot them in a clean room. There is no anomaly detection and no SAML
+      single sign-on. Plakar SAS is ISO 27001 certified, but SOC 2 is still in
+      progress. Hyper-V, Nutanix, Oracle, SAP and tape are not covered, and
+      Microsoft 365 is coming soon. If those are must-haves, Commvault is the
+      safer choice today."
 choose_competitor:
   - "You need one console for a very wide estate: Hyper-V, Nutanix, Oracle, SAP
     HANA, Db2, Snowflake and tape."

@@ -418,10 +418,10 @@ sections:
     plakar_text:
       "Control Plane verifies snapshots with scheduled check tasks but does not
       boot them. It syncs snapshots between stores but does not replicate
-      running VMs. There is no anomaly detection, no SAML single sign-on and no
-      ISO or SOC certification yet. Hyper-V, Nutanix, Oracle and SAP are not
-      covered, and Microsoft 365 is coming soon. If those are must-haves, Veeam
-      is the safer choice today."
+      running VMs. There is no anomaly detection and no SAML single sign-on.
+      Plakar SAS is ISO 27001 certified, but SOC 2 is still in progress.
+      Hyper-V, Nutanix, Oracle and SAP are not covered, and Microsoft 365 is
+      coming soon. If those are must-haves, Veeam is the safer choice today."
 choose_competitor:
   - "Your estate is mostly VMware, Hyper-V or Nutanix AHV and you need
     any-to-any instant recovery across them."

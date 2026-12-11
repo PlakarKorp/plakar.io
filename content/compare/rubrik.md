@@ -196,10 +196,11 @@ table:
       - capability: "Compliance certifications"
         plakar:
           {
-            status: "no",
+            status: "partial",
             note:
-              "No ISO or SOC certification published. The engine's cryptography
-              was independently audited in 2025.",
+              "Plakar SAS has been ISO/IEC 27001:2022 certified since October
+              2026. SOC 2 in progress. The engine's cryptography was
+              independently audited in 2025.",
           }
         competitor:
           {
@@ -455,10 +456,11 @@ sections:
       Microsoft 365 and Salesforce, Rubrik has coverage Plakar does not."
     plakar_text:
       "Control Plane verifies snapshots with scheduled check tasks but does not
-      run recovery drills. There is no anomaly detection, no SAML single sign-on
-      and no published ISO or SOC certification yet. Deduplication is per store.
-      Hyper-V, Nutanix, Oracle, SAP, Db2 and SaaS applications are not covered.
-      If those are must-haves, Rubrik is the safer choice today."
+      run recovery drills. There is no anomaly detection and no SAML single
+      sign-on. Plakar SAS is ISO 27001 certified, but SOC 2 is still in
+      progress. Deduplication is per store. Hyper-V, Nutanix, Oracle, SAP, Db2
+      and SaaS applications are not covered. If those are must-haves, Rubrik is
+      the safer choice today."
 choose_competitor:
   - "You need anomaly detection and threat hunting inside the backup pipeline,
     not bolted on."

@@ -424,10 +424,10 @@ sections:
       Kubernetes operator with OpenShift Virtualization (KubeVirt) VMs."
     plakar_text:
       "Control Plane deduplicates within a store, not across stores. There is no
-      anomaly detection, no clean room, no SAML single sign-on and no ISO or SOC
-      certification yet. Oracle, SAP HANA, Hyper-V, Nutanix AHV and tape are not
-      covered, and Microsoft 365 is coming soon. If those are must-haves,
-      Cohesity is the safer choice today."
+      anomaly detection, no clean room and no SAML single sign-on. Plakar SAS is
+      ISO 27001 certified, but SOC 2 is still in progress. Oracle, SAP HANA,
+      Hyper-V, Nutanix AHV and tape are not covered, and Microsoft 365 is coming
+      soon. If those are must-haves, Cohesity is the safer choice today."
 choose_competitor:
   - "You run a large mixed estate with Microsoft 365, Google Workspace, Oracle
     or SAP HANA and want one vendor for all of it."
