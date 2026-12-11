@@ -2,7 +2,8 @@
 title: "Storing backups in an OCI registry"
 summary:
   "After a podcast discussion, we implemented an OCI registry storage backend.
-  This article discusses the concept and showcases our proof of concept."
+  This article discusses the concept and showcases our proof of concept. Updated
+  in December 2026: the integration is now stable."
 slug: "storing-backups-in-an-oci-registry"
 date: 2026-02-07T20:00:00+0100
 authors:
@@ -19,8 +20,9 @@ category: "technology"
 > After a podcast suggestion, we built an **OCI registry storage backend for
 > Plakar**... and it took ~30 minutes. OCI registries (the tech behind Docker
 > Hub) are content-addressed, immutable artifact stores, which map surprisingly
-> well to Plakar’s packfile model. It’s now available in beta
-> (`plakar pkg add oci`), fully working and testable.
+> well to Plakar’s packfile model. Update, December 2026: it is now stable in
+> Plakar Community (`plakar pkg add oci`), with registry authentication.
+> [See what changed](#ten-months-later-the-half-hour-hack-is-stable).
 
 Three weeks ago, Julien and I were invited by
 [Bret Fisher](https://www.youtube.com/@BretFisher) on his podcast,
@@ -118,47 +120,26 @@ manifests being used to locate the blob by MAC.
 
 ### Installing the OCI registry integration
 
-At the time of this writing, the OCI registry integration has been
-[committed to a public repository](https://github.com/PlakarKorp/integration-oci)
-and is **only available for plakar v1.1.0-beta**.
-
-To test it, you first need to install our latest beta of plakar:
-
-```sh
-$ go install github.com/PlakarKorp/plakar@v1.1.0-beta.4
-```
-
-You can their either use our prebuilt package by authenticating to our platform:
+The integration is open source, in
+[PlakarKorp/integrations](https://github.com/PlakarKorp/integrations/tree/main/oci),
+and stable since v1.1.0. [Download Plakar](https://plakar.io/download/), then
+install the pre-built package, which needs a free Plakar account:
 
 ```sh
 $ plakar login
-[...]
 $ plakar pkg add oci
 ```
 
-Or build the integration yourself...
-
-```sh
-$ plakar pkg build oci
-/usr/bin/make -C /var/folders/9x/9k0f6mc10sbd0_kfx63__fvc0000gn/T/build-oci-v1.1.0-beta.4-510526837
-48317f2d: OK ✓ /
-48317f2d: OK ✓ /manifest.yaml
-48317f2d: OK ✓ /ociStorage
-Plugin created successfully: oci_v1.1.0-beta.4_darwin_arm64.ptar
-```
-
-... and install the resulting ptar:
-
-```sh
-$ plakar pkg add ./oci_v1.1.0-beta.4_darwin_arm64.ptar
-```
+Or build it yourself with `plakar pkg build oci`, then install the `.ptar` it
+produces with `plakar pkg add -allow-unsigned`.
 
 That's it, you're good to go !
 
 ### Launching a registry container
 
 The easiest way to test is to simply start a docker container for the OCI
-registry.
+registry. Plakar removes its locks, and maintenance removes unused packfiles, so
+the registry must allow deletes.
 
 This can be done with this simple command, which will run the container and bind
 the registry to port 5000 on localhost:
@@ -166,6 +147,7 @@ the registry to port 5000 on localhost:
 ```sh
 $ docker run -d --name oci-registry \
   -p 5000:5000 \
+  -e REGISTRY_STORAGE_DELETE_ENABLED=true \
   -v $(pwd)/registry-data:/var/lib/registry \
   registry:2
 b61a4bc5df40307b6301d30f692cd276db64acd8448258ba49f2a4c6c760cb8c
@@ -181,29 +163,31 @@ generated with `openssl rand -hex 32`:
 $ export PLAKAR_PASSPHRASE=6292d531ecede679b5e4afbbe9ce994a78c9c7986c742e97232f2730b8bfb5df
 ```
 
-Once this is done, I can create the store:
+Once this is done, I can declare the store, with `insecure=true` because this
+local registry serves plain HTTP, and create it:
 
 ```sh
-$ plakar at oci://localhost:5000/helloworld create
+$ plakar store add helloworld oci://localhost:5000/helloworld insecure=true
+$ plakar at "@helloworld" create
 ```
 
 Then backup my current directory:
 
 ```sh
-$ plakar -silent at oci://localhost:5000/helloworld backup
+$ plakar -silent at "@helloworld" backup
 ```
 
 The snapshot is now in store and can be inspected as usual:
 
 ```sh
-$ plakar at oci://localhost:5000/helloworld ls
+$ plakar at "@helloworld" ls
 2026-01-16T22:22:25Z   d61ae1c6   216 MiB        1s /Users/gilles/Wip/github.com/PlakarKorp/plakar
 ```
 
 Including its content:
 
 ```sh
-$ ./plakar at oci://localhost:5134/helloworld cat d61:LICENSE
+$ plakar at "@helloworld" cat d61:LICENSE
 Copyright (c) 2021 Gilles Chehade <gilles@poolp.org>
 
 Permission to use, copy, modify, and distribute this software for any
@@ -222,18 +206,51 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 Everything is browsable as with any other storage through our UI:
 
 ```sh
-$ plakar at oci://localhost:5000/helloworld ui
+$ plakar at "@helloworld" ui
 ```
 
 ![](oci-registry.png)
 
-## Limitations
+## Ten months later: the half-hour hack is stable
 
-This is the first iteration of the integration. It is not production-ready and
-currently lacks some important features, such as authentication.
+_Update, December 17, 2026._
 
-The goal was to build a functional proof of concept first, it will now need
-polishing and hardening before real-world use.
+The proof of concept above had no authentication and was not meant for
+production. In November, we moved the connector to our integration SDK and
+finished the job. Quentin closed the security issues, ran QA and tagged v1.1.0
+stable on December 3. It ships in Plakar Community (OSS), next to the
+[S3](https://plakar.io/integrations/s3/),
+[SFTP](https://plakar.io/integrations/sftp/),
+[MinIO](https://plakar.io/integrations/minio/),
+[Azure Blob Storage](https://plakar.io/integrations/azblob/) and
+[Google Cloud Storage](https://plakar.io/integrations/gcs/) stores.
+
+What changed since February:
+
+- It authenticates, with a username and password (or an access token), a static
+  bearer token, or the registry's token service.
+- Credentials only go to the registry host and its token service. Downloads
+  follow redirects to a CDN or object store without them, and uploads stay on
+  the registry host unless you allow otherwise.
+- Every object of the store (configuration, packfiles, states, locks) is its own
+  tagged manifest with one layer, so deleting one never takes another with it.
+  Tag listings follow pagination.
+- Stores are encrypted by default (AES-256-GCM-SIV). Plakar chunks, deduplicates
+  and encrypts before anything leaves your machine, so the registry holds data
+  it cannot read.
+
+![Plakar chunks, deduplicates and encrypts data on your machine, then pushes each object of the store to an OCI registry over HTTPS as a tagged manifest with one layer. A restore fetches the manifest, then reads the layer with range requests.](oci-architecture.png)
+
+One requirement: the registry must allow deletes. A deleted manifest keeps its
+blob until the registry's garbage collection runs.
+
+CI tests every change against the reference `registry` image. Running Harbor,
+zot or ECR? Tell us how it goes on [Discord](https://discord.gg/uuegtnF2Q5). The
+[integration page](https://plakar.io/integrations/oci/) has the short version,
+the [OCI docs](https://plakar.io/docs/community/main/integrations/oci/) have
+every option, and the
+[Kloset post](https://plakar.io/posts/2025-04-29/kloset-the-immutable-data-store/)
+explains the storage layer that made a half-hour prototype possible.
 
 ## Conclusion
 
