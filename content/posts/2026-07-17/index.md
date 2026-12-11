@@ -186,9 +186,11 @@ passwords set, so you would set those yourself after restoring with Plakar.
 
 Now, let's get started with the process of backing up via Plakar:
 
-1. Install the Plakar's Postgres integration:
+1. Log in, which prebuilt integrations require, then install Plakar's Postgres
+   integration:
 
 ```
+plakar login
 plakar pkg add postgresql
 ```
 
