@@ -60,6 +60,7 @@
 
 ## [Oracle Database](https://www.plakar.io/changelog/oracle/index.md)
 
+- [Oracle Database v1.1.3](index.md): Makes the restore mode required.
 - [Oracle Database v1.1.2](index.md): Adds staging on an NFS share, restore modes to recover to the last commit or clone a database, and clearer RMAN errors.
 - [Oracle Database v1.1.1](index.md): Builds on integration SDK v1.1.5, and stops restores from looking for backup pieces at the paths they were staged in during the backup.
 
