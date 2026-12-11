@@ -1,7 +1,7 @@
 ---
 title: "Safe Mode"
 date: "2026-11-16T00:00:00Z"
-weight: 6
+weight: 7
 summary:
   "Put Plakar Control Plane on hold, stopping all tasks and limiting access to
   the instance administrators."
