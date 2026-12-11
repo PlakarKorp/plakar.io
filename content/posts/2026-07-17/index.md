@@ -152,13 +152,14 @@ history for, and say roughly 2 GB of it changes on any given day. Now, since
 pg\_dump does not write the data of the indexes itself and skips the dead rows,
 let us assume that the dump comes out to about 30 GB for our 100 GB database.
 
-Assuming that you use LZ4 yourself (the decompression algorithm Plakar uses)
-with the cron script to keep full copies, every run writes all 15 GB and sixty
-of them come to about 900 GB sitting in your bucket, with each additional day of
-retention costing you another 15 GB. Native deduplication with Plakar would
-write the first backup at 15 GB, but then only store the chunks that actually
-changed on the following days. With 2 GB of daily churn that comes to a few
-hundred megabytes a day, so sixty days of history lands you near 35 GB in total.
+Assuming that you use LZ4 yourself (the compression algorithm Plakar uses) with
+the cron script to keep full copies, every run writes the whole compressed dump,
+about 15 GB, and sixty of them come to about 900 GB sitting in your bucket, with
+each additional day of retention costing you another 15 GB. Native deduplication
+with Plakar would write the first backup at 15 GB, but then only store the
+chunks that actually changed on the following days. With 2 GB of daily churn
+that comes to a few hundred megabytes a day, so sixty days of history lands you
+near 35 GB in total.
 
 At S3's standard rate of about
 $0.023 per GB per month, that is the difference
@@ -179,15 +180,17 @@ pg_dump --version
 Also, on Supabase, Neon, Xata, and Prisma Postgres you usually do not get a true
 superuser. Backing up an entire cluster including its roles can require
 permissions the platform will not give you, and on restricted managed services
-the Plakar integration automatically falls back to \-–no-role-passwords. The
+the Plakar integration automatically falls back to `--no-role-passwords`. The
 backup operation still does complete, but the roles come back without their
 passwords set, so you would set those yourself after restoring with Plakar.
 
 Now, let's get started with the process of backing up via Plakar:
 
-1. Install the Plakar's Postgres integration:
+1. Log in, which prebuilt integrations require, then install Plakar's Postgres
+   integration:
 
 ```
+plakar login
 plakar pkg add postgresql
 ```
 
@@ -237,10 +240,10 @@ To store the Plakar created backup on a remote storage, register an
 with the following command:
 
 ```
-plakar store add my-s3-store \\
-  location=s3://s3.region.amazonaws.com/my-bucket \\
-  access_key=YOUR_ACCESS_KEY_ID \\
-  secret_access_key=YOUR_SECRET_ACCESS_KEY \\
+plakar store add my-s3-store \
+  location=s3://s3.region.amazonaws.com/my-bucket \
+  access_key=YOUR_ACCESS_KEY_ID \
+  secret_access_key=YOUR_SECRET_ACCESS_KEY \
   use_tls=true
 ```
 
