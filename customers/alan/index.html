@@ -74,7 +74,7 @@
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="customers">
-    <meta property="article:modified_time" content="2026-12-11T17:35:29+03:00">
+    <meta property="article:modified_time" content="2026-12-11T21:03:24+03:00">
     <meta property="og:image" content="https://www.plakar.io/customers/alan/featured.png">
 
   
@@ -218,12 +218,12 @@
     
     
     
-    "dateModified": "2026-12-11T17:35:29\u002b03:00",
+    "dateModified": "2026-12-11T21:03:24\u002b03:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/customers/alan/",
-    "wordCount":  983 
+    "wordCount":  996 
   }]
   </script>
 
@@ -2306,16 +2306,17 @@ Platform Engineer.</p>
     </button>
   
 </h2>
-<p>Alan runs on AWS and manages all of it as code. Its main PostgreSQL database
-holds member health data: about 20 TB on disk, a single database with a few very
-large tables.</p>
+<p>Alan runs on AWS, in a setup that is already HDS-compliant, and manages all of
+it as code. Its main PostgreSQL database holds member health data: about 20 TB
+on disk, a single database with a few very large tables.</p>
 <p>For Alan this was not a political question. It was an operational one: never
 lose the ability to operate, change or leave. If member data only exists inside
 one cloud, Alan&rsquo;s ability to run depends on a supplier it doesn&rsquo;t control. An
 outage, a pricing change or a contract dispute would land directly on operations
 and costs.</p>
-<p>So Alan wanted a second copy that did not depend on AWS, hosted in France under
-health-data (HDS) rules, and always fresh enough to restore from at any time.</p>
+<p>So Alan wanted a second copy that did not depend on AWS, held to the same HDS
+standard as its AWS production, hosted in France, and always fresh enough to
+restore from at any time.</p>
 <p>Before Plakar, Alan relied on AWS&rsquo;s own backups. They work, but they live in the
 same cloud as production. Getting a copy out with standard tools is costly at
 this size: database replication sends every change uncompressed, and full dumps
