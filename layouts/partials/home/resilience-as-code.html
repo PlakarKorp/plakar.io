@@ -1,0 +1,152 @@
+{{/* Home page section. Shared class strings come from home/classes.html. */}}
+{{ $c := partial "home/classes.html" . }}
+{{ $wrap := $c.wrap }}
+{{ $eyebrow := $c.eyebrow }}
+{{ $h2 := $c.h2 }}
+{{ $lead := $c.lead }}
+{{ $link := $c.link }}
+
+<!-- ================================================================
+     Resilience as code: one manifest, and the tools that apply it
+     ================================================================ -->
+{{/* Samples follow the scheduling docs and references of each tool, and the OpenAPI spec. */}}
+{{ $tools := slice
+  (dict "id" "k8s" "icon" "ri/box-3-line" "name" "Kubernetes Operator" "docs" "/docs/control-plane/infrastructure-as-code/kubernetes-operator/"
+    "file" "schedules.yaml" "lang" "yaml" "label" "YAML"
+    "code" `apiVersion: task.plakar.io/v1alpha1
+kind: ScheduleBackup
+metadata:
+  name: nightly-database-backup
+spec:
+  periodicity: 86400
+  source:
+    name: production-database
+  store:
+    name: production-s3
+---
+apiVersion: task.plakar.io/v1alpha1
+kind: ScheduleCheck
+metadata:
+  name: weekly-store-check
+spec:
+  periodicity: 604800
+  store:
+    name: production-s3`)
+  (dict "id" "tf" "icon" "ri/stack-line" "name" "Terraform" "docs" "/docs/control-plane/infrastructure-as-code/terraform/"
+    "file" "main.tf" "lang" "terraform" "label" "Terraform"
+    "code" `data "plakar_connector" "db" {
+  name = "Production DB"
+  type = "source"
+}
+
+data "plakar_store" "offsite" {
+  name = "Offsite S3"
+}
+
+resource "plakar_schedule" "nightly" {
+  name      = "Nightly database backup"
+  type      = "backup"
+  origin_id = data.plakar_connector.db.id
+  target_id = data.plakar_store.offsite.id
+  labels    = ["nightly"]
+
+  rule {
+    periodicity = 86400
+  }
+}`)
+  (dict "id" "ansible" "icon" "ri/terminal-box-line" "name" "Ansible" "docs" "/docs/control-plane/infrastructure-as-code/ansible/"
+    "file" "playbook.yml" "lang" "yaml" "label" "YAML"
+    "code" `- name: Back up the production database every night
+  plakarkorp.plakar.schedule:
+    name: Nightly database backup
+    type: backup
+    origin: Production DB
+    target: Offsite S3
+    labels: [nightly]
+    rules:
+      - periodicity: 86400
+
+- name: Check the offsite store every week
+  plakarkorp.plakar.schedule:
+    name: Weekly store check
+    type: check
+    origin: Offsite S3
+    rules:
+      - periodicity: 604800`)
+  (dict "id" "api" "icon" "ri/connector-line" "name" "API" "docs" "/docs/control-plane/references/openapi/"
+    "file" "create-task.http" "lang" "http" "label" "HTTP"
+    "code" `POST /api/v1/scheduling/scheduler/tasks HTTP/1.1
+Host: pcp.example.com
+Authorization: Bearer <badge>
+Content-Type: application/json
+
+{
+  "type": "backup",
+  "name": "Nightly database backup",
+  "origin": { "id": "<source connector id>" },
+  "target": { "id": "<store id>" },
+  "schedule": {
+    "enabled": true,
+    "rules": [{ "periodicity": 86400 }]
+  }
+}`)
+}}
+<section class="py-24 lg:py-36 border-t border-ui-neutral-200">
+  <div class="{{ $wrap }} grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] *:min-w-0 gap-12 lg:gap-20 items-center">
+
+    <div class="flex flex-col gap-6">
+      <h2 class="{{ $eyebrow }}"><span class="w-1.5 h-1.5 rounded-full bg-ui-primary-500"></span>Resilience as code</h2>
+      <p class="{{ $h2 }}">Your backup posture, versioned like the rest.</p>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="mr-1 text-xs text-ui-neutral-500">Works with</span>
+        {{ range $tools }}
+          <a href="{{ .docs }}" class="flex items-center gap-2 rounded-full border border-ui-neutral-200 px-3 py-1.5 text-xs font-medium text-ui-neutral-600 hover:border-ui-neutral-400 hover:text-ui-neutral-900 transition-colors">
+            <span class="block w-3.5 h-3.5">{{ partial "icon.html" .icon }}</span>{{ .name }}
+          </a>
+        {{ end }}
+      </div>
+      <p class="{{ $lead }}">
+        Declare sources, stores and schedules next to the rest of your infrastructure.
+        Every change is reviewed, applied by your pipeline and kept in Git history.
+      </p>
+      <a href="/solutions/resilience-as-code/" class="{{ $link }}">
+        Explore Resilience as Code <span class="block w-4 h-4 group-hover:translate-x-0.5 transition-transform">{{ partial "icon.html" "ri/arrow-right-line" }}</span>
+      </a>
+    </div>
+
+    <!-- JS: assets/js/main/home-code-tabs.js switches the tabs -->
+    <div class="home-code-tabs rounded-lg border border-neutral-800 bg-neutral-900 overflow-hidden font-mono text-[13px] leading-6 shadow-lg shadow-black/10">
+      <!-- Title bar -->
+      <div class="relative flex items-center h-9 px-4 border-b border-neutral-800 bg-black/30">
+        <span class="flex gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-neutral-700"></span><span class="w-2.5 h-2.5 rounded-full bg-neutral-700"></span><span class="w-2.5 h-2.5 rounded-full bg-neutral-700"></span></span>
+        <span class="absolute inset-x-0 text-center text-[11px] text-neutral-500 pointer-events-none">infrastructure / plakar</span>
+      </div>
+      <!-- Tabs -->
+      <div class="flex h-10 overflow-x-auto border-b border-neutral-800 bg-black/20" role="tablist">
+        {{ range $i, $t := $tools }}
+          <button type="button" role="tab" data-tab="{{ $t.id }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+            class="flex items-center gap-2 shrink-0 h-full px-4 border-r border-t-2 border-r-neutral-800 border-t-transparent text-[12px] text-neutral-500 hover:text-neutral-300 aria-selected:border-t-primary-400 aria-selected:bg-neutral-900 aria-selected:text-neutral-200 transition-colors">
+            <span class="block w-3.5 h-3.5">{{ partial "icon.html" $t.icon }}</span>{{ $t.file }}
+          </button>
+        {{ end }}
+      </div>
+      {{ range $i, $t := $tools }}
+        <div data-panel="{{ $t.id }}" role="tabpanel" {{ if ne $i 0 }}hidden{{ end }}>
+          <div class="flex overflow-x-auto py-4 h-132">
+            <div class="shrink-0 select-none px-4 text-right text-neutral-600" aria-hidden="true">
+              {{ range $n, $line := split $t.code "\n" }}<div>{{ add $n 1 }}</div>{{ end }}
+            </div>
+            <div class="pr-6 text-neutral-200 [&_pre]:m-0! [&_pre]:p-0! [&_pre]:bg-transparent! [&_pre]:text-[13px]! [&_pre]:leading-6! [&_code]:text-[13px]! [&_code]:leading-6!">
+              {{ transform.Highlight $t.code $t.lang "noClasses=true,style=github-dark" }}
+            </div>
+          </div>
+          <!-- Status bar -->
+          <div class="flex items-center justify-between h-7 px-4 border-t border-neutral-800 bg-black/20 text-[11px] text-neutral-500">
+            <span class="flex items-center gap-1.5"><span class="block w-3.5 h-3.5">{{ partial "icon.html" "ri/git-merge-line" }}</span>main</span>
+            <span class="flex items-center gap-4"><span>{{ $t.name }}</span><span>{{ $t.label }}</span><span>UTF-8</span></span>
+          </div>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
