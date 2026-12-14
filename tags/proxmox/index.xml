@@ -7,7 +7,17 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 13:30:55 +0100</lastBuildDate><atom:link href="https://www.plakar.io/tags/proxmox/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 14 Dec 2026 16:34:15 +0100</lastBuildDate><atom:link href="https://www.plakar.io/tags/proxmox/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Proxmox integration v1.1.0: native backup provider, streaming and real deduplication</title>
+      <link>https://www.plakar.io/posts/2026-12-11/proxmox-integration-v1-1-0/</link>
+      <pubDate>Fri, 11 Dec 2026 10:00:00 +0100</pubDate>
+      
+      <guid>https://www.plakar.io/posts/2026-12-11/proxmox-integration-v1-1-0/</guid>
+      <description>Plakar&amp;rsquo;s Proxmox integration v1.1.0 is out. A new Proxmox VE backup provider shows progress in the Proxmox UI, backups are streamed instead of staged on disk, each disk is stored separately for much better deduplication, and a new inventory makes Proxmox VMs first-class resources in Plakar Control Plane.</description>
+      <media:content xmlns:media="http://search.yahoo.com/mrss/" url="https://www.plakar.io/posts/2026-12-11/proxmox-integration-v1-1-0/featured.png" />
+    </item>
     
     <item>
       <title>Backing up Proxmox with Plakar: a third-party integration built in a few days</title>

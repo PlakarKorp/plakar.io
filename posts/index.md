@@ -4,6 +4,10 @@
 
 
 
+## [Proxmox integration v1.1.0: native backup provider, streaming and real deduplication](https://www.plakar.io/posts/2026-12-11/proxmox-integration-v1-1-0/index.md)
+
+
+
 ## [Back up Notion from your terminal, restore it with one command](https://www.plakar.io/posts/2026-12-10/notion-backup-and-restore/index.md)
 
 
