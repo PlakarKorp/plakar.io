@@ -130,16 +130,17 @@ $ plakar login
 $ plakar pkg add oci
 ```
 
-Or build it yourself with `plakar pkg build oci`, then install the `.ptar` it
-produces with `plakar pkg add -allow-unsigned`.
-
 That's it, you're good to go !
 
 ### Launching a registry container
 
+_This walkthrough is the January proof of concept, against a local test
+registry. To connect Plakar v1.1.0 to your own registry over TLS, with
+authentication, follow the
+[OCI docs](https://plakar.io/docs/community/main/integrations/oci/)._
+
 The easiest way to test is to simply start a docker container for the OCI
-registry. Plakar removes its locks, and maintenance removes unused packfiles, so
-the registry must allow deletes.
+registry.
 
 This can be done with this simple command, which will run the container and bind
 the registry to port 5000 on localhost:
@@ -147,7 +148,6 @@ the registry to port 5000 on localhost:
 ```sh
 $ docker run -d --name oci-registry \
   -p 5000:5000 \
-  -e REGISTRY_STORAGE_DELETE_ENABLED=true \
   -v $(pwd)/registry-data:/var/lib/registry \
   registry:2
 b61a4bc5df40307b6301d30f692cd276db64acd8448258ba49f2a4c6c760cb8c
@@ -163,31 +163,29 @@ generated with `openssl rand -hex 32`:
 $ export PLAKAR_PASSPHRASE=6292d531ecede679b5e4afbbe9ce994a78c9c7986c742e97232f2730b8bfb5df
 ```
 
-Once this is done, I can declare the store, with `insecure=true` because this
-local registry serves plain HTTP, and create it:
+Once this is done, I can create the store:
 
 ```sh
-$ plakar store add helloworld oci://localhost:5000/helloworld insecure=true
-$ plakar at "@helloworld" create
+$ plakar at oci://localhost:5000/helloworld create
 ```
 
 Then backup my current directory:
 
 ```sh
-$ plakar -silent at "@helloworld" backup
+$ plakar -silent at oci://localhost:5000/helloworld backup
 ```
 
 The snapshot is now in store and can be inspected as usual:
 
 ```sh
-$ plakar at "@helloworld" ls
+$ plakar at oci://localhost:5000/helloworld ls
 2026-01-16T22:22:25Z   d61ae1c6   216 MiB        1s /Users/gilles/Wip/github.com/PlakarKorp/plakar
 ```
 
 Including its content:
 
 ```sh
-$ plakar at "@helloworld" cat d61:LICENSE
+$ plakar at oci://localhost:5000/helloworld cat d61:LICENSE
 Copyright (c) 2021 Gilles Chehade <gilles@poolp.org>
 
 Permission to use, copy, modify, and distribute this software for any
@@ -206,7 +204,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 Everything is browsable as with any other storage through our UI:
 
 ```sh
-$ plakar at "@helloworld" ui
+$ plakar at oci://localhost:5000/helloworld ui
 ```
 
 ![](oci-registry.png)
