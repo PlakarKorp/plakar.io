@@ -4,6 +4,10 @@
 
 
 
+## [Oracle Database backup is now free in Plakar Community](https://www.plakar.io/posts/2026-12-15/backing-up-oracle-with-plakar/index.md)
+
+
+
 ## [Proxmox integration v1.1.0: native backup provider, streaming and real deduplication](https://www.plakar.io/posts/2026-12-11/proxmox-integration-v1-1-0/index.md)
 
 

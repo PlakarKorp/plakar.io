@@ -6,6 +6,7 @@
 
 ## [Plakar Blog](https://www.plakar.io/posts/index.md)
 
+- [Oracle Database backup is now free in Plakar Community](https://www.plakar.io/posts/2026-12-15/backing-up-oracle-with-plakar/index.md): Plakar&rsquo;s Oracle Database backup, first shipped in Plakar Control Plane, is now free in Plakar Community: the whole CDB through RMAN, encrypted and deduplicated in a store you own.
 - [Proxmox integration v1.1.0: native backup provider, streaming and real deduplication](https://www.plakar.io/posts/2026-12-11/proxmox-integration-v1-1-0/index.md): Plakar&rsquo;s Proxmox integration v1.1.0 is out. A new Proxmox VE backup provider shows progress in the Proxmox UI, backups are streamed instead of staged on disk, each disk is stored separately for much better deduplication, and a new inventory makes Proxmox VMs first-class resources in Plakar Control Plane.
 - [Back up Notion from your terminal, restore it with one command](https://www.plakar.io/posts/2026-12-10/notion-backup-and-restore/index.md): Version 1.1 of the Plakar Notion integration backs up pages, databases, files, comments and views, and restores them as a copy inside Notion. Rebuilt on the new integration SDK.
 - [The physics of data: who controls your center of gravity?](https://www.plakar.io/posts/2026-12-07/the-physics-of-data/index.md): The slides from Julien Mangeard&rsquo;s Tech.Rocks Summit talk, with a short summary of each: eight laws of data physics, three traps, and two things to do on Monday morning.
