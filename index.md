@@ -110,7 +110,7 @@
 
 - [Kubernetes](https://www.plakar.io/integrations/kubernetes/index.md): Free, open-source Kubernetes backup: objects, PVC data and KubeVirt VMs in encrypted snapshots. Restore a deleted namespace, one kind or a single object.
 
-- [Proxmox](https://www.plakar.io/integrations/proxmox/index.md): Protect your Proxmox clusters against data loss, ransomware, and misconfiguration. Plakar wraps native Proxmox backups into encrypted, deduplicated snapshots that are portable, verifiable, and restorable across clusters or storage backends.
+- [Proxmox](https://www.plakar.io/integrations/proxmox/index.md): Protect your Proxmox clusters against data loss, ransomware, and misconfiguration. Plakar plugs into Proxmox as a native backup provider and streams each virtual machine into encrypted, deduplicated snapshots that are portable, verifiable, and restorable across clusters or storage backends.
 
 - [etcd](https://www.plakar.io/integrations/etcd/index.md): Protect your etcd cluster against data loss and node failures. Plakar takes encrypted, deduplicated snapshots of etcd cluster state, giving you a reliable recovery point when it matters most.
 

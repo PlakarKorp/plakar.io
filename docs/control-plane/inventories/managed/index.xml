@@ -7,7 +7,7 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>© 2026 PlakarKorp</copyright>
-    <lastBuildDate>Tue, 15 Dec 2026 20:31:27 +0100</lastBuildDate><atom:link href="https://www.plakar.io/docs/control-plane/inventories/managed/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 16 Dec 2026 17:17:31 +0100</lastBuildDate><atom:link href="https://www.plakar.io/docs/control-plane/inventories/managed/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>AWS</title>
@@ -86,6 +86,16 @@
       
       <guid>https://www.plakar.io/docs/control-plane/inventories/managed/openshift/</guid>
       <description>How to connect and manage an OpenShift inventory in Plakar Control Plane.</description>
+      
+    </item>
+    
+    <item>
+      <title>Proxmox</title>
+      <link>https://www.plakar.io/docs/control-plane/inventories/managed/proxmox/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://www.plakar.io/docs/control-plane/inventories/managed/proxmox/</guid>
+      <description>Connect and manage a Proxmox inventory in Plakar Control Plane.</description>
       
     </item>
     

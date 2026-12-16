@@ -75,7 +75,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-08-19T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-15T20:31:27+01:00">
+    <meta property="article:modified_time" content="2026-12-16T17:17:31+01:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -242,12 +242,12 @@
     "dateCreated": "2026-08-19T00:00:00\u002b00:00",
     "datePublished": "2026-08-19T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-15T20:31:27\u002b01:00",
+    "dateModified": "2026-12-16T17:17:31\u002b01:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/control-plane/resources/hypervisor/proxmox/",
-    "wordCount":  735 
+    "wordCount":  1094 
   }]
   </script>
 
@@ -1113,6 +1113,8 @@
   
     
   
+    
+  
   
 
   
@@ -1189,6 +1191,15 @@
          class="block px-2 py-1.5 rounded-lg text-ui-neutral-600 hover:text-ui-primary-500 hover:bg-ui-neutral-100
          ">
         OpenShift
+      </a>
+    
+  
+    
+    
+      <a href="/docs/control-plane/inventories/managed/proxmox/"
+         class="block px-2 py-1.5 rounded-lg text-ui-neutral-600 hover:text-ui-primary-500 hover:bg-ui-neutral-100
+         ">
+        Proxmox
       </a>
     
   
@@ -6335,6 +6346,8 @@
   
     
   
+    
+  
   
 
   
@@ -6411,6 +6424,15 @@
          class="block px-2 py-1.5 rounded-lg text-ui-neutral-600 hover:text-ui-primary-500 hover:bg-ui-neutral-100
          ">
         OpenShift
+      </a>
+    
+  
+    
+    
+      <a href="/docs/control-plane/inventories/managed/proxmox/"
+         class="block px-2 py-1.5 rounded-lg text-ui-neutral-600 hover:text-ui-primary-500 hover:bg-ui-neutral-100
+         ">
+        Proxmox
       </a>
     
   
@@ -11050,18 +11072,74 @@
     </button>
   
 </h1>
-<p>The Proxmox integration allows Plakar Control Plane to back up and restore the
-virtual machines and containers running on a Proxmox VE node. Rather than
-reading disks directly, it drives Proxmox&rsquo;s own <code>vzdump</code> tool to produce a
-backup archive, then ingests that archive into a Kloset store with encryption
-and deduplication applied. Restores push an archive back to a node and hand it
-to the native Proxmox restore tools, <code>qmrestore</code> for virtual machines and
-<code>pct restore</code> for containers.</p>
-<p>Because the integration relies on the tooling shipped with Proxmox, the
-consistency of a backup is determined by <code>vzdump</code> and the backup mode it runs
-with. See the
+<p>Proxmox resources represent the virtual machines (QEMU) and containers (LXC)
+running on Proxmox VE. Plakar Control Plane backs up one guest per restore point
+and restores it to a Proxmox node.</p>
+<p>Virtual machines are backed up through the Plakar Proxmox VE backup provider.
+Proxmox runs the backup as a regular <code>vzdump</code> task, so its progress shows in the
+Proxmox interface. Plakar streams each disk from Proxmox straight into the
+restore point, as a raw image. Two backups of an unchanged disk produce the same
+data, so Plakar deduplicates them. Containers are backed up by <code>vzdump</code>, whose
+output Plakar streams into the restore point.</p>
+<p>Restores upload the disks or the container archive to the node and hand them to
+the native Proxmox tools, <code>qmrestore</code> for virtual machines and <code>pct restore</code> for
+containers.</p>
+<p>The consistency of a backup is determined by <code>vzdump</code> and the backup mode it
+runs with. See the
 <a href="https://pve.proxmox.com/wiki/Backup_and_Restore"  target="_blank" rel="noreferrer">Proxmox backup documentation</a>
 for details.</p>
+
+
+<h2 id="requirements" class="group pr-8">Requirements
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="requirements"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<p>Backing up a virtual machine requires Proxmox VE 8.4 or later, and the
+<code>plakar-pve-provider</code> package installed on every node of the cluster. Without
+the provider, backups of virtual machines fail. On each node, add the Plakar
+package repository and install the provider:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Shell</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nf">apt-get</span> update
+</span></span><span class="line"><span class="cl"><span class="nf">apt-get</span> install -y curl gnupg2
+</span></span><span class="line"><span class="cl"><span class="nf">curl</span> -fsSL https://plakar.io/dist/keys/plakar-packages.gpg <span class="p">|</span> gpg --dearmor -o /usr/share/keyrings/plakar.gpg
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s2">&#34;deb [signed-by=/usr/share/keyrings/plakar.gpg] https://plakar.io/dist/repos/deb/ stable main&#34;</span> <span class="p">|</span> tee /etc/apt/sources.list.d/plakar.list
+</span></span><span class="line"><span class="cl"><span class="nf">apt-get</span> update
+</span></span><span class="line"><span class="cl"><span class="nf">apt-get</span> install plakar-pve-provider</span></span></code></pre></div></div>
+<p>Then declare the <code>plakar</code> storage once, on any node. Proxmox shares the storage
+configuration across the cluster:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Shell</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nf">pvesm</span> add plakar plakar --content backup</span></span></code></pre></div></div>
 
 
 <h2 id="inventory-management" class="group pr-8">Inventory Management
@@ -11079,17 +11157,25 @@ for details.</p>
     </button>
   
 </h2>
-<p>Currently no <a href="/docs/control-plane/inventories/#managed-inventories" >managed inventory</a> has the
-capability of discovering Proxmox resources. You must configure a
-<a href="/docs/control-plane/inventories/self-managed/" >self-managed inventory</a> before adding a Proxmox
-resource.</p>
+<p>Guests are discovered by the
+<a href="/docs/control-plane/inventories/managed/proxmox/" >Proxmox inventory</a>, which connects to the
+Proxmox API and lists the virtual machines and containers of a host or cluster.
+Each guest becomes a resource. Its endpoint is the IP address of the node it
+runs on, and its <strong>VMID</strong> and <strong>Node</strong> are filled in when you set up a source
+app. <strong>Mode</strong> and the connection settings remain to be set.</p>
+<p>You can also register a guest in a
+<a href="/docs/control-plane/inventories/self-managed/" >self-managed inventory</a>, with <code>Hypervisor</code> as
+the class and <code>Proxmox</code> as the subclass. Use the hostname or IP address of the
+node the guest runs on as the endpoint, and set <strong>VMID</strong> in the source app. See
+the <a href="/docs/control-plane/resources/" >resources documentation</a> for how to set up resources on a
+self-managed inventory.</p>
 
 
-<h3 id="adding-proxmox-as-a-resource" class="group pr-8">Adding Proxmox as a resource
+<h2 id="operating-modes" class="group pr-8">Operating modes
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
-      data-anchor="adding-proxmox-as-a-resource"
+      data-anchor="operating-modes"
       aria-label="Copy link to this section"
       title="Copy link to this section"
       data-pagefind-ignore>
@@ -11099,17 +11185,57 @@ resource.</p>
 </span></span>
     </button>
   
-</h3>
-<p>When using a self-managed inventory, register the resource with <code>Hypervisor</code> as
-the class and <code>Proxmox</code> as the subclass. For the endpoint, use the hostname or
-IP address of the Proxmox node. See <a href="/docs/control-plane/resources/" >resources documentation</a>
-for more information on how to set up resources on a self-managed inventory.</p>
-<p>A single resource represents one Proxmox node. Which workloads on that node are
-backed up is decided by the source app configuration, not by the resource
-itself.</p>
+</h2>
+<p>A backup or restore of a guest runs on the node that hosts it. The <strong>Mode</strong>
+setting of the app decides where Plakar runs.</p>
+<p>In local mode, a <a href="/docs/control-plane/edges/" >Plakar edge</a> installed on the Proxmox node runs
+the operation as <code>root</code>, and calls <code>vzdump</code> or the restore tools directly:</p>
+<!-- prettier-ignore-start -->
+<pre class="not-prose mermaid">
+flowchart LR
+  subgraph Proxmox["Proxmox node"]
+    Edge["Plakar edge"]
+    Tools["vzdump<br/>qmrestore / pct restore"]
+    Edge --> Tools
+  end
+</pre>
+
+<!-- prettier-ignore-end -->
+<p>In remote mode, Plakar Control Plane, or an edge on another machine, connects to
+the node over SSH as <code>root</code>. A single deployment can then back up several nodes.
+It must reach the node IP, and the node must leave <code>AllowStreamLocalForwarding</code>
+at its OpenSSH default:</p>
+<!-- prettier-ignore-start -->
+<pre class="not-prose mermaid">
+flowchart LR
+  Plakar["Plakar Control Plane<br/>or edge"]
+  subgraph Proxmox["Proxmox node"]
+    Tools["vzdump<br/>qmrestore / pct restore"]
+  end
+  Plakar -->|"SSH"| Tools
+</pre>
+
+<!-- prettier-ignore-end -->
 
 
-<h4 id="backup-flow" class="group pr-8">Backup flow
+<h2 id="backup-and-restore-flows" class="group pr-8">Backup and restore flows
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="backup-and-restore-flows"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+
+
+<h3 id="backup-flow" class="group pr-8">Backup flow
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
@@ -11123,27 +11249,27 @@ itself.</p>
 </span></span>
     </button>
   
-</h4>
+</h3>
 <!-- prettier-ignore-start -->
 <pre class="not-prose mermaid">
 flowchart TD
   subgraph Proxmox["Proxmox node"]
     Vzdump["vzdump"]
-    Workloads["Virtual machines & containers"]
-    Dump["Dump directory"]
+    Provider["plakar-pve-provider"]
+    Guest["Virtual machine or container"]
   end
 
-  subgraph Plakar["Plakar Control Plane"]
+  subgraph Plakar["Plakar"]
     Source["Proxmox<br/>Source app"]
     Backup["Backup process<br/>Encrypt & deduplicate"]
   end
 
   Store["Kloset Store"]
 
-  Source -->|"SSH: run vzdump"| Vzdump
-  Vzdump --> Workloads
-  Vzdump -->|"write archive"| Dump
-  Dump -->|"archive transfer"| Source
+  Source -->|"run vzdump"| Vzdump
+  Vzdump --> Guest
+  Vzdump --> Provider
+  Provider -->|"stream disks"| Source
   Source --> Backup
   Backup --> Store
 </pre>
@@ -11151,7 +11277,7 @@ flowchart TD
 <!-- prettier-ignore-end -->
 
 
-<h4 id="restore-flow" class="group pr-8">Restore flow
+<h3 id="restore-flow" class="group pr-8">Restore flow
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
@@ -11165,13 +11291,13 @@ flowchart TD
 </span></span>
     </button>
   
-</h4>
+</h3>
 <!-- prettier-ignore-start -->
 <pre class="not-prose mermaid">
 flowchart TD
   Store["Kloset Store"]
 
-  subgraph Plakar["Plakar Control Plane"]
+  subgraph Plakar["Plakar"]
     Destination["Proxmox<br/>Destination app"]
     Restore["Restore process"]
   end
@@ -11184,8 +11310,8 @@ flowchart TD
 
   Store --> Restore
   Destination --> Restore
-  Restore -->|"archive transfer"| Dump
-  Destination -->|"SSH: run restore"| Tools
+  Restore -->|"upload disks"| Dump
+  Destination -->|"run restore"| Tools
   Dump --> Tools
   Tools --> VM
 </pre>
@@ -11211,30 +11337,19 @@ flowchart TD
 <p>The following settings are available when configuring both source and
 destination apps.</p>
 <ul>
-<li><strong>Mode</strong>: Required. The execution mode for Proxmox operations. In local mode
-the operation runs directly on the Proxmox node alongside <code>vzdump</code>. In remote
-mode it runs on a separate machine and connects to the node over SSH, so a
-single deployment can back up an entire fleet of hypervisors. The <code>Conn</code>
-settings below only apply in remote mode.</li>
-<li><strong>Conn Method</strong>: The SSH connection method used when <strong>Mode</strong> is remote. It
-selects which of the credentials below is used to authenticate.</li>
-<li><strong>Conn Username</strong>: The Proxmox SSH username used in remote mode.</li>
+<li><strong>Mode</strong>: Required. <code>local</code> or <code>remote</code>, see
+<a href="/docs/control-plane/resources/hypervisor/proxmox/#operating-modes" >operating modes</a>. The <code>Conn</code> and <code>SSH</code> settings below only
+apply in remote mode.</li>
+<li><strong>Conn Method</strong>: The SSH authentication method, password or identity.</li>
+<li><strong>Conn Username</strong>: The SSH username. It must be <code>root</code>.</li>
 <li><strong>Conn Password</strong>: The password used when <strong>Conn Method</strong> is set to password
 authentication.</li>
 <li><strong>Conn Identity Key</strong>: The content of the SSH private key used when <strong>Conn
 Method</strong> is set to identity authentication.</li>
-<li><strong>Dump Dir</strong>: The directory on the node used to create and read <code>vzdump</code>
-archives. Defaults to <code>/var/lib/vz/dump</code>. This directory needs enough free
-space to hold the archive of the largest workload being backed up or restored.</li>
-<li><strong>Backup Mode</strong>: The <code>vzdump</code> backup behaviour, which determines how running
-workloads are handled while the archive is created. Defaults to <code>snapshot</code>.</li>
-<li><strong>Backup Compression</strong>: The compression used by <code>vzdump</code> when writing the
-archive. Defaults to <code>0</code>.</li>
-<li><strong>Cleanup</strong>: Deletes the temporary <code>vzdump</code> files from the dump directory
-after an operation completes. Leaving it disabled keeps the archive on the
-node, which consumes space but avoids regenerating it.</li>
-<li><strong>Node</strong>: The Proxmox node name. Optional, and only needed to target a
-specific node in a cluster.</li>
+<li><strong>SSH Retry Count</strong>: The number of retries when an SSH channel fails to open.
+Defaults to <code>3</code>. <code>0</code> disables retries.</li>
+<li><strong>SSH Retry Delay</strong>: The delay between SSH retries, as a Go duration. Defaults
+to <code>2s</code>.</li>
 </ul>
 
 
@@ -11253,14 +11368,19 @@ specific node in a cluster.</li>
     </button>
   
 </h2>
-<p>The following extra settings are available when configuring a source app. They
-select which workloads are backed up.</p>
+<p>The following extra settings are available when configuring a source app.</p>
 <ul>
-<li><strong>VMID</strong>: Backs up a single virtual machine or container by ID.</li>
-<li><strong>Pool</strong>: Backs up every virtual machine and container belonging to the given
-pool.</li>
-<li><strong>All</strong>: Backs up everything on the node. This is not recommended, since the
-set of workloads is then implicit and grows silently as the node changes.</li>
+<li><strong>VMID</strong>: Required. The ID of the virtual machine or container to back up.</li>
+<li><strong>Node</strong>: The Proxmox node name. The backup fails if the connected host is
+another node.</li>
+<li><strong>Backup Mode</strong>: The <code>vzdump</code> backup behaviour, <code>snapshot</code>, <code>suspend</code> or
+<code>stop</code>. Defaults to <code>snapshot</code>. <code>stop</code> stops the guest during the backup.</li>
+<li><strong>Fleecing Storage</strong>: The Proxmox storage for the fleecing image of virtual
+machines, such as <code>local-lvm</code>. Proxmox requires fleecing for backups that go
+through a provider. While the backup runs, Proxmox copies to the fleecing
+image the blocks the guest overwrites. Defaults to the setting of
+<code>/etc/vzdump.conf</code>, else the storage of the boot disk. Prefer a thin storage
+that supports discard, which keeps the image small.</li>
 </ul>
 
 
@@ -11280,16 +11400,28 @@ set of workloads is then implicit and grows silently as the node changes.</li>
   
 </h2>
 <p>The following extra settings are available when configuring a destination app.</p>
+<p>A restore refuses to overwrite an existing guest with the same VMID, unless
+<strong>Force VM Restore</strong> is enabled.</p>
 <ul>
-<li><strong>Newid</strong>: The VMID the workload is restored as. Use it to restore alongside
-an existing machine rather than over it.</li>
-<li><strong>Storage</strong>: The Proxmox storage the restored disks are written to.</li>
-<li><strong>Pool</strong>: The pool the restored workload is assigned to.</li>
-<li><strong>Force VM Restore</strong>: Stops a running virtual machine or container before the
-restore when necessary. Without it, a restore that targets a running workload
-cannot proceed.</li>
-<li><strong>Start On Restore</strong>: Starts the virtual machine or container once the restore
-completes successfully.</li>
+<li><strong>Newid</strong>: The VMID the guest is restored as. Use it to restore alongside an
+existing guest rather than over it.</li>
+<li><strong>Unique</strong>: Gives the restored guest new MAC addresses, and a new SMBIOS UUID
+for virtual machines. Enabled by default when <strong>Newid</strong> is set. Enable it when
+the original guest still runs on the same network.</li>
+<li><strong>Storage</strong>: The Proxmox storage for <strong>all</strong> the restored disks. Defaults to
+the storage of the boot disk, or of <code>rootfs</code> for a container.</li>
+<li><strong>Pool</strong>: The pool the restored guest is assigned to. It must exist. Defaults
+to the original pool, or no pool if it no longer exists.</li>
+<li><strong>Start On Restore</strong>: Starts the guest once the restore completes.</li>
+<li><strong>Force VM Restore</strong>: Replaces an existing guest with the same VMID. The
+restore stops the guest, then <strong>destroys its disks and configuration</strong>.
+Everything written since the backup is lost.</li>
+<li><strong>Dump Dir</strong>: The directory on the node where the disks and archives are
+uploaded before the restore. Defaults to <code>/var/lib/vz/dump</code>. It needs room for
+the data of all the disks of a virtual machine, or the whole archive of a
+container. Plakar removes the files once the restore ends.</li>
+<li><strong>VMID</strong>: Selects the guest to restore from a restore point taken before
+v1.1.0 of the integration, which could hold several guests.</li>
 </ul>
 
       </article>
@@ -11321,7 +11453,7 @@ completes successfully.</li>
   
   <div class="flex items-center justify-between text-xs text-ui-neutral-400">
     
-      <span>Last updated: December 15, 2026</span>
+      <span>Last updated: December 16, 2026</span>
     
     
       <a href="https://github.com/PlakarKorp/plakar.io/issues/new" target="_blank" class="hover:text-ui-primary-500 transition-colors">
@@ -11341,7 +11473,7 @@ completes successfully.</li>
   <nav class="toc docs-font text-sm">
     <p class="text-xs font-semibold text-ui-neutral-400 uppercase tracking-wide mb-3">On this page</p>
     <div class="toc-content text-ui-neutral-600">
-      <ul><li><a href="#inventory-management">Inventory Management</a><ul><li><a href="#adding-proxmox-as-a-resource">Adding Proxmox as a resource</a><ul><li><a href="#backup-flow">Backup flow</a></li><li><a href="#restore-flow">Restore flow</a></li></ul></li></ul></li><li><a href="#shared-configuration">Shared configuration</a></li><li><a href="#source-configuration">Source configuration</a></li><li><a href="#destination-configuration">Destination configuration</a></li></ul>
+      <ul><li><a href="#requirements">Requirements</a></li><li><a href="#inventory-management">Inventory Management</a></li><li><a href="#operating-modes">Operating modes</a></li><li><a href="#backup-and-restore-flows">Backup and restore flows</a><ul><li><a href="#backup-flow">Backup flow</a></li><li><a href="#restore-flow">Restore flow</a></li></ul></li><li><a href="#shared-configuration">Shared configuration</a></li><li><a href="#source-configuration">Source configuration</a></li><li><a href="#destination-configuration">Destination configuration</a></li></ul>
     </div>
 
     

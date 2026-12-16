@@ -1,6 +1,6 @@
 # Encrypted, deduplicated backups for virtual machines and containers
 
-Protect your Proxmox clusters against data loss, ransomware, and misconfiguration. Plakar wraps native Proxmox backups into encrypted, deduplicated snapshots that are portable, verifiable, and restorable across clusters or storage backends.
+Protect your Proxmox clusters against data loss, ransomware, and misconfiguration. Plakar plugs into Proxmox as a native backup provider and streams each virtual machine into encrypted, deduplicated snapshots that are portable, verifiable, and restorable across clusters or storage backends.
 
 
 ## Why protecting Proxmox data matters
@@ -45,21 +45,24 @@ cluster is fully compromised, your backups remain intact.
 
 ## How Plakar secures your Proxmox workflows
 
-Plakar integrates with Proxmox by wrapping its native vzdump tool. When a backup
-runs, vzdump generates the archive as it normally would, and Plakar ingests it
-into a snapshot. The result is a standard Proxmox backup with additional
-guarantees layered on top.
+Plakar integrates with Proxmox as a native backup provider, installed on each
+node. A backup runs as a regular Proxmox backup job: you follow its progress and
+cancel it from the Proxmox interface. Plakar streams each disk from Proxmox
+straight into a snapshot. Each disk is stored separately, so two backups of an
+unchanged VM share all their data.
 
-- **Source Connector**: Back up individual VMs, containers, pools, or entire
-  hypervisors into a secure Plakar Kloset, encrypted and deduplicated
-  automatically.
+- **Source Connector**: Back up a VM or a container into a secure Plakar Kloset,
+  encrypted and deduplicated automatically. Each VM gets its own snapshot, with
+  its own retention.
 - **Destination Connector**: Restore verified snapshots back to any Proxmox
   node, whether the same cluster or a different one, using the native restore
   tools Proxmox already understands.
+- **Inventory**: In Plakar Control Plane, list every VM and container of your
+  Proxmox cluster, and protect new ones automatically with policies.
 
 Plakar supports both local and remote operation:
 
-- **Local mode**: Plakar runs directly on the Proxmox node alongside vzdump.
+- **Local mode**: Plakar runs directly on the Proxmox node.
 - **Remote mode**: Plakar runs on a separate backup server and connects to one
   or more Proxmox nodes over SSH, enabling a single instance to manage backups
   across an entire fleet of hypervisors.
@@ -68,10 +71,10 @@ This enables backup strategies that go beyond what Proxmox offers natively:
 
 - Store encrypted VM snapshots on object storage such as S3, Scaleway, OVH, or
   Exoscale.
-- Deduplicate across machines that share a common base image, storing shared
-  data only once.
+- Deduplicate across backups and across machines that share a common base image,
+  storing shared data only once.
 - Inspect backups at a granular level via the CLI or UI without performing a
   full restore.
-- Restore individual VMs from a snapshot that contains multiple machines.
+- Restore a VM under a new ID, alongside the original.
 - Archive snapshots to cold storage or export them as portable ptar archives.
 

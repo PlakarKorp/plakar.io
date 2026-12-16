@@ -46,4 +46,8 @@ For resources that no provider discovers, use a
 
 
 
+## [Proxmox](https://www.plakar.io/docs/control-plane/inventories/managed/proxmox/index.md)
+
+
+
 

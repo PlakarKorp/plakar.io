@@ -75,7 +75,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
     <meta property="article:published_time" content="2026-03-30T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-15T20:31:27+01:00">
+    <meta property="article:modified_time" content="2026-12-16T17:17:31+01:00">
 
   
   <meta name="twitter:card" content="summary">
@@ -247,12 +247,12 @@
     "dateCreated": "2026-03-30T00:00:00\u002b00:00",
     "datePublished": "2026-03-30T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-15T20:31:27\u002b01:00",
+    "dateModified": "2026-12-16T17:17:31\u002b01:00",
     
     
     
     "mainEntityOfPage": "https://www.plakar.io/docs/community/v1.1.0/integrations/proxmox/",
-    "wordCount":  740 
+    "wordCount":  1541 
   }]
   </script>
 
@@ -4738,10 +4738,17 @@
     </button>
   
 </h1>
-<p>The Proxmox integration wraps Proxmox&rsquo;s native <code>vzdump</code> tool to back up virtual
-machines and containers into a Kloset store. Plakar handles encryption,
-deduplication, and snapshot management on top of the archives that <code>vzdump</code>
-produces.</p>
+<p>The Proxmox integration backs up Proxmox VE virtual machines (QEMU) and
+containers (LXC) into a Kloset store, one guest per snapshot, and restores them
+to a Proxmox node.</p>
+<p>Virtual machines are backed up through the Plakar Proxmox VE backup provider,
+which must be installed on every node. Proxmox runs the backup as a regular
+<code>vzdump</code> task, so you can follow its progress and cancel it from the Proxmox
+interface. Plakar streams each disk from Proxmox straight into the snapshot, as
+a raw image. Two backups of an unchanged disk produce the same data, so Plakar
+deduplicates them.</p>
+<p>Containers are backed up by <code>vzdump</code>, whose output Plakar streams into the
+snapshot.</p>
 <p>The integration includes two connectors:</p>
 <table>
 	<thead>
@@ -4753,19 +4760,24 @@ produces.</p>
 	<tbody>
 			<tr>
 					<td><strong>Source connector</strong></td>
-					<td>Back up VMs and containers from a Proxmox node into a Kloset store.</td>
+					<td>Back up a VM or a container into a Kloset store.</td>
 			</tr>
 			<tr>
 					<td><strong>Destination connector</strong></td>
-					<td>Restore snapshots from a Kloset store back to a Proxmox node.</td>
+					<td>Restore a snapshot from a Kloset store to a Proxmox node.</td>
 			</tr>
 	</tbody>
 </table>
 <p><strong>Requirements</strong></p>
 <ul>
-<li>Proxmox VE with <code>vzdump</code> available on the node.</li>
-<li>SSH access to the Proxmox node with appropriate permissions (remote mode).</li>
-<li>Plakar v1.1.0-beta or later.</li>
+<li>Proxmox VE 8.4 or later to back up virtual machines.</li>
+<li>The Plakar Proxmox VE backup provider installed on every node, and the
+<code>plakar</code> storage declared in the cluster. See
+<a href="/docs/community/v1.1.0/integrations/proxmox/#installing-the-backup-provider" >Installing the backup provider</a>.</li>
+<li>In remote mode, SSH access to the node as <code>root</code>, with
+<code>AllowStreamLocalForwarding</code> left at its OpenSSH default.</li>
+<li>In local mode, Plakar running as <code>root</code> on the node.</li>
+<li>Plakar v1.1.0 or later.</li>
 </ul>
 <p><strong>Typical use cases</strong></p>
 <ul>
@@ -4791,7 +4803,84 @@ produces.</p>
     </button>
   
 </h2>
-<p>The Proxmox integration is distributed as a Plakar package.</p>
+<p>The integration has two parts: the backup provider, installed on the Proxmox
+nodes, and the Plakar package, installed where Plakar runs.</p>
+
+
+<h3 id="installing-the-backup-provider" class="group pr-8">Installing the backup provider
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="installing-the-backup-provider"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<div class="admonition relative overflow-hidden rounded-lg border-l-4 my-3 px-4 py-3 shadow-sm" data-type="warning">
+      <div class="flex items-center gap-2 font-semibold text-inherit">
+        <div class="flex shrink-0 h-5 w-5 items-center justify-center text-lg"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M506.3 417l-213.3-364c-16.33-28-57.54-28-73.98 0l-213.2 364C-10.59 444.9 9.849 480 42.74 480h426.6C502.1 480 522.6 445 506.3 417zM232 168c0-13.25 10.75-24 24-24S280 154.8 280 168v128c0 13.25-10.75 24-23.1 24S232 309.3 232 296V168zM256 416c-17.36 0-31.44-14.08-31.44-31.44c0-17.36 14.07-31.44 31.44-31.44s31.44 14.08 31.44 31.44C287.4 401.9 273.4 416 256 416z"/></svg>
+</span></div>
+        <div class="grow">
+          Without the provider, backups of virtual machines fail.
+        </div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>Install it on every node before you install or upgrade the Plakar package.</p></div></div><p>On <strong>each node</strong> of the cluster, add the Plakar package repository and install
+the provider:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Shell</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ apt-get update
+</span></span><span class="line"><span class="cl">$ apt-get install -y curl gnupg2
+</span></span><span class="line"><span class="cl">$ curl -fsSL https://plakar.io/dist/keys/plakar-packages.gpg <span class="p">|</span> gpg --dearmor -o /usr/share/keyrings/plakar.gpg
+</span></span><span class="line"><span class="cl">$ <span class="nb">echo</span> <span class="s2">&#34;deb [signed-by=/usr/share/keyrings/plakar.gpg] https://plakar.io/dist/repos/deb/ stable main&#34;</span> <span class="p">|</span> tee /etc/apt/sources.list.d/plakar.list
+</span></span><span class="line"><span class="cl">$ apt-get update
+</span></span><span class="line"><span class="cl">$ apt-get install plakar-pve-provider</span></span></code></pre></div></div>
+<p>Once the provider is installed on all the nodes, declare the <code>plakar</code> storage.
+Proxmox shares the storage configuration across the cluster, so run this command
+once, on any node:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Shell</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ pvesm add plakar plakar --content backup</span></span></code></pre></div></div>
+<p>The storage holds no data. Plakar handles listing, retention and restore.</p>
+
+
+<h3 id="installing-the-plakar-package" class="group pr-8">Installing the Plakar package
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="installing-the-plakar-package"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
 <div class="tab__container w-full">
 <div class="tab__nav overflow-x-auto" role="tablist">
 <div class="flex gap-1 min-w-max"><button class="tab__button px-3 py-2 text-sm font-semibold border-b-2 border-transparent rounded-t-md bg-ui-neutral-100 hover:bg-ui-neutral-300 tab--active" role="tab" aria-selected="true" data-tab-index="0" data-tab-label="Pre-built package"><span class="flex items-center gap-1">Pre-built package</span></button><button class="tab__button px-3 py-2 text-sm font-semibold border-b-2 border-transparent rounded-t-md bg-ui-neutral-100 hover:bg-ui-neutral-300" role="tab" aria-selected="false" data-tab-index="1" data-tab-label="Building from source"><span class="flex items-center gap-1">Building from source</span></button></div>
@@ -4837,6 +4926,19 @@ simplest installation method.</p>
 </span></span>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar pkg add proxmox</span></span></code></pre></div></div>
+<p>To upgrade an existing installation:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Shell</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar pkg add -u proxmox</span></span></code></pre></div></div>
 <p>Verify installation:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
@@ -4872,7 +4974,7 @@ customization is required.</p>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar pkg build proxmox</span></span></code></pre></div></div>
 <p>A package archive will be created in the current directory (e.g.,
-<code>proxmox_v1.1.0-rc.1_darwin_arm64.ptar</code>).</p>
+<code>proxmox_v1.1.0_darwin_arm64.ptar</code>).</p>
 <p>Install the package:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
@@ -4885,7 +4987,7 @@ customization is required.</p>
       <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
 </span></span>
     </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar pkg add -allow-unsigned ./proxmox_v1.0.0_darwin_arm64.ptar</span></span></code></pre></div></div>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar pkg add -allow-unsigned ./proxmox_v1.1.0_darwin_arm64.ptar</span></span></code></pre></div></div>
 <p>Verify installation:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
@@ -4924,7 +5026,7 @@ customization is required.</p>
 </h2>
 <p>The integration supports two operating modes, selected with the <code>mode</code> option
 when configuring a source or destination.</p>
-<p>In <strong>local mode</strong>, Plakar runs directly on the Proxmox node alongside <code>vzdump</code>:</p>
+<p>In <strong>local mode</strong>, Plakar runs directly on the Proxmox node:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
     <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z"></path></svg>
@@ -4937,7 +5039,7 @@ when configuring a source or destination.</p>
 </span></span>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Proxmox node
-</span></span><span class="line"><span class="cl"> ├ vzdump
+</span></span><span class="line"><span class="cl"> ├ plakar-pve-provider
 </span></span><span class="line"><span class="cl"> └ plakar</span></span></code></pre></div></div>
 <p>In <strong>remote mode</strong>, Plakar runs on a separate machine and connects to the
 Proxmox node over SSH. A single Plakar instance can then back up multiple
@@ -4958,7 +5060,9 @@ hypervisors:</p>
 </span></span><span class="line"><span class="cl">     │ SSH
 </span></span><span class="line"><span class="cl">     ▼
 </span></span><span class="line"><span class="cl">Proxmox node
-</span></span><span class="line"><span class="cl">     └ vzdump</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="cl">     └ plakar-pve-provider</span></span></code></pre></div></div>
+<p>A source backs up the guests of the node it connects to. In a cluster, configure
+one source per node.</p>
 
 
 <h2 id="configuration" class="group pr-8">Configuration
@@ -4976,13 +5080,13 @@ hypervisors:</p>
     </button>
   
 </h2>
-<p>The source connector invokes <code>vzdump</code> on the Proxmox node, collects the
-resulting archive, and ingests it into a Kloset store with encryption and
-deduplication.</p>
-<p>The destination connector uploads a <code>vzdump</code> archive from a Plakar snapshot to a
-Proxmox node and restores it using native Proxmox tools: <code>qmrestore</code> for virtual
-machines and <code>pct restore</code> for containers. A restore can target every machine in
-a snapshot, or a single machine from a snapshot containing several.</p>
+<p>To back up a virtual machine, the source connector starts a <code>vzdump</code> task that
+targets the <code>plakar</code> storage. The provider exposes each disk to Plakar, which
+reads it and stores it as one raw image. To back up a container, the source
+connector runs <code>vzdump</code> and streams its output into the snapshot.</p>
+<p>The destination connector uploads the disk images or the container archive to
+the node and restores them with the native Proxmox tools: <code>qmrestore</code> for
+virtual machines and <code>pct restore</code> for containers.</p>
 
 
 <h4 id="backup-flow" class="group pr-8">Backup flow
@@ -5006,17 +5110,16 @@ flowchart LR
 
 subgraph Source["Proxmox Node"]
   Vzdump["vzdump"]
+  Provider["plakar-pve-provider"]
 end
 
 Plakar["Plakar"]
-
-Via["Retrieve archive via<br/>SSH"]
 
 Transform["Encrypt & deduplicate"]
 
 Store["Kloset Store"]
 
-Vzdump --> Via --> Plakar --> Transform --> Store
+Vzdump --> Provider -->|"Stream disks"| Plakar --> Transform --> Store
 </pre>
 
 <!-- prettier-ignore-end -->
@@ -5047,7 +5150,7 @@ Plakar["Plakar"]
 
 Transform["Decrypt & reconstruct"]
 
-Via["Push archive via<br/>SSH"]
+Via["Upload disks<br/>to the node"]
 
 subgraph Destination["Proxmox Node"]
   Restore["qmrestore / pct restore"]
@@ -5097,11 +5200,11 @@ Store --> Plakar --> Transform --> Via --> Restore
 			<tr>
 					<td><code>conn_username</code></td>
 					<td>Yes (remote)</td>
-					<td>SSH username on the Proxmox node.</td>
+					<td>SSH username on the Proxmox node. Must be <code>root</code>.</td>
 			</tr>
 			<tr>
 					<td><code>conn_method</code></td>
-					<td>No</td>
+					<td>Yes (remote)</td>
 					<td>Authentication method. <code>password</code> or <code>identity</code> for key-based auth.</td>
 			</tr>
 			<tr>
@@ -5119,9 +5222,152 @@ Store --> Plakar --> Transform --> Via --> Restore
 					<td>No</td>
 					<td>Content of the SSH private key, instead of <code>conn_identity_file</code>.</td>
 			</tr>
+			<tr>
+					<td><code>ssh_retry_count</code></td>
+					<td>No</td>
+					<td>Retries when an SSH channel fails to open, in remote mode. Defaults to <code>3</code>. <code>0</code> disables retries.</td>
+			</tr>
+			<tr>
+					<td><code>ssh_retry_delay</code></td>
+					<td>No</td>
+					<td>Delay between SSH retries, as a Go duration. Defaults to <code>2s</code>.</td>
+			</tr>
 	</tbody>
 </table>
 
+
+<h3 id="source-configuration" class="group pr-8">Source configuration
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="source-configuration"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Option</th>
+					<th>Required</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>vmid</code></td>
+					<td>Yes</td>
+					<td>ID of the VM or container to back up. Each snapshot holds one guest.</td>
+			</tr>
+			<tr>
+					<td><code>backup_mode</code></td>
+					<td>No</td>
+					<td><code>vzdump</code> mode: <code>snapshot</code>, <code>suspend</code> or <code>stop</code>. Defaults to <code>snapshot</code>. <code>stop</code> stops the guest during the backup.</td>
+			</tr>
+			<tr>
+					<td><code>fleecing_storage</code></td>
+					<td>No</td>
+					<td>Proxmox storage for the fleecing image of virtual machines, such as <code>local-lvm</code>. Defaults to the setting of <code>/etc/vzdump.conf</code>, else the storage of the VM&rsquo;s boot disk.</td>
+			</tr>
+			<tr>
+					<td><code>node</code></td>
+					<td>No</td>
+					<td>Name of the Proxmox node. The backup fails if the connected host is another node.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Proxmox requires fleecing for backups that go through a provider. While the
+backup runs, Proxmox copies to the fleecing image the blocks the guest
+overwrites. Prefer a thin storage that supports discard: Plakar then discards
+the blocks it has read, which keeps the image small.</p>
+<p>The <code>pool</code> and <code>all</code> options of earlier versions are removed. The source
+connector ignores them with a warning.</p>
+
+
+<h3 id="destination-configuration" class="group pr-8">Destination configuration
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="destination-configuration"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Option</th>
+					<th>Required</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>newid</code></td>
+					<td>No</td>
+					<td>VMID to restore the guest as. Defaults to the VMID in the snapshot.</td>
+			</tr>
+			<tr>
+					<td><code>unique</code></td>
+					<td>No</td>
+					<td>Gives the guest new MAC addresses, and a new SMBIOS UUID for VMs. Defaults to <code>true</code> with <code>newid</code>, <code>false</code> otherwise. Set it when the original guest still runs on the same network.</td>
+			</tr>
+			<tr>
+					<td><code>storage</code></td>
+					<td>No</td>
+					<td>Proxmox storage for <strong>all</strong> the disks. Defaults to the storage of the boot disk (VM) or of <code>rootfs</code> (container). A VM whose disks were on several storages comes back on one.</td>
+			</tr>
+			<tr>
+					<td><code>pool</code></td>
+					<td>No</td>
+					<td>Pool to put the guest in. It must exist. Defaults to the original pool, or no pool if it no longer exists.</td>
+			</tr>
+			<tr>
+					<td><code>start_on_restore</code></td>
+					<td>No</td>
+					<td>Starts the guest once restored. Defaults to <code>false</code>.</td>
+			</tr>
+			<tr>
+					<td><code>force_vm_restore</code></td>
+					<td>No</td>
+					<td>Replaces an existing guest with the same VMID. Defaults to <code>false</code>.</td>
+			</tr>
+			<tr>
+					<td><code>dump_dir</code></td>
+					<td>No</td>
+					<td>Directory on the node where Plakar uploads the disks and archives before the restore. Defaults to <code>/var/lib/vz/dump</code>. Plakar removes the files afterwards.</td>
+			</tr>
+			<tr>
+					<td><code>vmid</code></td>
+					<td>No</td>
+					<td>Guest to restore from a snapshot made with the old layout. Ignored for other snapshots.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The destination connector refuses to restore onto a VMID that already exists on
+the node, unless <code>force_vm_restore=true</code>.</p>
+<div class="admonition relative overflow-hidden rounded-lg border-l-4 my-3 px-4 py-3 shadow-sm" data-type="warning">
+      <div class="flex items-center gap-2 font-semibold text-inherit">
+        <div class="flex shrink-0 h-5 w-5 items-center justify-center text-lg"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M506.3 417l-213.3-364c-16.33-28-57.54-28-73.98 0l-213.2 364C-10.59 444.9 9.849 480 42.74 480h426.6C502.1 480 522.6 445 506.3 417zM232 168c0-13.25 10.75-24 24-24S280 154.8 280 168v128c0 13.25-10.75 24-23.1 24S232 309.3 232 296V168zM256 416c-17.36 0-31.44-14.08-31.44-31.44c0-17.36 14.07-31.44 31.44-31.44s31.44 14.08 31.44 31.44C287.4 401.9 273.4 416 256 416z"/></svg>
+</span></div>
+        <div class="grow">
+          <code>force_vm_restore=true</code> destroys the target guest.
+        </div>
+      </div><div class="admonition-content mt-3 text-base leading-relaxed text-inherit"><p>It stops the guest, then <strong>destroys its disks and configuration</strong> and replaces
+them with the backup. Everything written since the backup is lost. Combined
+with <code>newid</code>, it destroys whatever guest owns that VMID.</p></div></div>
 
 <h3 id="example" class="group pr-8">Example
     <button
@@ -5155,7 +5401,7 @@ Store --> Plakar --> Transform --> Via --> Restore
 </span></span></span><span class="line"><span class="cl">  <span class="nv">conn_username</span><span class="o">=</span>root <span class="se">\
 </span></span></span><span class="line"><span class="cl">  <span class="nv">conn_identity_file</span><span class="o">=</span>/path/to/key <span class="se">\
 </span></span></span><span class="line"><span class="cl">  <span class="nv">conn_method</span><span class="o">=</span>identity</span></span></code></pre></div></div>
-<p>Back up a single virtual machine by ID:</p>
+<p>Back up a virtual machine or a container by ID:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
     <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
@@ -5168,32 +5414,7 @@ Store --> Plakar --> Transform --> Via --> Restore
 </span></span>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar backup -o <span class="nv">vmid</span><span class="o">=</span><span class="m">101</span> @myProxmox</span></span></code></pre></div></div>
-<p>Back up all machines in a pool:</p>
-<div class="highlight-wrapper codeblock">
-  <div class="codeblock-title">
-    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
-</span></span>
-    <span class="codeblock-label">Shell</span>
-    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
-      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
-</span></span>
-      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
-</span></span>
-    </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar backup -o <span class="nv">pool</span><span class="o">=</span>prod @myProxmox</span></span></code></pre></div></div>
-<p>Back up the entire hypervisor:</p>
-<div class="highlight-wrapper codeblock">
-  <div class="codeblock-title">
-    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
-</span></span>
-    <span class="codeblock-label">Shell</span>
-    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
-      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
-</span></span>
-      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
-</span></span>
-    </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar backup -o all @myProxmox</span></span></code></pre></div></div>
+<p>To back up several guests, run one backup per guest.</p>
 <p>Register a Proxmox destination:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
@@ -5212,7 +5433,7 @@ Store --> Plakar --> Transform --> Via --> Restore
 </span></span></span><span class="line"><span class="cl">  <span class="nv">conn_username</span><span class="o">=</span>root <span class="se">\
 </span></span></span><span class="line"><span class="cl">  <span class="nv">conn_identity_file</span><span class="o">=</span>/path/to/key <span class="se">\
 </span></span></span><span class="line"><span class="cl">  <span class="nv">conn_method</span><span class="o">=</span>identity</span></span></code></pre></div></div>
-<p>Restore all machines in a snapshot:</p>
+<p>Restore the guest of a snapshot:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
     <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
@@ -5225,7 +5446,7 @@ Store --> Plakar --> Transform --> Via --> Restore
 </span></span>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar restore -to @myProxmox &lt;snapshot_id&gt;</span></span></code></pre></div></div>
-<p>Restore a single VM from a snapshot containing multiple machines:</p>
+<p>Restore a copy under another VMID while the original still runs:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
     <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
@@ -5237,7 +5458,69 @@ Store --> Plakar --> Transform --> Via --> Restore
       <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
 </span></span>
     </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar restore -to @myProxmox &lt;snapshot_id&gt;:/backup/qemu/101_myvm</span></span></code></pre></div></div>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar restore -o <span class="nv">newid</span><span class="o">=</span><span class="m">201</span> -o <span class="nv">storage</span><span class="o">=</span>local-lvm -to @myProxmox &lt;snapshot_id&gt;</span></span></code></pre></div></div>
+
+
+<h2 id="snapshot-layout" class="group pr-8">Snapshot layout
+    <button
+      type="button"
+      class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
+      data-anchor="snapshot-layout"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      data-pagefind-ignore>
+      <span class="heading-anchor-icon w-4.5 h-4.5"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"></path></svg>
+</span></span>
+      <span class="heading-anchor-done w-4.5 h-4.5 hidden"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  
+</h2>
+<p>A snapshot holds one guest. For a virtual machine:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Text</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">/manifest.json        VM configuration, firewall, pool and disk sizes
+</span></span><span class="line"><span class="cl">/vm-&lt;device&gt;.raw      one raw image per disk, e.g. vm-drive-scsi0.raw</span></span></code></pre></div></div>
+<p>For a container:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8V20.9932C21 21.5501 20.5552 22 20.0066 22H3.9934C3.44495 22 3 21.556 3 21.0082V2.9918C3 2.45531 3.4487 2 4.00221 2H14.9968L21 8ZM19 9H14V4H5V20H19V9ZM8 7H11V9H8V7ZM8 11H16V13H8V11ZM8 15H16V17H8V15Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Text</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">/vzdump-lxc-&lt;vmid&gt;-&lt;time&gt;.tar            container archive
+</span></span><span class="line"><span class="cl">/vzdump-lxc-&lt;vmid&gt;-&lt;time&gt;.tar_lxc.conf   its configuration
+</span></span><span class="line"><span class="cl">/vzdump-lxc-&lt;vmid&gt;-&lt;time&gt;.tar_pool.conf  its pool, if any</span></span></code></pre></div></div>
+<p>Snapshots made with versions before v1.1.0 stored a single <code>.vma</code> archive per VM
+under <code>/qemu/&lt;vmid&gt;_&lt;name&gt;/</code> or <code>/lxc/&lt;vmid&gt;_&lt;name&gt;/</code>, and could hold several
+guests. The destination connector still restores them. Select the guest with
+<code>-o vmid=&lt;id&gt;</code>:</p>
+<div class="highlight-wrapper codeblock">
+  <div class="codeblock-title">
+    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
+</span></span>
+    <span class="codeblock-label">Shell</span>
+    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
+      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
+</span></span>
+      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</span></span>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ plakar restore -o <span class="nv">vmid</span><span class="o">=</span><span class="m">101</span> -to @myProxmox &lt;snapshot_id&gt;</span></span></code></pre></div></div>
 
 
 <h2 id="limitations-and-scope" class="group pr-8">Limitations and scope
@@ -5255,12 +5538,10 @@ Store --> Plakar --> Transform --> Via --> Restore
     </button>
   
 </h2>
-<p>A backup captures virtual machine and container disk images, as produced by
-<code>vzdump</code>, along with the Proxmox configuration associated with each backed-up
-workload.</p>
-<p>Plakar relies on <code>vzdump</code> for snapshot consistency. For live machines, <code>vzdump</code>
-uses QEMU guest agent or suspend-resume to produce a consistent backup. Refer to
-the
+<p>Each backup reads the whole disk of a virtual machine. Deduplication limits what
+Plakar stores and sends to the data that changed, but not what it reads.</p>
+<p>Plakar relies on <code>vzdump</code> for consistency. For live machines, <code>vzdump</code> uses the
+QEMU guest agent or suspend-resume, depending on <code>backup_mode</code>. Refer to the
 <a href="https://pve.proxmox.com/wiki/Backup_and_Restore"  target="_blank" rel="noreferrer">Proxmox vzdump documentation</a>
 for details on consistency modes.</p>
 
@@ -5282,6 +5563,8 @@ for details on consistency modes.</p>
 </h2>
 <ul>
 <li><a href="https://pve.proxmox.com/wiki/Backup_and_Restore"  target="_blank" rel="noreferrer">Proxmox VE Backup and Restore</a></li>
+<li><a href="https://github.com/gillesdubois/plakar-pve-provider"  target="_blank" rel="noreferrer">Plakar Proxmox VE backup provider</a></li>
+<li><a href="/posts/2026-12-11/proxmox-integration-v1-1-0/" >Proxmox integration v1.1.0: native backup provider, streaming and real deduplication</a></li>
 <li><a href="/posts/2026-03-16/backing-up-proxmox-with-plakar-a-third-party-integration-built-in-a-few-days/" >Backing up Proxmox with Plakar: a third-party integration built in a few days</a></li>
 </ul>
 
@@ -5414,7 +5697,7 @@ for details on consistency modes.</p>
   
   <div class="flex items-center justify-between text-xs text-ui-neutral-400">
     
-      <span>Last updated: December 15, 2026</span>
+      <span>Last updated: December 16, 2026</span>
     
     
       <a href="https://github.com/PlakarKorp/plakar.io/issues/new" target="_blank" class="hover:text-ui-primary-500 transition-colors">
@@ -5434,7 +5717,7 @@ for details on consistency modes.</p>
   <nav class="toc docs-font text-sm">
     <p class="text-xs font-semibold text-ui-neutral-400 uppercase tracking-wide mb-3">On this page</p>
     <div class="toc-content text-ui-neutral-600">
-      <ul><li><a href="#installation">Installation</a></li><li><a href="#operating-modes">Operating modes</a></li><li><a href="#configuration">Configuration</a><ul><ul><li><a href="#backup-flow">Backup flow</a></li><li><a href="#restore-flow">Restore flow</a></li></ul></li><li><a href="#shared-configuration">Shared configuration</a></li><li><a href="#example">Example</a></li></ul></li><li><a href="#limitations-and-scope">Limitations and scope</a></li><li><a href="#see-also">See also</a></li></ul>
+      <ul><li><a href="#installation">Installation</a><ul><li><a href="#installing-the-backup-provider">Installing the backup provider</a></li><li><a href="#installing-the-plakar-package">Installing the Plakar package</a></li></ul></li><li><a href="#operating-modes">Operating modes</a></li><li><a href="#configuration">Configuration</a><ul><ul><li><a href="#backup-flow">Backup flow</a></li><li><a href="#restore-flow">Restore flow</a></li></ul></li><li><a href="#shared-configuration">Shared configuration</a></li><li><a href="#source-configuration">Source configuration</a></li><li><a href="#destination-configuration">Destination configuration</a></li><li><a href="#example">Example</a></li></ul></li><li><a href="#snapshot-layout">Snapshot layout</a></li><li><a href="#limitations-and-scope">Limitations and scope</a></li><li><a href="#see-also">See also</a></li></ul>
     </div>
 
     
