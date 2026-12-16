@@ -1,0 +1,5 @@
+{{- with resources.Get (printf "img/nestor/%s" .name) -}}
+  <span class="{{ $.class }} pointer-events-none select-none" aria-hidden="true">
+    {{- partial "components/image.html" (dict "resource" . "alt" "" "class" "w-full h-auto" "widths" (slice 160 320)) -}}
+  </span>
+{{- end -}}
