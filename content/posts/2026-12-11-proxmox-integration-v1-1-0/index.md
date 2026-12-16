@@ -99,6 +99,7 @@ Then use it as before, giving the VMID of the VM to back up:
 ```bash
 plakar source add myproxmox \
   proxmox+backup://hostname \
+  mode=remote \
   conn_method=password \
   conn_username=root \
   conn_password=xxx
