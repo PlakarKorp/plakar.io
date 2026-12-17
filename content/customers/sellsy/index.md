@@ -13,8 +13,8 @@ stats:
     label: "objects in one bucket of customer documents"
   - value: "35 TB"
     label: "snapshotted in full on every run, only the differences stored"
-  - value: "65% less storage"
-    label: "documents kept in 12 TB, deduplicated and compressed"
+  - value: "-65%"
+    label: "storage: documents kept in 12 TB, deduplicated and compressed"
 ---
 
 ## The customer
