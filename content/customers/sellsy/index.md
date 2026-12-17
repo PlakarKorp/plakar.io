@@ -9,12 +9,12 @@ draft: true
 objects: "170 million"
 list_calls: "170,000"
 stats:
-  - value: "200 million"
-    label: "objects, 35 TB of customer documents"
-  - value: "Full snapshots"
-    label: "of the 35 TB bucket on every run, only the differences stored"
+  - value: "170M+"
+    label: "objects in one bucket of customer documents"
+  - value: "35 TB"
+    label: "snapshotted in full on every run, only the differences stored"
   - value: "65% less storage"
-    label: "35 TB of documents kept in 12 TB, deduplicated and compressed"
+    label: "documents kept in 12 TB, deduplicated and compressed"
 ---
 
 ## The customer
