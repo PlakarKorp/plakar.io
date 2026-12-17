@@ -77,7 +77,7 @@ of the bucket every three days, each one browsable from the Control Plane.
 
 ![How Sellsy keeps snapshots of its documents in a second region: Plakar Control Plane, running on a virtual machine at Scaleway, deduplicates, compresses and encrypts objects from Scaleway Object Storage in the Paris region, then writes only new encrypted chunks to Object Storage in a second region.](how-it-works.png)
 
-{{< customer-quote name="Quentin Loupot" role="Head of Infrastructure, Sellsy" >}}
+{{< customer-quote name="Quentin Loupot" role="Head of Infrastructure, Sellsy" photo="img/general/quentin-loupot.png" >}}
 A replica is still a copy somewhere else at one point in time: no snapshots, no
 increments. One wrong move and it's gone. With Plakar, every run is a snapshot
 that production can't overwrite. {{< /customer-quote >}}
@@ -89,7 +89,7 @@ written: the first snapshot of the 35 TB bucket took about 12 TB, and each new
 snapshot only adds what changed. A snapshot's integrity can be checked without
 restoring it.
 
-{{< customer-quote name="Quentin Loupot" role="Head of Infrastructure, Sellsy" >}}
+{{< customer-quote name="Quentin Loupot" role="Head of Infrastructure, Sellsy" photo="img/general/quentin-loupot.png" >}}
 I've been looking for the right solution for months. S3 buckets are always used
 as backup destinations, yet no tool actually offers to back up the buckets
 themselves. We could have scripted a simple copy, but managing versioning,
