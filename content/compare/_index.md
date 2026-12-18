@@ -2,8 +2,8 @@
 title: "Compare Plakar with other backup tools"
 description:
   "How Plakar compares with Veeam, Rubrik, Cohesity, Commvault, Acronis, restic,
-  Borg, Kopia, rclone and Velero. Built from vendor documentation, with dated
-  sources."
+  Borg, Kopia, Duplicati, rclone and Velero. Built from vendor documentation,
+  with dated sources."
 lede:
   "Plakar is open source backup with an open data format, encryption keys only
   you hold, and connectors for VMs, Kubernetes and databases. Here is how it
@@ -90,36 +90,37 @@ matrices:
       - { name: "restic", slug: "restic" }
       - { name: "Borg", slug: "borg" }
       - { name: "Kopia", slug: "kopia" }
+      - { name: "Duplicati", slug: "duplicati" }
       - { name: "rclone", slug: "rclone" }
     rows:
       - capability: "Point-in-time snapshots with deduplication"
-        cells: ["yes", "yes", "yes", "yes", "no"]
+        cells: ["yes", "yes", "yes", "yes", "yes", "no"]
       - capability: "Encryption on by default"
-        cells: ["yes", "yes", "partial", "yes", "no"]
+        cells: ["yes", "yes", "partial", "yes", "yes", "no"]
       - capability: "Native connectors for VMs, Kubernetes and databases"
-        cells: ["yes", "no", "no", "no", "no"]
+        cells: ["yes", "no", "no", "no", "partial", "no"]
       - capability: "Agentless VMware vSphere backup"
-        cells: ["yes", "no", "no", "no", "no"]
+        cells: ["yes", "no", "no", "no", "no", "no"]
       - capability: "Google Drive, OneDrive, Dropbox and IMAP as sources"
-        cells: ["yes", "no", "no", "no", "partial"]
+        cells: ["yes", "no", "no", "no", "partial", "partial"]
       - capability: "S3 and object storage targets"
-        cells: ["yes", "yes", "partial", "yes", "yes"]
+        cells: ["yes", "yes", "partial", "yes", "yes", "yes"]
       - capability: "Restore into a different system"
-        cells: ["yes", "partial", "partial", "partial", "partial"]
+        cells: ["yes", "partial", "partial", "partial", "partial", "partial"]
       - capability: "Verify backups without restoring"
-        cells: ["yes", "yes", "yes", "yes", "partial"]
+        cells: ["yes", "yes", "yes", "yes", "yes", "partial"]
       - capability: "Built-in UI"
-        cells: ["yes", "no", "no", "yes", "partial"]
+        cells: ["yes", "no", "no", "yes", "yes", "partial"]
       - capability: "Built-in scheduler"
-        cells: ["no", "no", "no", "yes", "no"]
+        cells: ["no", "no", "no", "yes", "yes", "no"]
       - capability: "Windows support"
-        cells: ["yes", "yes", "partial", "yes", "yes"]
+        cells: ["yes", "yes", "partial", "yes", "yes", "yes"]
       - capability: "Data readable by a second, independent tool"
-        cells: ["no", "yes", "no", "no", "yes"]
+        cells: ["no", "yes", "no", "no", "partial", "yes"]
       - capability: "Every component open source"
-        cells: ["partial", "yes", "yes", "yes", "yes"]
+        cells: ["partial", "yes", "yes", "yes", "partial", "yes"]
       - capability: "Large community (10,000+ GitHub stars)"
-        cells: ["no", "yes", "yes", "yes", "yes"]
+        cells: ["no", "yes", "yes", "yes", "yes", "yes"]
 matrix_note:
   "Partial means the capability exists with limits: a separate product or
   add-on, a beta, a third-party tool, or narrower coverage. Borg object storage
@@ -130,8 +131,11 @@ matrix_note:
   VMware, Scaleway, Oracle) are free in Plakar Community. Plakar Control Plane
   access control: 20 roles, 2FA you can enforce per organization, an audit log,
   webhooks to your SIEM, legal hold and data residency. Single sign-on works
-  with OpenID Connect providers, not SAML yet. Each comparison page explains
-  every cell and lists its sources."
+  with OpenID Connect providers, not SAML yet. Duplicati's Microsoft 365, Google
+  Workspace and full-disk modules are source available and need a subscription.
+  Its volumes open with AES Crypt tools, but rebuilding files takes Duplicati or
+  its own Python restore script. Each comparison page explains every cell and
+  lists its sources."
 questions_title: "Six questions to ask any backup vendor"
 questions_intro:
   "The matrix is a start. These questions get at architecture: where the data
