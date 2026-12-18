@@ -1,8 +1,8 @@
 ---
 title: "Compare Plakar with other backup tools"
 description:
-  "How Plakar compares with Veeam, Rubrik, Cohesity, Commvault, restic, Borg,
-  Kopia, rclone and Velero. Built from vendor documentation, with dated
+  "How Plakar compares with Veeam, Rubrik, Cohesity, Commvault, Acronis, restic,
+  Borg, Kopia, rclone and Velero. Built from vendor documentation, with dated
   sources."
 lede:
   "Plakar is open source backup with an open data format, encryption keys only
@@ -10,7 +10,7 @@ lede:
   compares, including where other tools are ahead."
 aliases:
   - /solutions/compare/
-verified: "2026-12-08"
+verified: "2026-12-18"
 benefits:
   - icon: "ri/open-source-line"
     title: "Restore without us"
@@ -46,39 +46,40 @@ matrices:
       - { name: "Rubrik", slug: "rubrik" }
       - { name: "Cohesity", slug: "cohesity" }
       - { name: "Commvault", slug: "commvault" }
+      - { name: "Acronis", slug: "acronis" }
     rows:
       - capability: "Restore backups without the vendor's software"
-        cells: ["yes", "partial", "no", "no", "no"]
+        cells: ["yes", "partial", "no", "no", "no", "no"]
       - capability: "Client-side encryption, storage never sees keys"
-        cells: ["yes", "partial", "partial", "partial", "partial"]
+        cells: ["yes", "partial", "partial", "partial", "partial", "partial"]
       - capability: "Open source agents (Edges)"
-        cells: ["yes", "no", "no", "no", "no"]
+        cells: ["yes", "no", "no", "no", "no", "no"]
       - capability: "Self-hosted control plane, no SaaS required"
-        cells: ["yes", "yes", "partial", "yes", "yes"]
+        cells: ["yes", "yes", "partial", "yes", "yes", "yes"]
       - capability: "Vendor-maintained Terraform provider"
-        cells: ["yes", "no", "yes", "yes", "yes"]
+        cells: ["yes", "no", "yes", "yes", "yes", "no"]
       - capability: "Backup policies as code (GitOps)"
-        cells: ["yes", "partial", "yes", "partial", "partial"]
+        cells: ["yes", "partial", "yes", "partial", "partial", "partial"]
       - capability: "Kubernetes in the same product"
-        cells: ["yes", "partial", "yes", "partial", "yes"]
+        cells: ["yes", "partial", "yes", "partial", "yes", "no"]
       - capability: "VMware vSphere, agentless"
-        cells: ["yes", "yes", "yes", "yes", "yes"]
+        cells: ["yes", "yes", "yes", "yes", "yes", "yes"]
       - capability: "OpenStack as a native source"
-        cells: ["yes", "partial", "partial", "partial", "yes"]
+        cells: ["yes", "partial", "partial", "partial", "yes", "no"]
       - capability: "Proxmox VE as a native source"
-        cells: ["yes", "yes", "yes", "partial", "yes"]
+        cells: ["yes", "yes", "yes", "partial", "yes", "yes"]
       - capability: "Hyper-V and Nutanix AHV"
-        cells: ["no", "yes", "yes", "yes", "yes"]
+        cells: ["no", "yes", "yes", "yes", "yes", "yes"]
       - capability: "SaaS apps and cloud drives"
-        cells: ["partial", "yes", "yes", "yes", "yes"]
+        cells: ["partial", "yes", "yes", "yes", "yes", "yes"]
       - capability: "Ransomware and anomaly detection"
-        cells: ["no", "yes", "yes", "yes", "yes"]
+        cells: ["no", "yes", "yes", "yes", "yes", "yes"]
       - capability: "Access control (RBAC, MFA, audit log, SSO)"
-        cells: ["partial", "yes", "yes", "yes", "yes"]
+        cells: ["partial", "yes", "yes", "yes", "yes", "yes"]
       - capability: "Automated restore drills"
-        cells: ["partial", "yes", "yes", "yes", "yes"]
+        cells: ["partial", "yes", "yes", "yes", "yes", "yes"]
       - capability: "Free tier"
-        cells: ["yes", "partial", "no", "no", "no"]
+        cells: ["yes", "partial", "no", "no", "no", "no"]
   - id: "oss"
     title: "Plakar vs open source backup tools"
     intro:
@@ -216,14 +217,14 @@ faq:
   - q: "What types of backup tools exist, and what are the tradeoffs?"
     a:
       "There are four common types. Enterprise backup suites (Veeam, Rubrik,
-      Cohesity, Commvault) cover the widest range of workloads, but store data
-      in proprietary formats and are licensed per workload or per terabyte. Open
-      source backup tools (restic, Borg, Kopia) are free and encrypt on the
-      client, but back up files only and have no fleet management console. Sync
-      tools (rclone) copy files to cloud storage, but keep no snapshots and do
-      no deduplication. Plakar sits between the first two: an open source engine
-      with application connectors, plus an optional self-hosted Control Plane
-      for policies and access control."
+      Cohesity, Commvault, Acronis) cover the widest range of workloads, but
+      store data in proprietary formats and are licensed per workload or per
+      terabyte. Open source backup tools (restic, Borg, Kopia) are free and
+      encrypt on the client, but back up files only and have no fleet management
+      console. Sync tools (rclone) copy files to cloud storage, but keep no
+      snapshots and do no deduplication. Plakar sits between the first two: an
+      open source engine with application connectors, plus an optional
+      self-hosted Control Plane for policies and access control."
   - q: "Is Plakar open source?"
     a:
       "Plakar and its engine (Kloset), the SDK, Edge, the Terraform provider,
