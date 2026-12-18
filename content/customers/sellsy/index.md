@@ -1,15 +1,15 @@
 ---
-title: "How Sellsy backs up 170 million objects across two Scaleway regions"
+title: "How Sellsy backs up 150 million objects across two Scaleway regions"
 description:
   "A replica is not a backup. With Plakar, Sellsy keeps encrypted, verifiable
   snapshots of their customer data in a second Scaleway region."
 customer: "Sellsy"
 draft: true
 # The object count is set here, in the title and in the first stat.
-objects: "170 million"
-list_calls: "170,000"
+objects: "150 million"
+list_calls: "150,000"
 stats:
-  - value: "170M+"
+  - value: "150M+"
     label: "objects in one bucket of customer documents"
   - value: "35 TB"
     label: "snapshotted in full on every run, only the differences stored"
