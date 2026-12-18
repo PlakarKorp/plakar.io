@@ -74,7 +74,7 @@ table:
           {
             status: "yes",
             note:
-              "Plakar and the Kloset engine are ISC. Five connectors are closed
+              "Plakar and the Kloset engine are ISC. Six connectors are closed
               but free in Plakar Community. Prebuilt connector packages need a
               free account, or a build from source. No third-party reader yet.",
           }
@@ -291,8 +291,9 @@ table:
           {
             status: "partial",
             note:
-              "PostgreSQL, MySQL/MariaDB, MongoDB (open), SQL Server (closed
-              source, free in Plakar Community), etcd. No Oracle.",
+              "PostgreSQL, MySQL/MariaDB, MongoDB (open), SQL Server and Oracle
+              (closed source, free in Plakar Community; Oracle single instance,
+              no RAC), etcd.",
           }
         competitor:
           {
@@ -463,11 +464,11 @@ sections:
     plakar_text:
       "Plakar has connectors for VMware vSphere, Proxmox VE, Kubernetes
       (including KubeVirt VMs), OpenStack, PostgreSQL, MySQL/MariaDB, MongoDB,
-      SQL Server, etcd, Windows VSS and Active Directory, plus cloud drives and
-      IMAP. Each connector can be a source or a destination, so a snapshot of
-      one thing can be restored into another. VMware, VSS, Active Directory, SQL
-      Server and Scaleway are closed source, free in Plakar Community. MongoDB
-      and the others are open."
+      SQL Server, Oracle, etcd, Windows VSS and Active Directory, plus cloud
+      drives and IMAP. Each connector can be a source or a destination, so a
+      snapshot of one thing can be restored into another. VMware, VSS, Active
+      Directory, SQL Server, Oracle and Scaleway are closed source, free in
+      Plakar Community. MongoDB and the others are open."
     bullets:
       - "Borg create accepts paths, stdin and raw devices with read-special"
       - "borgmatic database hooks: PostgreSQL, MySQL/MariaDB, MongoDB, SQLite,
@@ -631,4 +632,6 @@ sources:
     url: "https://www.plakar.io/integrations/"
   - label: "Plakar cryptography review by Jean-Philippe Aumasson (2025)"
     url: "https://www.plakar.io/posts/2025-02-28/audit-of-plakar-cryptography/"
+  - label: "Plakar Oracle Database integration"
+    url: "https://www.plakar.io/docs/community/main/integrations/oracle/"
 ---

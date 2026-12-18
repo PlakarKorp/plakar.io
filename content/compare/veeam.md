@@ -218,9 +218,9 @@ table:
           {
             status: "partial",
             note:
-              "PostgreSQL, MySQL/MariaDB, MongoDB (open), SQL Server (closed
-              source, free in Plakar Community), etcd. No Oracle, SAP HANA or
-              Db2.",
+              "PostgreSQL, MySQL/MariaDB, MongoDB (open), SQL Server and Oracle
+              (closed source, free in Plakar Community; Oracle single instance,
+              no RAC), etcd. No SAP HANA or Db2.",
           }
         competitor:
           {
@@ -413,15 +413,15 @@ sections:
       works across hypervisors. Inline malware scanning, YARA rules and
       four-eyes authorization are built in, as are SAML SSO, Entra ID backup and
       AD Forest Recovery. Veeam also replicates VMs and offers continuous data
-      protection. For Hyper-V, Nutanix AHV, Oracle, SAP HANA and Microsoft 365,
-      Veeam has coverage Plakar does not."
+      protection. For Hyper-V, Nutanix AHV, SAP HANA and Microsoft 365, Veeam
+      has coverage Plakar does not."
     plakar_text:
       "Control Plane verifies snapshots with scheduled check tasks but does not
       boot them. It syncs snapshots between stores but does not replicate
       running VMs. There is no anomaly detection and no SAML single sign-on.
       Plakar SAS is ISO 27001 certified, but SOC 2 is still in progress.
-      Hyper-V, Nutanix, Oracle and SAP are not covered, and Microsoft 365 is
-      coming soon. If those are must-haves, Veeam is the safer choice today."
+      Hyper-V, Nutanix and SAP are not covered, and Microsoft 365 is coming
+      soon. If those are must-haves, Veeam is the safer choice today."
 choose_competitor:
   - "Your estate is mostly VMware, Hyper-V or Nutanix AHV and you need
     any-to-any instant recovery across them."
@@ -446,8 +446,8 @@ faq:
     a:
       "For OpenStack, Proxmox, Kubernetes, Linux and cloud storage estates it
       can be; validate with a timed restore test on your data. For large VMware
-      or Hyper-V estates that depend on SureBackup, Oracle or SAP plug-ins, or
-      Microsoft 365 backup, Veeam still covers more."
+      or Hyper-V estates that depend on SureBackup, SAP plug-ins, or Microsoft
+      365 backup, Veeam still covers more."
   - q: "Can I restore Plakar backups without Plakar Control Plane?"
     a:
       "Yes. Control Plane writes standard Kloset stores. The open source Plakar
@@ -545,4 +545,6 @@ sources:
     url: "https://registry.terraform.io/providers/plakarkorp/plakar/latest"
   - label: "Plakar cryptography review by Jean-Philippe Aumasson (2025)"
     url: "https://www.plakar.io/posts/2025-02-28/audit-of-plakar-cryptography/"
+  - label: "Plakar Oracle Database integration"
+    url: "https://www.plakar.io/docs/community/main/integrations/oracle/"
 ---

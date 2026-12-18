@@ -125,9 +125,9 @@ matrix_note:
   targets are in the 2.0 beta only. Veeam protects Red Hat OpenStack and
   Virtuozzo Hybrid Infrastructure, not other OpenStack distributions. Cohesity
   lists OpenStack as natively protected; its scope docs need a customer login.
-  Plakar's five closed connectors (Windows VSS, SQL Server, Active Directory,
-  VMware, Scaleway) are free in Plakar Community. Plakar Control Plane access
-  control: 20 roles, 2FA you can enforce per organization, an audit log,
+  Plakar's six closed connectors (Windows VSS, SQL Server, Active Directory,
+  VMware, Scaleway, Oracle) are free in Plakar Community. Plakar Control Plane
+  access control: 20 roles, 2FA you can enforce per organization, an audit log,
   webhooks to your SIEM, legal hold and data residency. Single sign-on works
   with OpenID Connect providers, not SAML yet. Each comparison page explains
   every cell and lists its sources."
@@ -228,9 +228,9 @@ faq:
     a:
       "Plakar and its engine (Kloset), the SDK, Edge, the Terraform provider,
       the Ansible collection and most connectors are open source under the ISC
-      licence. Five connectors are closed source and free in Plakar Community:
-      Windows VSS, SQL Server, Active Directory, VMware and Scaleway. Plakar
-      Control Plane and its Kubernetes Operator are commercial and closed
+      licence. Six connectors are closed source and free in Plakar Community:
+      Windows VSS, SQL Server, Active Directory, VMware, Scaleway and Oracle.
+      Plakar Control Plane and its Kubernetes Operator are commercial and closed
       source, with a free plan."
   - q: "How is Plakar different from enterprise backup suites?"
     a:
@@ -249,7 +249,7 @@ faq:
       format has a second, independent reader (rustic)."
   - q: "When is Plakar not the right choice?"
     a:
-      "When you need Hyper-V, Nutanix AHV, Oracle, SAP HANA, Microsoft 365
+      "When you need Hyper-V, Nutanix AHV, Oracle RAC, SAP HANA, Microsoft 365
       mailboxes, SharePoint or Salesforce backup, tape, SAML single sign-on or
       built-in ransomware detection today. In those cases an enterprise suite
       covers more. Microsoft 365 support is coming soon."

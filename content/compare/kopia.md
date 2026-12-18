@@ -72,9 +72,9 @@ table:
           {
             status: "yes",
             note:
-              "Plakar and its Kloset engine are ISC. Five connectors (VSS, SQL
-              Server, Active Directory, VMware, Scaleway) are closed source,
-              free in Plakar Community.",
+              "Plakar and its Kloset engine are ISC. Six connectors (VSS, SQL
+              Server, Active Directory, VMware, Scaleway, Oracle) are closed
+              source, free in Plakar Community.",
           }
         competitor:
           {
@@ -189,8 +189,8 @@ table:
             status: "yes",
             note:
               "PostgreSQL, MySQL/MariaDB, MongoDB and etcd are open connectors.
-              SQL Server is closed source and free in Plakar Community. No
-              Oracle.",
+              SQL Server and Oracle (single instance, no RAC) are closed source
+              and free in Plakar Community.",
           }
         competitor:
           {
@@ -345,13 +345,13 @@ sections:
       directory, a PostgreSQL database, a vSphere VM, a Kubernetes namespace or
       a Google Drive. The connector handles quiescing and the data format.
       Database connectors and VSS need the vendor tools on the host that runs
-      the backup. Four of the source connectors (VSS, SQL Server, Active
-      Directory, VMware) are closed source, free in Plakar Community. MongoDB,
-      PostgreSQL, MySQL, Kubernetes, Proxmox and OpenStack are open."
+      the backup. Five of the source connectors (VSS, SQL Server, Active
+      Directory, VMware, Oracle) are closed source, free in Plakar Community.
+      MongoDB, PostgreSQL, MySQL, Kubernetes, Proxmox and OpenStack are open."
     bullets:
       - "Kopia: files only, plus opt-in before and after action scripts"
-      - "Plakar: 36 integrations usable with open source Plakar, 31 of them open
-        source"
+      - "Plakar: connectors for VMs, databases, Kubernetes and cloud drives, all
+        usable with open source Plakar"
       - "Plakar connectors are symmetric: a source can also be a restore
         destination"
   - heading: "Reading your backups in ten years"
@@ -411,7 +411,7 @@ sections:
       ui. A store passphrase can only be changed by syncing to a new store.
       Immutability depends on the backend's object lock with no lock management
       in Plakar itself. The community is smaller (about 2,500 stars, 46
-      contributors), five connectors are closed, and the format has no reader
+      contributors), six connectors are closed, and the format has no reader
       outside the Plakar toolchain. If you back up files from many laptops and
       want a GUI with a scheduler, Kopia is the simpler choice today."
 choose_competitor:
@@ -541,4 +541,6 @@ sources:
     url: "https://www.plakar.io/integrations/"
   - label: "Plakar cryptography review by Jean-Philippe Aumasson (2025)"
     url: "https://www.plakar.io/posts/2025-02-28/audit-of-plakar-cryptography/"
+  - label: "Plakar Oracle Database integration"
+    url: "https://www.plakar.io/docs/community/main/integrations/oracle/"
 ---

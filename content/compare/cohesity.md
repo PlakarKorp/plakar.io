@@ -21,10 +21,9 @@ verdict:
   Its Helios console runs as SaaS or self-managed on-premises. Plakar Control
   Plane writes an open format open source Plakar can restore, protects
   Kubernetes, Proxmox and OpenStack with its own connectors, and keeps backup
-  policies in code. Pick Cohesity for large mixed estates with Microsoft 365,
-  Oracle or SAP HANA. Pick Plakar when you want to read your backups without the
-  vendor, keep backup policies in Git, and run Kubernetes, Proxmox or
-  OpenStack."
+  policies in code. Pick Cohesity for large mixed estates with Microsoft 365 or
+  SAP HANA. Pick Plakar when you want to read your backups without the vendor,
+  keep backup policies in Git, and run Kubernetes, Proxmox or OpenStack."
 highlights:
   - title: "Where the control plane runs"
     text:
@@ -218,9 +217,9 @@ table:
           {
             status: "partial",
             note:
-              "PostgreSQL, MySQL/MariaDB, MongoDB (open), SQL Server (closed
-              source, free in Plakar Community), etcd. No Oracle, SAP HANA or
-              Db2.",
+              "PostgreSQL, MySQL/MariaDB, MongoDB (open), SQL Server and Oracle
+              (closed source, free in Plakar Community; Oracle single instance,
+              no RAC), etcd. No SAP HANA or Db2.",
           }
         competitor:
           {
@@ -425,9 +424,9 @@ sections:
     plakar_text:
       "Control Plane deduplicates within a store, not across stores. There is no
       anomaly detection, no clean room and no SAML single sign-on. Plakar SAS is
-      ISO 27001 certified, but SOC 2 is still in progress. Oracle, SAP HANA,
-      Hyper-V, Nutanix AHV and tape are not covered, and Microsoft 365 is coming
-      soon. If those are must-haves, Cohesity is the safer choice today."
+      ISO 27001 certified, but SOC 2 is still in progress. SAP HANA, Hyper-V,
+      Nutanix AHV and tape are not covered, and Microsoft 365 is coming soon. If
+      those are must-haves, Cohesity is the safer choice today."
 choose_competitor:
   - "You run a large mixed estate with Microsoft 365, Google Workspace, Oracle
     or SAP HANA and want one vendor for all of it."
@@ -454,10 +453,9 @@ faq:
     a:
       "For Kubernetes, Proxmox, OpenStack, Linux, VMware and cloud storage
       estates it can be; validate with a timed restore test. For estates that
-      depend on Microsoft 365 backup, Oracle or SAP HANA agents, clean-room
-      recovery or native tape, Cohesity still covers more. Teams can run both
-      during a migration because Plakar stores are independent of the Cohesity
-      cluster."
+      depend on Microsoft 365 backup, SAP HANA agents, clean-room recovery or
+      native tape, Cohesity still covers more. Teams can run both during a
+      migration because Plakar stores are independent of the Cohesity cluster."
   - q: "Can I restore Plakar backups without Plakar Control Plane?"
     a:
       "Yes. Control Plane writes standard Kloset stores. The open source Plakar
@@ -544,4 +542,6 @@ sources:
     url: "https://www.plakar.io/integrations/msad/"
   - label: "Plakar integrations list"
     url: "https://www.plakar.io/integrations/"
+  - label: "Plakar Oracle Database integration"
+    url: "https://www.plakar.io/docs/community/main/integrations/oracle/"
 ---

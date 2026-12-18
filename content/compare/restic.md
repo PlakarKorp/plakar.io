@@ -71,9 +71,9 @@ table:
           {
             status: "yes",
             note:
-              "Plakar and its Kloset engine are ISC. Five connectors (VSS, SQL
-              Server, AD, VMware, Scaleway) are closed source, free in Plakar
-              Community.",
+              "Plakar and its Kloset engine are ISC. Six connectors (VSS, SQL
+              Server, AD, VMware, Scaleway, Oracle) are closed source, free in
+              Plakar Community.",
           }
         competitor:
           {
@@ -277,8 +277,8 @@ table:
             status: "partial",
             note:
               "PostgreSQL, MySQL/MariaDB, MongoDB and etcd (open). SQL Server
-              free in Plakar Community. No Oracle. The vendor client tools must
-              be on the host.",
+              and Oracle (single instance, no RAC) free in Plakar Community. The
+              vendor client tools must be on the host.",
           }
         competitor:
           {
@@ -483,8 +483,8 @@ sections:
       - "Connector list with licence per connector: /integrations/"
       - "Open connectors build with plakar pkg build; the SDK lets you write
         your own"
-      - "Five connectors are closed source and free in Plakar Community: Windows
-        VSS, SQL Server, Active Directory, VMware, Scaleway"
+      - "Six connectors are closed source and free in Plakar Community: Windows
+        VSS, SQL Server, Active Directory, VMware, Scaleway, Oracle"
   - heading: "Restore into something else"
     competitor_text:
       "restic restore writes files to a local path. restic dump writes a file or
@@ -534,7 +534,7 @@ sections:
       plain file backups, restic is the safe default."
     plakar_text:
       "Plakar has about 2,500 stars and 46 contributors. Only the Plakar
-      toolchain reads a Kloset store today. Five connectors are closed source,
+      toolchain reads a Kloset store today. Six connectors are closed source,
       free in Plakar Community, and pre-built packages, S3 and SFTP included,
       need a free login (or a build from source). Plakar has no scheduler and no
       UI-based scheduling either. If you only back up files and you value a long
@@ -580,10 +580,10 @@ faq:
   - q: "Is Plakar fully open source?"
     a:
       "Plakar, the Kloset engine and the SDK are ISC licensed. Most connectors
-      are open. Five connectors are closed source, free in Plakar Community:
-      Windows VSS, SQL Server, Active Directory, VMware and Scaleway. In 1.1.8
-      the web UI ships as a compiled build, and its source is on the main branch
-      of the repository. restic is BSD-2-Clause with no closed parts."
+      are open. Six connectors are closed source, free in Plakar Community:
+      Windows VSS, SQL Server, Active Directory, VMware, Scaleway and Oracle. In
+      1.1.8 the web UI ships as a compiled build, and its source is on the main
+      branch of the repository. restic is BSD-2-Clause with no closed parts."
   - q: "How does encryption compare?"
     a:
       "Both encrypt on the client with keys derived from your password, and the
@@ -596,7 +596,7 @@ faq:
       local, HTTP and ptar stores need nothing else. Pre-built packages (S3,
       SFTP, database and other connectors) need a free login to install; open
       source ones can be built from source with plakar pkg build instead. The
-      five closed connectors need the login."
+      six closed connectors need the login."
   - q: "How mature is Plakar compared with restic?"
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May
@@ -654,4 +654,6 @@ sources:
     url: "https://github.com/PlakarKorp/plakar"
   - label: "Plakar cryptography review by Jean-Philippe Aumasson (2025)"
     url: "https://www.plakar.io/posts/2025-02-28/audit-of-plakar-cryptography/"
+  - label: "Plakar Oracle Database integration"
+    url: "https://www.plakar.io/docs/community/main/integrations/oracle/"
 ---

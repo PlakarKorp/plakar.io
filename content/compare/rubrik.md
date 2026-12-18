@@ -251,9 +251,9 @@ table:
           {
             status: "partial",
             note:
-              "PostgreSQL, MySQL/MariaDB, MongoDB (open), SQL Server (closed
-              source, free in Plakar Community), etcd. No Oracle, SAP HANA or
-              Db2.",
+              "PostgreSQL, MySQL/MariaDB, MongoDB (open), SQL Server and Oracle
+              (closed source, free in Plakar Community; Oracle single instance,
+              no RAC), etcd. No SAP HANA or Db2.",
           }
         competitor:
           {
@@ -452,23 +452,23 @@ sections:
       Common Criteria EAL2+ and FIPS 140-3 validated cryptography are in place.
       Global deduplication works across the whole cluster. Enterprise Edition
       subscriptions of 250 TB or more can carry a ransomware recovery warranty
-      of up to $10 million. For Hyper-V, Nutanix AHV, Oracle, SAP HANA, Db2,
-      Microsoft 365 and Salesforce, Rubrik has coverage Plakar does not."
+      of up to $10 million. For Hyper-V, Nutanix AHV, SAP HANA, Db2, Microsoft
+      365 and Salesforce, Rubrik has coverage Plakar does not."
     plakar_text:
       "Control Plane verifies snapshots with scheduled check tasks but does not
       run recovery drills. There is no anomaly detection and no SAML single
       sign-on. Plakar SAS is ISO 27001 certified, but SOC 2 is still in
-      progress. Deduplication is per store. Hyper-V, Nutanix, Oracle, SAP, Db2
-      and SaaS applications are not covered. If those are must-haves, Rubrik is
-      the safer choice today."
+      progress. Deduplication is per store. Hyper-V, Nutanix, SAP, Db2 and SaaS
+      applications are not covered. If those are must-haves, Rubrik is the safer
+      choice today."
 choose_competitor:
   - "You need anomaly detection and threat hunting inside the backup pipeline,
     not bolted on."
   - "You need scheduled, reported recovery drills in an isolated environment."
   - "Your procurement requires FedRAMP, Common Criteria or FIPS 140-3 validated
     cryptography."
-  - "You back up Hyper-V, Nutanix AHV, Oracle, SAP HANA, Microsoft 365 or
-    Salesforce and want vendor-supported connectors."
+  - "You back up Hyper-V, Nutanix AHV, SAP HANA, Microsoft 365 or Salesforce and
+    want vendor-supported connectors."
   - "You want identity recovery for Active Directory, Entra ID and Okta from the
     same vendor."
 choose_plakar:
@@ -488,8 +488,8 @@ faq:
       "For Proxmox, OpenStack, Kubernetes, VMware, Linux and cloud storage
       estates it can be; validate with a timed restore test. If you depend on
       Rubrik's threat analytics, cyber recovery drills, compliance
-      certifications or its Oracle, SAP, Microsoft 365 and Salesforce coverage,
-      Rubrik still covers more."
+      certifications or its SAP, Microsoft 365 and Salesforce coverage, Rubrik
+      still covers more."
   - q: "Can I restore Plakar backups without Plakar Control Plane?"
     a:
       "Yes. Control Plane writes standard Kloset stores. The open source Plakar
@@ -577,4 +577,6 @@ sources:
     url: "https://developer.rubrik.com/Rubrik-Security-Cloud-API/API-Reference/types/inputs/CreateTapeTargetInput/"
   - label: "Plakar cryptography review by Jean-Philippe Aumasson (2025)"
     url: "https://www.plakar.io/posts/2025-02-28/audit-of-plakar-cryptography/"
+  - label: "Plakar Oracle Database integration"
+    url: "https://www.plakar.io/docs/community/main/integrations/oracle/"
 ---

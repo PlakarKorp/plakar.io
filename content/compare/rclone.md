@@ -70,9 +70,9 @@ table:
           {
             status: "yes",
             note:
-              "Plakar and its Kloset engine are ISC. Five connectors (VSS, SQL
-              Server, AD, VMware, Scaleway) are closed source, free in Plakar
-              Community.",
+              "Plakar and its Kloset engine are ISC. Six connectors (VSS, SQL
+              Server, AD, VMware, Scaleway, Oracle) are closed source, free in
+              Plakar Community.",
           }
         competitor:
           {
@@ -432,7 +432,7 @@ sections:
       honestly."
     plakar_text:
       "Plakar's community is far smaller (about 2,500 stars), there is no
-      third-party reader for the Kloset format, five connectors are closed
+      third-party reader for the Kloset format, six connectors are closed
       binaries, and there is no built-in scheduler. Plakar does not do two-way
       sync or serve a remote over another protocol. If you need to mirror or
       migrate files, not keep a history, rclone is the right tool."
