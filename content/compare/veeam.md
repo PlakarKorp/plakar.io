@@ -1,10 +1,11 @@
 ---
-title: "Plakar vs Veeam"
+title: "Veeam alternative: Plakar vs Veeam"
+linkTitle: "Plakar vs Veeam"
 slug: "veeam"
 description:
-  "Plakar Control Plane compared with Veeam Backup & Replication 13.2: open
-  engine and open format against a platform that covers 15 virtualization
-  platforms. Dated sources; the page says where Veeam wins."
+  "Looking for a Veeam alternative? Plakar Control Plane compared with Veeam
+  Backup & Replication 13.2 on Proxmox, VMware, Kubernetes, encryption and
+  licensing. Dated sources; the page says where Veeam wins."
 summary:
   "Veeam leads on hypervisor breadth and restore tooling, while Plakar offers an
   open format and policies as code."
@@ -16,12 +17,14 @@ competitor_short: "Veeam"
 competitor_version: "13.2"
 verified: "2026-12-08"
 verdict:
-  "Veeam covers 15 virtualization platforms and has mature restore tooling.
-  Plakar Control Plane gives you an open engine, an open data format you can
-  read without the vendor, and policies as code. Pick Veeam for breadth on
-  VMware and Hyper-V estates. Pick Plakar when you want backups that open source
-  software can read and restore, policies in Git, and OpenStack, Proxmox and
-  KubeVirt in one open engine."
+  "Plakar is a Veeam alternative for teams that run Proxmox, OpenStack,
+  Kubernetes and cloud storage, want backups encrypted before they leave the
+  source, and want a format open source software can restore without the vendor.
+  Veeam covers 15 virtualization platforms and has mature restore tooling: it
+  is still the better choice for large VMware, Hyper-V or Nutanix estates that
+  depend on instant recovery, SureBackup or Microsoft 365 backup. Plakar Control
+  Plane is self-hosted and free up to 500 GB, so you can run it next to Veeam
+  before you decide."
 highlights:
   - title: "Open engine, open format"
     text:
@@ -97,6 +100,24 @@ table:
             note:
               "Community Edition protects 10 workloads, sends telemetry, no
               support included.",
+          }
+      - capability: "Licensing unit"
+        hint: "What the bill grows with"
+        plakar:
+          {
+            status: "yes",
+            note:
+              "Control Plane is licensed on the volume of data you protect, not
+              per VM, per node or per connector. Kubernetes and KubeVirt are in
+              the same licence.",
+          }
+        competitor:
+          {
+            status: "partial",
+            note:
+              "Veeam Universal License counts workloads: one VM is one licence
+              and 500 GB of file data is one licence. Kasten for Kubernetes is
+              licensed separately, per worker node.",
           }
   - section: "Storage engine and security"
     rows:
@@ -185,8 +206,9 @@ table:
           {
             status: "partial",
             note:
-              "VMware vSphere (agentless), Proxmox VE, OpenStack, KubeVirt and
-              OpenShift Virtualization. No Hyper-V or Nutanix AHV.",
+              "VMware vSphere (agentless), Proxmox VE virtual machines and LXC
+              containers, OpenStack, KubeVirt and OpenShift Virtualization. No
+              Hyper-V or Nutanix AHV.",
           }
         competitor:
           {
@@ -194,7 +216,7 @@ table:
             note:
               "15 platforms including VMware, Hyper-V, AHV, Proxmox, XCP-ng and,
               since 13.2, Red Hat OpenStack. No other OpenStack distribution
-              listed.",
+              listed. The Proxmox VE plug-in does not back up LXC containers.",
           }
       - capability: "Kubernetes"
         plakar:
@@ -218,9 +240,10 @@ table:
           {
             status: "partial",
             note:
-              "PostgreSQL, MySQL/MariaDB, MongoDB (open), SQL Server and Oracle
-              (closed source, free in Plakar Community; Oracle single instance,
-              no RAC), etcd. No SAP HANA or Db2.",
+              "PostgreSQL, MySQL/MariaDB, MongoDB and etcd (open). SQL Server
+              and Oracle through RMAN (closed source, free to install). Oracle
+              covers single-instance container databases, not RAC. No SAP HANA
+              or Db2.",
           }
         competitor:
           {
@@ -342,7 +365,7 @@ table:
               applications.",
           }
 sections_intro:
-  "The table is a start. These four points decide most Veeam versus Plakar
+  "The table is a start. These five points decide most Veeam versus Plakar
   evaluations."
 sections:
   - heading: "Who can read your backups in ten years"
@@ -386,6 +409,32 @@ sections:
       - "Operator CRDs: Source, Store, Destination, ScheduleBackup,
         ScheduleSync, ScheduleCheck, Restore"
       - "Pre and post job hooks on Edges for application quiescing"
+  - heading: "Leaving VMware for Proxmox"
+    competitor_text:
+      "Veeam has had a Proxmox VE plug-in since version 12.2. It backs up
+      virtual machines with changed block tracking, replicates them and offers
+      instant recovery. Tracking restarts with a full read of allocated blocks
+      after a VM restart or after a snapshot is created or removed. The plug-in
+      does not back up LXC containers or VM templates, does not accept SSH
+      private keys or accounts with multi-factor authentication to reach the
+      Proxmox server, and needs a direct connection from the Proxmox server to
+      the backup server, without NAT."
+    plakar_text:
+      "Plakar registers as a Proxmox VE backup provider, on Proxmox VE 8.4 or
+      later. Backups run as regular vzdump tasks you can follow in the Proxmox
+      interface, for virtual machines and LXC containers. Plakar reads each
+      disk as a raw image and stores only the chunks it has not seen, encrypted.
+      A guest restores to its own cluster or to another one, under the same
+      VMID or a new one. During the migration the same store takes your VMware
+      backups, and a VMware backup can be restored as QCOW2 disks that run on
+      KVM. What is missing: instant recovery, replication of running VMs, and
+      skipping unchanged blocks at read time."
+    bullets:
+      - "One package per node (plakar-pve-provider), one storage declaration
+        for the cluster"
+      - "Local mode through an Edge on the node, or remote mode over SSH"
+      - "VMware disks read from a temporary vSphere snapshot over hotadd, nbd
+        or nfchttp"
   - heading: "OpenStack, Proxmox and KubeVirt"
     competitor_text:
       "Veeam supports 15 virtualization platforms. Since 13.2 that includes Red
@@ -404,9 +453,10 @@ sections:
       refuses servers that boot from a volume."
     bullets:
       - "OpenStack connector 1.1.7 released November 2026"
-      - "Kubernetes connector 1.1.14 with KubeVirt VMs, namespace remapping and
-        mTLS"
-      - "Proxmox connector built with a partner on top of vzdump"
+      - "Kubernetes connector 1.1.16: namespace resources and volume data in
+        one snapshot, single-volume restore, KubeVirt VMs"
+      - "Proxmox connector built with a partner as a Proxmox VE backup
+        provider"
   - heading: "Where Veeam is ahead today"
     competitor_text:
       "SureBackup verifies restores by booting them in a lab. Instant Recovery
@@ -420,19 +470,22 @@ sections:
       boot them. It syncs snapshots between stores but does not replicate
       running VMs. There is no anomaly detection and no SAML single sign-on.
       Plakar SAS is ISO 27001 certified, but SOC 2 is still in progress.
-      Hyper-V, Nutanix and SAP are not covered, and Microsoft 365 is coming
-      soon. If those are must-haves, Veeam is the safer choice today."
+      Hyper-V, Nutanix, SAP and Oracle RAC are not covered, and Microsoft 365
+      is coming soon. If those are must-haves, Veeam is the safer choice
+      today."
 choose_competitor:
   - "Your estate is mostly VMware, Hyper-V or Nutanix AHV and you need
     any-to-any instant recovery across them."
   - "You need automated restore testing that boots VMs (SureBackup) and inline
     malware scanning out of the box."
-  - "You back up Oracle, SAP HANA or Db2 and want vendor-supported plug-ins, or
-    Microsoft 365 mailboxes with Veeam Backup for Microsoft 365."
+  - "You back up SAP HANA, Db2 or Oracle RAC and want vendor-supported
+    plug-ins, or Microsoft 365 mailboxes with Veeam Backup for Microsoft 365."
   - "You already run Veeam and your team knows the console."
 choose_plakar:
   - "You want a backup format that open source software can read and restore,
     now and in ten years."
+  - "You are moving from VMware to Proxmox and want one store for both sides
+    of the migration, LXC containers included."
   - "You run OpenStack outside Red Hat's distributions, or want OpenStack,
     Proxmox and KubeVirt in one open engine."
   - "You manage infrastructure as code and want backup policies in Git, applied
@@ -442,12 +495,56 @@ choose_plakar:
   - "You want a self-hosted control plane with a free tier and an open source
     engine underneath."
 faq:
-  - q: "Is Plakar a replacement for Veeam?"
+  - q: "Is Plakar a Veeam alternative?"
     a:
       "For OpenStack, Proxmox, Kubernetes, Linux and cloud storage estates it
       can be; validate with a timed restore test on your data. For large VMware
-      or Hyper-V estates that depend on SureBackup, SAP plug-ins, or Microsoft
-      365 backup, Veeam still covers more."
+      or Hyper-V estates that depend on SureBackup, Oracle or SAP plug-ins, or
+      Microsoft 365 backup, Veeam still covers more."
+  - q: "Does Plakar do incremental backups of Proxmox VMs?"
+    a:
+      "Every backup after the first stores only new chunks, so it is
+      incremental in storage and in what travels to the store. Plakar still
+      reads each disk in full on the Proxmox node. Veeam's plug-in tracks
+      changed blocks and reads less, except after a VM restart or a snapshot
+      change."
+  - q: "Can I restore a single file from a VM backup?"
+    a:
+      "Not from the disk image. A VM restore point holds raw disk images and
+      Plakar restores the whole guest. For file-level restores, back up the
+      files themselves through the filesystem, SFTP, NFS or SMB connectors:
+      those restore points can be browsed and restored file by file. Veeam has
+      a file-level recovery browser for image backups."
+  - q: "Can I store backups on an NFS share?"
+    a:
+      "Not directly. Stores are S3 and S3-compatible object storage, Azure
+      Blob, Google Cloud Storage, SFTP and OCI registries. NFS and SMB shares
+      are sources and restore destinations. To land backups on a NAS, use its
+      S3 or SFTP service."
+  - q: "How is Plakar licensed compared with Veeam?"
+    a:
+      "Veeam Universal License counts workloads: one VM, one server or 500 GB
+      of file data each use one licence, and Kasten is licensed separately per
+      Kubernetes worker node. Plakar Control Plane is licensed on the volume of
+      data you protect, with a free plan up to 500 GB, and open source Plakar
+      is free. Which costs less depends on your mix of VMs and data, so run
+      both models on your own inventory."
+  - q: "Can a service provider run Plakar for several customers?"
+    a:
+      "Yes. One Control Plane holds a tree of organizations. Each organization
+      has its own inventories, policies, stores, members and storage quota,
+      and its users see only what belongs to it. Stores are encrypted per
+      store, with the keys you choose to hold."
+  - q: "Does Plakar alert on failed backups?"
+    a:
+      "Control Plane raises an alert when a backup of an SLA policy is missed
+      or has not started in its window, when a store fails an integrity check
+      and when a quota is reached. Alerts go by email and to a webhook, routed
+      by rules per alert type, policy and environment."
+  - q: "Does Plakar back up Microsoft 365?"
+    a:
+      "Not yet. It is coming soon. Today Veeam covers Microsoft 365 with a
+      separate product."
   - q: "Can I restore Plakar backups without Plakar Control Plane?"
     a:
       "Yes. Control Plane writes standard Kloset stores. The open source Plakar
@@ -474,6 +571,11 @@ faq:
       immutability comes from object lock on the storage backend. Veeam adds
       inline malware detection in every edition, and YARA scans, Threat Hunter
       and Recon on Advanced and Premium."
+cta_title: "Test it next to Veeam before the renewal"
+cta_text:
+  "Install the provider on one Proxmox cluster, back up a few guests, restore
+  one somewhere else. The engine is open source, so you can check every claim on
+  this page yourself."
 sources:
   - label: "Veeam Backup & Replication build numbers and versions (KB2680)"
     url: "https://www.veeam.com/kb2680"
@@ -533,6 +635,20 @@ sources:
     url: "https://docs.kasten.io/latest/usage/vm_protection/"
   - label: "Veeam Kasten Policy custom resource"
     url: "https://docs.kasten.io/latest/api/policies/"
+  - label: "Veeam Plug-in for Proxmox VE overview"
+    url: "https://helpcenter.veeam.com/docs/vbr/userguide/pve_overview.html?ver=13"
+  - label: "Veeam Plug-in for Proxmox VE considerations and limitations"
+    url: "https://helpcenter.veeam.com/docs/vbr/userguide/pve_limitations.html?ver=13"
+  - label: "Plakar Proxmox resource documentation"
+    url: "https://www.plakar.io/docs/control-plane/resources/hypervisor/proxmox/"
+  - label: "Plakar VMware resource documentation"
+    url: "https://www.plakar.io/docs/control-plane/resources/compute/vmware/"
+  - label: "Plakar Oracle integration"
+    url: "https://www.plakar.io/docs/community/main/integrations/oracle/"
+  - label: "Plakar Control Plane alerts"
+    url: "https://www.plakar.io/docs/control-plane/operations/alerts/"
+  - label: "Plakar Control Plane organizations"
+    url: "https://www.plakar.io/docs/control-plane/access-control/organizations/"
   - label: "Plakar OpenStack connector, limits"
     url: "https://github.com/PlakarKorp/integrations/blob/main/openstack/README.md"
   - label: "Plakar Active Directory integration"
@@ -545,6 +661,4 @@ sources:
     url: "https://registry.terraform.io/providers/plakarkorp/plakar/latest"
   - label: "Plakar cryptography review by Jean-Philippe Aumasson (2025)"
     url: "https://www.plakar.io/posts/2025-02-28/audit-of-plakar-cryptography/"
-  - label: "Plakar Oracle Database integration"
-    url: "https://www.plakar.io/docs/community/main/integrations/oracle/"
 ---
