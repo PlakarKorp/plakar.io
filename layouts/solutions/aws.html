@@ -1,482 +1,388 @@
 {{ define "main" }}
 
-{{ $dashboardEnterprise1 := resources.Get "img/general/dashboard-enterprise-1.png" }}
-{{ $laptop := resources.Get "img/general/laptop-plakar-demo.png" }}
+{{ $logo := resources.Get "img/logos/plakar-logo-icon.svg" }}
+{{ $marketplace := "https://aws.amazon.com/marketplace/pp/prodview-n3wsyckyby6vq" }}
+{{ $link := "text-ui-primary-600 font-semibold hover:text-ui-primary-700 transition-colors" }}
 
-<!-- Hero -->
-<section class="section-light-2 grid-background pt-38 pb-26 relative overflow-hidden">
-  <div class="absolute top-0 right-0 p-96 bg-[#FF9900]/5 rounded-full blur-[150px] pointer-events-none"></div>
+{{ $faq := slice
+  (dict "q" "Does this replace AWS Backup?" "a" "No. AWS Backup restores fast inside AWS and covers services Plakar does not. Plakar adds a copy at another provider, under other identities, encrypted with a passphrase AWS never sees. Most teams run both.")
+  (dict "q" "How much egress will I pay?" "a" "Full volume on the first backup, then only new chunks. Alan's public figure is 30 daily backups of about 20 TB in 5.4 TB. Run a week on your own data to get your number.")
+  (dict "q" "Can the copy be made immutable?" "a" "Yes, through Object Lock on the destination bucket. The storage provider enforces it. Plakar detects Object Lock when it creates the store.")
+  (dict "q" "Who holds the encryption keys?" "a" "You do. The store is encrypted with a passphrase you set. Control Plane reads it from your secret manager when a task runs. Plakar the company never receives it.")
+  (dict "q" "What if the Control Plane is compromised?" "a" "An attacker who controls it can stop backups and read what its credentials allow. They cannot delete locked objects in a bucket they have no account on. Running Control Plane outside AWS, with a read-scoped AWS key, keeps a breach of AWS from reaching it at all.")
+  (dict "q" "Can I restore into another cloud?" "a" "Yes. A bucket restores to any S3-compatible storage. A PostgreSQL or MySQL backup restores to any server of that engine, managed or not.")
+  (dict "q" "Does it back up EC2, EBS or DynamoDB?" "a" "No. The AWS inventory covers S3 buckets and RDS databases.")
+  (dict "q" "Can the copy stay in one country?" "a" "Yes. You choose the bucket and its region. Scaleway and OVHcloud both offer storage in French data centers.")
+  (dict "q" "Do I need agents on my instances?" "a" "No. Plakar reads S3 through the S3 API and RDS through a database connection.")
+}}
 
-  <div class="max-w-350 mx-auto px-4 flex flex-col lg:flex-row items-center gap-8 relative z-10">
-
-    <div class="flex-1 flex flex-col gap-8 text-left min-w-0">
-      <div class="flex flex-col gap-4">
-        <h2 class="text-ui-primary-600 font-mono text-sm font-bold uppercase tracking-widest">Plakar for AWS</h2>
-        <h1 class="font-medium text-3xl lg:text-5xl text-ui-neutral-900 leading-tighter">
-          Cloud-Native Resilience<br/>
-          <span class="text-ui-primary-500 whitespace-nowrap">Agentless &amp; Zero-Trust</span>
-        </h1>
-      </div>
-
-      <p class="text-ui-neutral-600 text-lg lg:text-xl max-w-xl">
-        Protect your AWS buckets and resources without deploying agents.
-        Manage your resilience from within your VPC, but keep the freedom to replicate copies <strong>outside of AWS</strong> for a bulletproof disaster recovery strategy.
-      </p>
-
-      <div class="flex flex-col sm:flex-row gap-4 mt-2">
-        {{ partial "components/buttons/base-button.html" (dict
-          "label" "Book a demo"
-          "labelShort" "Demo"
-          "class" "book-a-demo-modal-open"
-        ) }}
-        <a href="#features" class="px-6 py-3 rounded-lg border border-ui-neutral-300 bg-ui-white text-ui-neutral-900 font-medium hover:bg-ui-neutral-50 transition-colors shadow-sm text-center">
-          View Architecture
-        </a>
-      </div>
-
-      <div class="flex items-center gap-4 text-xs font-mono text-ui-neutral-500">
-        <span class="flex items-center gap-1">
-          <span class="w-2 h-2 bg-[#FF9900] rounded-full"></span> S3 Optimized
-        </span>
-        <span class="flex items-center gap-1">
-          <span class="w-2 h-2 bg-[#FF9900] rounded-full"></span> Cloud Exit Ready
-        </span>
-      </div>
+<!-- SECTION: hero -->
+<section class="section-light-2 grid-background pt-38 pb-20 relative overflow-hidden">
+  <div class="absolute top-0 right-0 p-64 bg-ui-primary-900/10 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="max-w-350 mx-auto px-4 flex flex-col items-center text-center gap-8 relative z-10">
+    <div class="max-w-5xl flex flex-col gap-4">
+      <p class="text-ui-primary-600 font-mono text-sm font-bold uppercase tracking-widest">AWS</p>
+      <h1 class="font-medium text-4xl lg:text-6xl text-ui-neutral-900 leading-tighter">Backup outside AWS for S3 and RDS</h1>
     </div>
-
-    <div class="flex-1 w-full relative flex justify-center lg:justify-end">
-      <div class="absolute inset-0 bg-ui-primary-500/10 blur-3xl -z-10 rounded-full"></div>
-        <div class="relative w-full max-w-xl lg:max-w-max">
-          {{ partial "components/image.html" (dict "resource" $dashboardEnterprise1 "alt" "Plakar AWS Dashboard" "class" "w-full h-auto rounded-md shadow-md hover:scale-[1.02] transition-transform duration-500 border border-ui-neutral-200/50") }}
-        </div>
+    <p class="max-w-3xl text-ui-neutral-600 text-lg lg:text-xl">
+      Plakar Control Plane copies your S3 buckets and RDS databases to object storage at another provider. Data is encrypted before it leaves AWS, with a passphrase you hold. Only chunks the store has not seen make the trip. Put the store behind Object Lock, in an account your AWS administrators cannot open, and the copy outlives the AWS account itself.
+    </p>
+    <p class="max-w-3xl text-ui-neutral-600 text-lg">
+      AWS Backup stays where it is, for fast restores inside AWS. This is the copy for the day that is not enough.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 mt-2 items-center">
+      {{ partial "components/buttons/base-button.html" (dict
+        "label" "Book a demo" "class" "book-a-demo-modal-open" "icon" "ri/calendar-event-line"
+      ) }}
+      {{ partial "components/buttons/base-button.html" (dict
+        "label" "Deploy from AWS Marketplace" "href" $marketplace "target" "_blank" "icon" "ri/external-link-line"
+        "bgColor" "bg-ui-white" "bgHoverColor" "bg-ui-neutral-100" "textColor" "text-ui-neutral-900" "textHoverColor" "text-ui-neutral-900" "border" "border" "borderColor" "border-ui-neutral-300"
+      ) }}
     </div>
-
   </div>
 </section>
 
-<!-- Hardened AMI -->
-<section class="section-dark-1 py-14 lg:pt-20 lg:pb-24 border-y border-neutral-800 relative overflow-hidden">
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-150 h-75 bg-[#FF9900]/10 blur-[100px] rounded-full pointer-events-none"></div>
-
+<!-- SECTION: question -->
+<section class="section-dark-1 py-14 lg:py-24 border-y border-neutral-800 relative overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-150 h-75 bg-primary-900/20 blur-[100px] rounded-full pointer-events-none"></div>
   <div class="max-w-350 mx-auto px-4 relative z-10 flex flex-col gap-12">
-
-    <div class="text-center max-w-4xl mx-auto space-y-4 pt-5">
-      <h2 class="font-medium text-3xl lg:text-5xl text-white leading-tighter">
-        Shipped as a <span class="text-primary-500">Hardened AMI</span>
-      </h2>
-      <p class="text-lg text-neutral-400 leading-relaxed">
-        Skip the configuration hell. Plakar Control Plane is delivered as a production-ready, immutable Amazon Machine Image designed for Zero-Trust VPCs.
-        <span class="text-white font-medium">Launch. Connect. Secure.</span>
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <p class="text-primary-500 font-mono text-sm font-bold uppercase tracking-widest">The question someone will ask you</p>
+      <h2 class="font-medium text-3xl lg:text-5xl text-white leading-tighter">&quot;What if we lose AWS?&quot;</h2>
+      <p class="text-lg text-neutral-400">
+        It comes from an auditor, a customer contract or the board, and &quot;we have snapshots&quot; does not answer it. Snapshots, AWS Backup vaults and the dumps your databases write to S3 all live under the same organization, the same root account and the same bill. <a href="/solutions/ransomware-recovery/" class="text-primary-400 font-semibold hover:text-primary-300 transition-colors">One compromised admin role</a>, one suspended account or one bad Terraform apply reaches all of them.
       </p>
+      <p class="text-lg text-neutral-400">An independent copy has three properties:</p>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="bg-neutral-800/50 border border-neutral-700 p-6 rounded-xl flex flex-col gap-4 hover:bg-neutral-800 transition-colors group">
-        <div class="w-12 h-12 p-2 bg-neutral-900 rounded-lg flex items-center justify-center text-[#FF9900] border border-neutral-700 group-hover:border-[#FF9900]/50 transition-colors">
-          {{ partial "icon.html" "ri/cloud-line" }}
-        </div>
-        <div>
-          <h3 class="text-white font-bold text-lg mb-2">Native AWS Marketplace</h3>
-          <p class="text-neutral-400 text-sm leading-relaxed">
-            Deploy directly into your private subnet from the <strong>AWS Marketplace</strong>. No EC2 configuration, no manual OS installation, no dependency management.
-          </p>
-        </div>
-      </div>
-
-      <div class="bg-neutral-800/50 border border-neutral-700 p-6 rounded-xl flex flex-col gap-4 hover:bg-neutral-800 transition-colors group">
-        <div class="w-12 h-12 p-2 bg-neutral-900 rounded-lg flex items-center justify-center text-green-500 border border-neutral-700 group-hover:border-green-500/50 transition-colors">
-          {{ partial "icon.html" "ri/lock-2-line" }}
-        </div>
-        <div>
-          <h3 class="text-white font-bold text-lg mb-2">Immutable Linux OS</h3>
-          <p class="text-neutral-400 text-sm leading-relaxed">
-            Runs on a stripped-down, <strong>read-only Linux kernel</strong>. SSH disabled by default, no package managers, no drift. Updates are atomic and cryptographically signed.
-          </p>
-        </div>
-      </div>
-
-      <div class="bg-neutral-800/50 border border-neutral-700 p-6 rounded-xl flex flex-col gap-4 hover:bg-neutral-800 transition-colors group">
-        <div class="w-12 h-12 p-2 bg-neutral-900 rounded-lg flex items-center justify-center text-primary-500 border border-neutral-700 group-hover:border-primary-500/50 transition-colors">
-          {{ partial "icon.html" "ri/share-forward-line" }}
-        </div>
-        <div>
-          <h3 class="text-white font-bold text-lg mb-2">Zero-Knowledge Architecture</h3>
-          <p class="text-neutral-400 text-sm leading-relaxed">
-            The AMI acts as a <strong>Blind Proxy</strong> inside your VPC. It orchestrates snapshots to S3/Glacier, but encryption keys remain with the source agents.
-          </p>
-        </div>
-      </div>
-    </div>
-
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {{ range (slice
+        (dict "icon" "ri/global-line" "title" "Another provider." "body" "Not another region of the same one.")
+        (dict "icon" "ri/team-line" "title" "Other identities." "body" "Nobody who can delete production can delete the copy.")
+        (dict "icon" "ri/key-2-line" "title" "Your keys." "body" "The provider holding the copy cannot read it.")
+      ) }}
+        <li class="bg-neutral-800/50 border border-neutral-700 p-6 rounded-xl flex flex-col gap-4">
+          <div class="w-10 h-10 p-2 bg-neutral-900 rounded-lg flex items-center justify-center text-primary-400 border border-neutral-700">{{ partial "icon.html" .icon }}</div>
+          <p class="text-neutral-400 text-sm leading-relaxed"><strong class="block text-white font-bold text-lg mb-2">{{ .title }}</strong> {{ .body }}</p>
+        </li>
+      {{ end }}
+    </ul>
   </div>
 </section>
 
-<!-- Agentless -->
-<section class="section-light-1 py-14 lg:py-24 border-b border-ui-neutral-200">
-  <div class="max-w-350 mx-auto px-4 text-center flex flex-col gap-10">
-
-    <div class="flex flex-col gap-4 mx-auto">
-      <h2 class="font-medium text-3xl lg:text-5xl text-ui-neutral-900">
-        Stop Managing Backup Agents
-      </h2>
-      <p class="text-ui-neutral-600 text-lg leading-relaxed">
-        Discovery and protection happen at the API level. Plakar connects directly to your AWS resources using native data streams. No agents to install, update, or debug on your instances.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="flex flex-col items-center gap-3">
-        <div class="w-12 h-12 p-2 rounded-full bg-ui-white border border-ui-neutral-200 shadow-sm flex items-center justify-center text-[#FF9900]">
-          {{ partial "icon.html" "ri/global-line" }}
-        </div>
-        <h3 class="text-ui-neutral-900 font-bold">Auto-Discovery</h3>
-        <p class="text-sm text-ui-neutral-600">Automatically detects new buckets and resources across your accounts and regions.</p>
-      </div>
-
-      <div class="flex flex-col items-center gap-3">
-        <div class="w-12 h-12 p-2 rounded-full bg-ui-white border border-ui-neutral-200 shadow-sm flex items-center justify-center text-[#FF9900]">
-          {{ partial "icon.html" "ri/cloud-line" }}
-        </div>
-        <h3 class="text-ui-neutral-900 font-bold">Native AWS Objects Support</h3>
-        <p class="text-sm text-ui-neutral-600">Seamlessly back up S3 buckets and cloud-native assets without complex scripting.</p>
-      </div>
-
-      <div class="flex flex-col items-center gap-3">
-        <div class="w-12 h-12 p-2 rounded-full bg-ui-white border border-ui-neutral-200 shadow-sm flex items-center justify-center text-[#FF9900]">
-          {{ partial "icon.html" "ri/shield-keyhole-line" }}
-        </div>
-        <h3 class="text-ui-neutral-900 font-bold">Zero Impact</h3>
-        <p class="text-sm text-ui-neutral-600">Perform backups without consuming CPU or RAM on your production workloads.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- Enterprise-Grade Management -->
-<section id="features" class="section-light-2 py-14 lg:py-32">
+<!-- SECTION: architectures -->
+<section class="section-light-1 grid-background py-14 lg:py-28">
   <div class="max-w-350 mx-auto px-4 flex flex-col gap-12">
-
-    <div class="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-ui-neutral-200 pb-8">
-      <div class="max-w-2xl">
-        <h2 class="text-3xl lg:text-5xl font-medium text-ui-neutral-900 leading-tighter">
-          Enterprise-Grade Management
-        </h2>
-        <p class="mt-4 text-lg text-ui-neutral-600 leading-relaxed">
-          Full visibility and control over your AWS resilience strategy.
-        </p>
-      </div>
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <p class="text-ui-primary-600 font-mono text-sm font-bold uppercase tracking-widest">Two ways to set it up</p>
+      <h2 class="font-medium text-3xl lg:text-5xl text-ui-neutral-900 leading-tighter">Pick where the control plane lives</h2>
     </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="bg-ui-white border border-ui-neutral-200 p-8 rounded-2xl flex flex-col gap-4 shadow-sm hover:border-ui-primary-500 transition-colors">
-        <div class="w-10 h-10 p-1 bg-ui-primary-50 text-ui-primary-600 rounded flex items-center justify-center">
-          {{ partial "icon.html" "ri/dashboard-3-line" }}
-        </div>
-        <h3 class="font-bold text-xl text-ui-neutral-900">Unified Posture Dashboard</h3>
+      <article class="bg-ui-white border border-ui-neutral-200 p-6 lg:p-8 rounded-2xl flex flex-col gap-5 shadow-sm">
+        <h3 class="font-bold text-xl text-ui-neutral-900">Control Plane inside AWS</h3>
         <p class="text-ui-neutral-600">
-          Aggregates metadata from all AWS regions into a single pane of glass. Visualize protection status and storage consumption in real-time.
+          Launch the AMI from AWS Marketplace into a private subnet. It reads the account through the IAM role of its instance, so there are no access keys to rotate. The store is a bucket at <a href="/integrations/scaleway/" class="{{ $link }}">Scaleway</a>, <a href="/integrations/ovhcloud/" class="{{ $link }}">OVHcloud</a> or any S3-compatible provider, and the store passphrase sits in that provider's secret manager or in Vault.
         </p>
-      </div>
+        <p class="text-ui-neutral-600"><strong class="text-ui-neutral-900">Good when:</strong> you want the shortest path and your threat is losing AWS data, not losing the AWS account.</p>
+        <div class="technology-illustration w-full max-w-md mx-auto mt-auto pt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 446" role="img" aria-label="Control Plane inside AWS. In the AWS account, Plakar Control Plane runs on EC2 with an IAM role and reads the S3 buckets and RDS databases. It sends encrypted chunks to a store bucket at the second provider, where the secret manager also sits." font-family="Inter, system-ui, sans-serif" class="w-full h-auto">
+            <defs>
+              <marker id="aws-inside-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="rgb(82,76,255)"/>
+              </marker>
+            </defs>
 
-      <div class="bg-ui-white border border-ui-neutral-200 p-8 rounded-2xl flex flex-col gap-4 shadow-sm hover:border-ui-primary-500 transition-colors">
-        <div class="w-10 h-10 p-1 bg-ui-primary-50 text-ui-primary-600 rounded flex items-center justify-center">
-          {{ partial "icon.html" "ri/flow-chart" }}
+            <text x="20" y="26" font-size="15" font-weight="600" fill="rgb(28,28,30)">AWS account</text>
+            <rect x="20" y="40" width="420" height="196" rx="14" fill="#fff" stroke="rgb(231,230,240)" stroke-width="2"/>
+
+            <g stroke="rgb(231,230,240)">
+              <rect x="40" y="62" width="150" height="50" rx="8" fill="rgb(245,244,251)"/>
+              <rect x="40" y="120" width="150" height="50" rx="8" fill="rgb(245,244,251)"/>
+            </g>
+            <g font-size="14" font-weight="600" fill="rgb(79,78,102)">
+              <text x="54" y="92">S3 buckets</text>
+              <text x="54" y="150">RDS databases</text>
+            </g>
+
+            <g fill="none" stroke="rgb(82,76,255)" stroke-width="2" stroke-linecap="round">
+              <path d="M196 62 H204 V170 H196"/>
+              <path d="M204 116 H240" stroke-dasharray="5 5" marker-end="url(#aws-inside-arrow)"/>
+              <path d="M335 240 V304" marker-end="url(#aws-inside-arrow)"/>
+            </g>
+
+            <rect x="250" y="62" width="170" height="108" rx="8" fill="rgb(218,217,255)"/>
+            <rect x="264" y="76" width="32" height="32" rx="6" fill="white"/>
+            <image href="{{ $logo.RelPermalink }}" x="268" y="80" width="24" height="24"/>
+            <text x="264" y="134" font-size="15" font-weight="600" fill="rgb(82,76,255)">Control Plane</text>
+            <text x="264" y="154" font-size="12" fill="rgb(79,78,102)">on EC2</text>
+            <rect x="250" y="178" width="170" height="38" rx="8" fill="rgb(82,76,255)"/>
+            <text x="264" y="202" font-size="14" font-weight="600" fill="#fff">IAM role</text>
+
+            <text x="323" y="278" text-anchor="end" font-size="13" font-weight="600" fill="rgb(82,76,255)">encrypted chunks</text>
+
+            <text x="20" y="296" font-size="15" font-weight="600" fill="rgb(28,28,30)">Second provider</text>
+            <rect x="20" y="310" width="420" height="116" rx="14" fill="#fff" stroke="rgb(82,76,255)" stroke-width="2"/>
+            <rect x="40" y="332" width="150" height="72" rx="8" fill="rgb(79,78,102)"/>
+            <text x="54" y="373" font-size="14" font-weight="600" fill="#fff">Secret manager</text>
+            <rect x="250" y="332" width="170" height="72" rx="8" fill="rgb(218,217,255)"/>
+            <text x="264" y="373" font-size="15" font-weight="600" fill="rgb(82,76,255)">Store bucket</text>
+          </svg>
         </div>
-        <h3 class="font-bold text-xl text-ui-neutral-900">Policy-Driven Orchestration</h3>
-        <p class="text-ui-neutral-600">
-          Define SLA and retention policies globally. The orchestrator handles scheduling and alerts you immediately if a backup job misses its window.
-        </p>
-      </div>
+      </article>
 
-      <div class="bg-ui-white border border-ui-neutral-200 p-8 rounded-2xl flex flex-col gap-4 shadow-sm hover:border-ui-primary-500 transition-colors">
-        <div class="w-10 h-10 p-1 bg-ui-primary-50 text-ui-primary-600 rounded flex items-center justify-center">
-          {{ partial "icon.html" "ri/organization-chart" }}
+      <article class="bg-ui-white border border-ui-neutral-200 p-6 lg:p-8 rounded-2xl flex flex-col gap-5 shadow-sm">
+        <h3 class="font-bold text-xl text-ui-neutral-900">Control Plane outside AWS</h3>
+        <p class="text-ui-neutral-600">
+          Run Control Plane at the second provider or on premises. It reaches AWS with a read-scoped access key. Nothing inside AWS can change a schedule, a retention rule or a store.
+        </p>
+        <p class="text-ui-neutral-600"><strong class="text-ui-neutral-900">Good when:</strong> the copy has to survive someone who owns your AWS organization.</p>
+        <div class="technology-illustration w-full max-w-md mx-auto mt-auto pt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 446" role="img" aria-label="Control Plane outside AWS. Plakar Control Plane, the store bucket and the secret manager all sit at the second provider. Control Plane reads the S3 buckets and RDS databases of the AWS account over AWS APIs." font-family="Inter, system-ui, sans-serif" class="w-full h-auto">
+            <defs>
+              <marker id="aws-outside-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="rgb(82,76,255)"/>
+              </marker>
+            </defs>
+
+            <text x="20" y="26" font-size="15" font-weight="600" fill="rgb(28,28,30)">AWS account</text>
+            <rect x="20" y="40" width="420" height="94" rx="14" fill="#fff" stroke="rgb(231,230,240)" stroke-width="2"/>
+            <g stroke="rgb(231,230,240)">
+              <rect x="40" y="62" width="180" height="50" rx="8" fill="rgb(245,244,251)"/>
+              <rect x="240" y="62" width="180" height="50" rx="8" fill="rgb(245,244,251)"/>
+            </g>
+            <g font-size="14" font-weight="600" fill="rgb(79,78,102)">
+              <text x="54" y="92">S3 buckets</text>
+              <text x="254" y="92">RDS databases</text>
+            </g>
+
+            <g fill="none" stroke="rgb(82,76,255)" stroke-width="2" stroke-linecap="round">
+              <path d="M330 138 V232" stroke-dasharray="5 5" marker-end="url(#aws-outside-arrow)"/>
+            </g>
+            <text x="318" y="172" text-anchor="end" font-size="13" font-weight="600" fill="rgb(82,76,255)">reads over AWS APIs</text>
+
+            <text x="20" y="204" font-size="15" font-weight="600" fill="rgb(28,28,30)">Second provider</text>
+            <rect x="20" y="218" width="420" height="208" rx="14" fill="#fff" stroke="rgb(82,76,255)" stroke-width="2"/>
+
+            <rect x="40" y="240" width="180" height="108" rx="8" fill="rgb(79,78,102)"/>
+            <text x="54" y="299" font-size="14" font-weight="600" fill="#fff">Secret manager</text>
+
+            <rect x="240" y="240" width="180" height="108" rx="8" fill="rgb(218,217,255)"/>
+            <rect x="254" y="254" width="32" height="32" rx="6" fill="white"/>
+            <image href="{{ $logo.RelPermalink }}" x="258" y="258" width="24" height="24"/>
+            <text x="254" y="318" font-size="15" font-weight="600" fill="rgb(82,76,255)">Control Plane</text>
+
+            <rect x="40" y="364" width="380" height="42" rx="8" fill="rgb(218,217,255)"/>
+            <text x="54" y="390" font-size="15" font-weight="600" fill="rgb(82,76,255)">Store bucket</text>
+          </svg>
         </div>
-        <h3 class="font-bold text-xl text-ui-neutral-900">Advanced RBAC &amp; Multi-Tenancy</h3>
-        <p class="text-ui-neutral-600">
-          Create isolated environments for different teams. Define granular roles (Admin, Operator, Viewer) to enforce least-privilege access.
-        </p>
-      </div>
+      </article>
 
-      <div class="bg-ui-white border border-ui-neutral-200 p-8 rounded-2xl flex flex-col gap-4 shadow-sm hover:border-ui-primary-500 transition-colors">
-        <div class="w-10 h-10 p-1 bg-ui-primary-50 text-ui-primary-600 rounded flex items-center justify-center">
-          {{ partial "icon.html" "ri/shield-keyhole-line" }}
-        </div>
-        <h3 class="font-bold text-xl text-ui-neutral-900">AWS Secrets Manager Ready</h3>
-        <p class="text-ui-neutral-600">
-          Native integration with AWS Secrets Manager. The appliance orchestrates backups but secrets are managed by your existing cloud infrastructure.
-        </p>
-      </div>
-
-      <div class="md:col-span-2 bg-neutral-900 p-8 rounded-2xl flex flex-col justify-center items-start gap-4 shadow-lg relative overflow-hidden group">
-        <div class="absolute top-0 right-0 p-32 bg-primary-600 rounded-full blur-[80px] opacity-20 group-hover:opacity-30 transition-opacity"></div>
-        <h3 class="relative z-10 font-bold text-2xl text-white">Simple Licensing, Premium Support</h3>
-        <p class="relative z-10 text-neutral-400 max-w-lg">
-          One simple license for the AMI. Includes priority support from the core engineering team. License costs are negligible compared to storage savings.
-        </p>
-      </div>
     </div>
-
+    <p class="text-center max-w-3xl mx-auto text-lg text-ui-neutral-600">
+      Either way, new buckets and databases show up on their own: <a href="/docs/control-plane/inventories/managed/aws/" class="{{ $link }}">the inventory rereads the account</a>, and policies pick resources up by AWS tag.
+    </p>
   </div>
 </section>
 
-<!-- Security -->
-<section class="section-dark-1 py-14 lg:py-28">
+<!-- SECTION: coverage -->
+<section class="section-light-2 py-14 lg:py-28">
+  <div class="max-w-350 mx-auto px-4 flex flex-col gap-12">
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <p class="text-ui-primary-600 font-mono text-sm font-bold uppercase tracking-widest">What it backs up</p>
+      <h2 class="font-medium text-3xl lg:text-5xl text-ui-neutral-900 leading-tighter">S3 and RDS, without agents</h2>
+    </div>
+    <div class="max-w-5xl mx-auto w-full flex flex-col gap-8">
+      <div class="overflow-x-auto rounded-2xl border border-ui-neutral-200 shadow-sm bg-ui-white">
+        <table class="w-full min-w-180 border-collapse">
+          <thead>
+            <tr class="bg-ui-neutral-50 border-b border-ui-neutral-200">
+              <th scope="col" class="p-6 text-left w-1/4 font-bold text-ui-neutral-900">Resource</th>
+              <th scope="col" class="p-6 text-left font-bold text-ui-neutral-900">Backup</th>
+              <th scope="col" class="p-6 text-left w-1/3 font-bold text-ui-neutral-900">Restore to</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-ui-neutral-100 hover:bg-ui-neutral-50 transition-colors">
+              <th scope="row" class="p-6 text-left text-ui-neutral-900 font-medium"><a href="/docs/control-plane/resources/object-storage/s3/" class="{{ $link }}">S3 buckets</a></th>
+              <td class="p-6 text-ui-neutral-600">Objects with their versions and tags</td>
+              <td class="p-6 text-ui-neutral-600">The same bucket, another bucket, <a href="/integrations/s3/" class="{{ $link }}">another S3-compatible provider</a></td>
+            </tr>
+            <tr class="border-b border-ui-neutral-100 hover:bg-ui-neutral-50 transition-colors">
+              <th scope="row" class="p-6 text-left text-ui-neutral-900 font-medium">RDS PostgreSQL, instances and clusters</th>
+              <td class="p-6 text-ui-neutral-600">Logical dump, in parallel, streamed into the snapshot with no staging disk</td>
+              <td class="p-6 text-ui-neutral-600">RDS, or <a href="/integrations/postgres/" class="{{ $link }}">any PostgreSQL elsewhere</a></td>
+            </tr>
+            <tr class="hover:bg-ui-neutral-50 transition-colors">
+              <th scope="row" class="p-6 text-left text-ui-neutral-900 font-medium">RDS MySQL, instances and clusters</th>
+              <td class="p-6 text-ui-neutral-600">Logical dump</td>
+              <td class="p-6 text-ui-neutral-600">RDS, or <a href="/integrations/mysql/" class="{{ $link }}">any MySQL elsewhere</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-ui-neutral-600 text-lg">
+        <a href="/docs/control-plane/resources/database/postgres/" class="{{ $link }}">PostgreSQL on RDS</a> can authenticate with IAM, so the backup holds no database password.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <p class="bg-ui-white border border-ui-neutral-200 p-6 rounded-2xl shadow-sm text-ui-neutral-600">
+          <strong class="text-ui-neutral-900">Not covered by the <a href="/integrations/aws/" class="{{ $link }}">AWS inventory</a> today:</strong> EBS volumes, EC2 machine images and DynamoDB tables. If those are what you need outside AWS, this page is not your answer yet.
+        </p>
+        <p class="bg-ui-white border border-ui-neutral-200 p-6 rounded-2xl shadow-sm text-ui-neutral-600">
+          <strong class="text-ui-neutral-900">One honest limit:</strong> a database backup is a logical dump. Restoring 20 TB from a dump takes longer than restoring an RDS snapshot. Keep the snapshots for speed and this copy for independence.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: locks -->
+<section class="section-light-1 grid-background py-14 lg:py-28">
+  <div class="max-w-350 mx-auto px-4 flex flex-col gap-12">
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <p class="text-ui-primary-600 font-mono text-sm font-bold uppercase tracking-widest">Making the copy hard to destroy</p>
+      <h2 class="font-medium text-3xl lg:text-5xl text-ui-neutral-900 leading-tighter">Four locks, none of them in AWS</h2>
+    </div>
+    <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {{ range $i, $s := (slice
+        (dict "icon" "ri/file-lock-line" "title" "Encryption at the source." "body" "Data is chunked, compressed and encrypted where the backup runs. The second provider stores ciphertext.")
+        (dict "icon" "ri/key-2-line" "title" "The passphrase somewhere else." "body" "Control Plane reads it at run time from Scaleway Secret Manager, OVHcloud, Vault, AWS Secrets Manager or Google Secret Manager. Choose one that is not in the account you are protecting against.")
+        (dict "icon" "ri/lock-2-line" "title" "Object Lock on the bucket." "body" "Plakar detects it when it creates the store. Retention is then enforced by the storage provider, not by anything Plakar or an attacker can switch off.")
+        (dict "icon" "ri/shield-keyhole-line" "title" "A separate account." "body" "The bucket belongs to an account with its own owners and its own MFA. Legal hold in Control Plane blocks deletion through Plakar on top of that.")
+      ) }}
+        <li class="bg-ui-white border border-ui-neutral-200 p-6 rounded-2xl flex flex-col gap-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 p-1.5 bg-ui-primary-50 text-ui-primary-600 rounded-lg flex items-center justify-center">{{ partial "icon.html" $s.icon }}</div>
+            <span class="font-mono text-sm font-bold text-ui-neutral-300" aria-hidden="true">0{{ add $i 1 }}</span>
+          </div>
+          <p class="text-ui-neutral-600 text-sm"><strong class="block font-bold text-lg text-ui-neutral-900 mb-2">{{ $s.title }}</strong> {{ $s.body }}</p>
+        </li>
+      {{ end }}
+    </ol>
+    <p class="text-center max-w-3xl mx-auto text-lg text-ui-neutral-600">
+      The store format is open source. If Plakar the company disappeared tomorrow, the <code>plakar</code> CLI would still list, verify and restore every snapshot.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION: egress -->
+<section class="section-light-2 py-14 lg:py-28">
+  <div class="max-w-350 mx-auto px-4 flex flex-col gap-8">
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <p class="text-ui-primary-600 font-mono text-sm font-bold uppercase tracking-widest">Egress</p>
+      <h2 class="font-medium text-3xl lg:text-5xl text-ui-neutral-900 leading-tighter">You pay egress once, then for what changed</h2>
+    </div>
+    <div class="max-w-3xl mx-auto flex flex-col gap-4 text-lg text-ui-neutral-600">
+      <p>The first backup moves everything. After that, Plakar cuts data into content-defined chunks and sends only the ones the store does not already hold, compressed. A database that changes by a few percent a day sends a few percent a day.</p>
+      <p>One public data point: Alan keeps 30 daily backups of a PostgreSQL database of about 20 TB in 5.4 TB at Scaleway. Your ratio depends on your data, so measure it on a week of real backups before you budget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: proof -->
+<section class="section-light-1 py-16 lg:py-24">
   <div class="max-w-350 mx-auto px-4">
-    <div class="flex flex-col md:flex-row w-full gap-12 items-center">
+    <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
+      <p class="font-mono text-sm uppercase tracking-widest text-ui-primary-600 font-bold">Proof</p>
+      <h2 class="font-medium text-3xl lg:text-5xl text-ui-neutral-900 leading-tighter">Alan runs this in production</h2>
+      <p class="text-lg text-ui-neutral-600">Alan, a health insurer, backs up its largest PostgreSQL databases from AWS to Scaleway Object Storage in France. Alan holds the keys. Neither Plakar nor Scaleway can read the data.</p>
+      <a href="/customers/alan/" class="inline-flex items-center gap-1.5 text-ui-primary-600 font-semibold hover:text-ui-primary-700 transition-colors">
+        Read the case study <span class="w-4 h-4">{{ partial "icon.html" "ri/arrow-right-line" }}</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-      <div class="w-full md:w-1/2 space-y-8">
-        <div class="text-left space-y-4">
-          <h2 class="text-3xl lg:text-5xl font-medium text-white">
-            Military Grade <span class="text-primary-500">Security</span>
-          </h2>
-          <p class="text-lg text-neutral-400">
-            Reduce your attack surface by utilizing AWS IAM roles. Plakar integrates natively with your VPC security groups and IAM policies.
-          </p>
-        </div>
-
-        <ul class="space-y-4 text-neutral-300">
+<!-- SECTION: audience -->
+<section class="section-light-2 py-14 lg:py-28">
+  <div class="max-w-350 mx-auto px-4 flex flex-col gap-12">
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <p class="text-ui-primary-600 font-mono text-sm font-bold uppercase tracking-widest">Who it is for</p>
+      <h2 class="font-medium text-3xl lg:text-5xl text-ui-neutral-900 leading-tighter">Is this for you?</h2>
+    </div>
+    <div class="max-w-5xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-ui-white border border-ui-neutral-200 p-6 lg:p-8 rounded-2xl flex flex-col gap-5 shadow-sm">
+        <h3 class="font-bold text-xl text-ui-neutral-900">Yes, if:</h3>
+        <ul class="space-y-4 text-ui-neutral-600">
           <li class="flex items-start gap-3">
-            <span class="w-5 h-5 text-primary-500 shrink-0 mt-0.5">{{ partial "icon.html" "ri/check-line" }}</span>
-            <span>End-to-end encryption with modern crypto</span>
+            <span class="w-5 h-5 text-ui-primary-500 shrink-0 mt-0.5">{{ partial "icon.html" "ri/check-line" }}</span>
+            <span>You run on AWS and have been asked for a copy AWS cannot touch.</span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="w-5 h-5 text-primary-500 shrink-0 mt-0.5">{{ partial "icon.html" "ri/check-line" }}</span>
-            <span>Audited Open Source Core by top experts</span>
+            <span class="w-5 h-5 text-ui-primary-500 shrink-0 mt-0.5">{{ partial "icon.html" "ri/check-line" }}</span>
+            <span><a href="/solutions/strategic-autonomy/" class="{{ $link }}">Your data has to stay in the EU, or in one country.</a></span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="w-5 h-5 text-primary-500 shrink-0 mt-0.5">{{ partial "icon.html" "ri/check-line" }}</span>
-            <span>Blind Proxies for Zero-Knowledge agent operations</span>
+            <span class="w-5 h-5 text-ui-primary-500 shrink-0 mt-0.5">{{ partial "icon.html" "ri/check-line" }}</span>
+            <span>Your current off-site copy is a script and a cron job somebody wrote in 2021.</span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="w-5 h-5 text-primary-500 shrink-0 mt-0.5">{{ partial "icon.html" "ri/check-line" }}</span>
-            <span>Cloud Exit Strategy: Sync copies outside AWS safely</span>
+            <span class="w-5 h-5 text-ui-primary-500 shrink-0 mt-0.5">{{ partial "icon.html" "ri/check-line" }}</span>
+            <span>You want to restore into another cloud, not only back into AWS.</span>
           </li>
         </ul>
-
-        <blockquote class="border-l-4 border-primary-500 pl-6 py-2 italic text-neutral-300 text-lg bg-neutral-800/50 rounded-r-lg">
-          "You don't have to trust your storage provider."
-        </blockquote>
       </div>
-
-      <div class="w-full md:w-1/2 flex items-center justify-center">
-        {{ partial "components/image.html" (dict "resource" $laptop "alt" "Security Demo" "class" "w-full max-w-md h-auto object-contain drop-shadow-2xl rounded-2xl opacity-90 hover:opacity-100 transition-opacity") }}
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Resource Usage -->
-<section class="section-light-2 py-14 lg:py-28 relative overflow-hidden">
-  <div class="max-w-350 mx-auto px-4 relative z-10 flex flex-col gap-12">
-
-    <div class="text-center max-w-3xl mx-auto space-y-4">
-      <h2 class="text-3xl lg:text-5xl font-medium text-ui-neutral-900 leading-tight">
-        Drastically Reduce <span class="text-ui-primary-500">Resource Usage</span>
-      </h2>
-      <p class="text-lg text-ui-neutral-600">
-        Security usually implies a "storage tax". Plakar reverses the math. By performing deduplication and compression <em>at the source</em>, we slash both network API calls and storage footprints.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-stretch">
-
-      <div class="bg-ui-white border border-ui-neutral-200 rounded-2xl p-8 flex flex-col gap-6 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center gap-3 text-ui-primary-600">
-          <span class="w-16 lg:w-120 h-16 lg:h-120">{{ partial "icon.html" "ri/bar-chart-grouped-line" }}</span>
-          <h3 class="font-bold text-xl text-ui-neutral-900">Network &amp; Egress Costs</h3>
-        </div>
-        <p class="text-ui-neutral-600 text-sm h-12 -mt-24">
-          Replicating backups to another region or cloud provider usually triggers massive Egress fees. Plakar sends only deduplicated chunks, reducing these costs by up to 90%.
-        </p>
-        <div class="flex items-end gap-8 h-48 mt-4 border-b border-ui-neutral-200 pb-2 px-4">
-          <div class="w-1/3 flex flex-col justify-end items-center gap-2 h-full">
-            <span class="text-xs font-mono text-ui-neutral-400">100%</span>
-            <div class="w-full h-full bg-ui-neutral-300 rounded-t-md relative group">
-              <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-ui-neutral-800 text-ui-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                Full Egress Fees
-              </div>
-            </div>
-            <span class="text-xs font-bold text-ui-neutral-500 uppercase tracking-wider">Standard</span>
-          </div>
-          <div class="w-1/3 flex flex-col justify-end items-center gap-2 h-full">
-            <span class="text-xs font-mono text-ui-primary-600 font-bold">-90%</span>
-            <div class="w-full h-[10%] bg-ui-primary-500 rounded-t-md relative group">
-              <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-ui-primary-600 text-ui-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                Deduped Egress
-              </div>
-            </div>
-            <span class="text-xs font-bold text-ui-primary-600 uppercase tracking-wider">Plakar</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-ui-white border border-ui-neutral-200 rounded-2xl p-8 flex flex-col gap-6 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center gap-3 text-ui-primary-600">
-          <span class="w-16 lg:w-110 h-16 lg:h-110">{{ partial "icon.html" "ri/hard-drive-2-line" }}</span>
-          <h3 class="font-bold text-xl text-ui-neutral-900">Direct-to-Glacier</h3>
-        </div>
-        <p class="text-ui-neutral-600 text-sm h-12 -mt-12">
-          Native snapshots often trap data in expensive tiers. Plakar writes directly to S3 Glacier Instant Retrieval or Deep Archive, bypassing standard storage costs.
-        </p>
-        <div class="flex items-end gap-8 h-48 mt-4 border-b border-ui-neutral-200 pb-2 px-4">
-          <div class="w-1/3 flex flex-col justify-end items-center gap-2 h-full">
-            <span class="text-xs font-mono text-ui-neutral-400">High</span>
-            <div class="w-full h-[80%] bg-ui-neutral-300 rounded-t-md relative group">
-              <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-ui-neutral-800 text-ui-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                Standard Class
-              </div>
-            </div>
-            <span class="text-xs font-bold text-ui-neutral-500 uppercase tracking-wider">Snapshots</span>
-          </div>
-          <div class="w-1/3 flex flex-col justify-end items-center gap-2 h-full">
-            <span class="text-xs font-mono text-ui-primary-600 font-bold">Low</span>
-            <div class="w-full h-[20%] bg-ui-primary-500 rounded-t-md relative group">
-              <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-ui-primary-600 text-ui-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                Glacier Direct
-              </div>
-            </div>
-            <span class="text-xs font-bold text-ui-primary-600 uppercase tracking-wider">Plakar</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Modern Cloud Infrastructure -->
-<section class="section-light-1 py-14 lg:py-32">
-  <div class="max-w-350 mx-auto px-4 flex flex-col gap-14">
-
-    <div class="flex flex-col items-end text-right space-y-6">
-      <h2 class="text-2xl lg:text-4xl font-medium text-ui-neutral-900">
-        Designed for modern cloud infrastructure
-      </h2>
-      <p class="text-lg text-ui-neutral-600 max-w-3xl">
-        Automate your protection workflows with simple CLI and API integration, perfect for GitOps and CI/CD pipelines.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-      <div class="text-center md:text-left space-y-2 bg-ui-white border border-ui-primary-100 rounded-2xl p-6 hover:border-ui-primary-300 transition-colors shadow-sm">
-        <h3 class="text-lg lg:text-2xl font-semibold text-ui-primary-600">CLI &amp; API Friendly</h3>
-        <p class="text-ui-neutral-600 text-base lg:text-lg">
-          Built for DevOps teams. Automate backups or run them manually with simple, powerful commands from your EC2 instances.
-        </p>
-      </div>
-      <div class="text-center md:text-left space-y-2 bg-ui-white border border-ui-primary-100 rounded-2xl p-6 hover:border-ui-primary-300 transition-colors shadow-sm">
-        <h3 class="text-lg lg:text-2xl font-semibold text-ui-primary-600">Cross-Cloud Ready</h3>
-        <p class="text-ui-neutral-600 text-base lg:text-lg">
-          Works everywhere. Replicate your AWS S3 backups to on-premise NAS or another cloud provider for a bulletproof exit strategy.
-        </p>
-      </div>
-      <div class="text-center md:text-left space-y-2 bg-ui-white border border-ui-primary-100 rounded-2xl p-6 hover:border-ui-primary-300 transition-colors shadow-sm">
-        <h3 class="text-lg lg:text-2xl font-semibold text-ui-primary-600">Network Agnostic</h3>
-        <p class="text-ui-neutral-600 text-base lg:text-lg">
-          Push, pull, or bidirectional — Plakar handles sync even across VPC peering or between isolated cloud regions.
-        </p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- Architecture -->
-<section id="architecture" class="section-dark-1 py-14 lg:py-30 relative overflow-hidden">
-  <div class="max-w-350 mx-auto px-4 flex flex-col gap-16 items-center">
-
-    <div class="text-center max-w-3xl">
-      <h2 class="font-medium text-3xl lg:text-5xl text-white leading-tight mb-6">
-        Inside the AMI: <span class="text-primary-500">The Stack</span>
-      </h2>
-      <p class="text-neutral-400 text-lg -mt-2">
-        A hardened stack designed for cloud-native operations.
-      </p>
-    </div>
-
-    <div class="w-full max-w-5xl flex flex-col gap-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-neutral-800 border border-neutral-700 rounded-xl p-5 flex flex-col items-center text-center gap-3 group hover:border-secondary-500 transition-colors">
-          <span class="w-8 h-8 text-secondary-500">{{ partial "icon.html" "ri/terminal-box-line" }}</span>
-          <h3 class="text-white font-bold text-base">Embedded Agents</h3>
-          <p class="text-neutral-400 text-xs">Self-contained runners</p>
-        </div>
-        <div class="bg-neutral-800 border border-neutral-700 rounded-xl p-5 flex flex-col items-center text-center gap-3 group hover:border-primary-500 transition-colors">
-          <span class="w-8 h-8 text-primary-400">{{ partial "icon.html" "ri/share-forward-line" }}</span>
-          <h3 class="text-white font-bold text-base">Blind Proxies</h3>
-          <p class="text-neutral-400 text-xs">Zero-Knowledge Relay</p>
-        </div>
-        <div class="bg-neutral-800 border border-neutral-700 rounded-xl p-5 flex flex-col items-center text-center gap-3 group hover:border-primary-500 transition-colors">
-          <span class="w-8 h-8 text-primary-400">{{ partial "icon.html" "ri/global-line" }}</span>
-          <h3 class="text-white font-bold text-base">Orchestrator</h3>
-          <p class="text-neutral-400 text-xs">Policy Engine &amp; Scheduler</p>
-        </div>
-        <div class="bg-neutral-800 border border-neutral-700 rounded-xl p-5 flex flex-col items-center text-center gap-3 group hover:border-primary-500 transition-colors">
-          <span class="w-8 h-8 text-primary-400">{{ partial "icon.html" "ri/dashboard-3-line" }}</span>
-          <h3 class="text-white font-bold text-base">Control Plane UI</h3>
-          <p class="text-neutral-400 text-xs">Unified Console</p>
-        </div>
-      </div>
-
-      <div class="bg-neutral-800 border border-neutral-700 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 group hover:border-blue-400 transition-colors">
-        <div class="flex items-center gap-4">
-          <div class="p-2 bg-neutral-900 rounded-lg text-blue-400">
-            <span class="w-6 h-6 block">{{ partial "icon.html" "ri/cpu-line" }}</span>
-          </div>
-          <div class="text-left">
-            <h3 class="text-white font-bold text-lg">Container Runtime Isolation</h3>
-            <p class="text-neutral-400 text-sm">Strict process isolation via Docker engine. Limits lateral movement.</p>
-          </div>
-        </div>
-        <div class="h-1 flex-1 bg-blue-900/30 rounded mx-4 hidden md:block"></div>
-      </div>
-
-      <div class="bg-neutral-800 border border-neutral-700 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 group hover:border-green-400 transition-colors">
-        <div class="flex items-center gap-4">
-          <div class="p-2 bg-neutral-900 rounded-lg text-green-400">
-            <span class="w-6 h-6 block">{{ partial "icon.html" "ri/lock-2-line" }}</span>
-          </div>
-          <div class="text-left">
-            <h3 class="text-white font-bold text-lg">Immutable Linux Kit OS</h3>
-            <p class="text-neutral-400 text-sm">Minimal, read-only operating system. No SSH, no drift, atomic updates.</p>
-          </div>
-        </div>
-        <div class="h-1 flex-1 bg-green-900/30 rounded mx-4 hidden md:block"></div>
+      <div class="bg-ui-white border border-ui-neutral-200 p-6 lg:p-8 rounded-2xl flex flex-col gap-5 shadow-sm">
+        <h3 class="font-bold text-xl text-ui-neutral-900">Stay with AWS Backup alone, if:</h3>
+        <ul class="space-y-4 text-ui-neutral-600">
+          {{ range (slice
+            "Nothing requires a copy outside AWS, and a cross-account vault in another region is enough for your auditors."
+            "EC2, EBS or DynamoDB is what you need to protect."
+            "You need restores of a multi-terabyte database measured in minutes."
+          ) }}
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 text-ui-neutral-400 shrink-0 mt-0.5">{{ partial "icon.html" "ri/close-line" }}</span>
+              <span>{{ . }}</span>
+            </li>
+          {{ end }}
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
+<!-- SECTION: faq -->
+<section class="section-light-1 py-14 lg:py-24" id="faq">
+  <div class="max-w-4xl mx-auto px-4">
+    <h2 class="text-3xl lg:text-5xl font-medium text-ui-neutral-900 leading-tighter mb-10 text-center">FAQ</h2>
+    <div class="border-y border-ui-neutral-200 divide-y divide-ui-neutral-200">
+      {{ range $faq }}
+        <details class="group">
+          <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex justify-between items-center gap-6 py-5">
+            <h3 class="text-base lg:text-lg font-medium text-ui-neutral-900 group-open:text-ui-primary-600 transition-colors">{{ .q }}</h3>
+            <span class="relative w-4 h-4 shrink-0 text-ui-neutral-500 group-open:text-ui-primary-600" aria-hidden="true">
+              <span class="absolute left-0 right-0 top-1/2 h-0.5 -translate-y-1/2 bg-current rounded"></span>
+              <span class="absolute top-0 bottom-0 left-1/2 w-0.5 -translate-x-1/2 bg-current rounded transition-transform duration-200 group-open:rotate-90 group-open:opacity-0"></span>
+            </span>
+          </summary>
+          <p class="pb-6 pr-10 text-ui-neutral-700 leading-relaxed">{{ .a }}</p>
+        </details>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{- $questions := slice -}}
+{{- range $faq -}}
+  {{- $questions = $questions | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $questions | jsonify | safeJS }}</script>
+
+<!-- SECTION: final-cta -->
 <section class="section-light-1 py-20 border-t border-ui-neutral-200">
-  <div class="max-w-350 mx-auto px-4 flex flex-col items-center text-center gap-12">
-
-    <div class="flex flex-col gap-4 max-w-4xl mx-auto">
-      <h2 class="font-medium text-3xl lg:text-5xl text-ui-neutral-900 leading-tighter">
-        "60% of organizations don't trust their backups."
-      </h2>
-      <div class="text-ui-neutral-500 text-xs font-mono uppercase tracking-widest">
-        Source: Unitrends, The State of Backup and Recovery Report 2025
-      </div>
+  <div class="max-w-350 mx-auto px-4 flex flex-col items-center text-center gap-8">
+    <div class="flex flex-col gap-4 max-w-3xl mx-auto">
+      <h2 class="font-medium text-3xl lg:text-5xl text-ui-neutral-900 leading-tighter">Send one bucket abroad this week</h2>
+      <p class="text-ui-neutral-600 text-lg">Deploy the AMI, point it at one bucket and one database, and restore them somewhere that is not AWS. The free plan covers 500 GB.</p>
     </div>
-
-    <div class="flex flex-col items-center gap-8 max-w-2xl">
-      <p class="text-ui-neutral-600 text-lg leading-relaxed">
-        Stop hoping, start knowing.<br/>
-        Secure your AWS Cloud with a control plane you actually own.
-      </p>
-      <div class="flex justify-center w-full">
-        {{ partial "components/buttons/base-button.html" (dict
-          "label" "Book a demo"
-          "labelShort" "Demo"
-          "class" "book-a-demo-modal-open"
-        ) }}
-      </div>
+    <div class="flex flex-col sm:flex-row gap-4 items-center">
+      {{ partial "components/buttons/base-button.html" (dict
+        "label" "Book a demo" "class" "book-a-demo-modal-open" "icon" "ri/calendar-event-line"
+      ) }}
+      {{ partial "components/buttons/base-button.html" (dict
+        "label" "Deploy from AWS Marketplace" "href" $marketplace "target" "_blank" "icon" "ri/external-link-line"
+        "bgColor" "bg-ui-white" "bgHoverColor" "bg-ui-neutral-100" "textColor" "text-ui-neutral-900" "textHoverColor" "text-ui-neutral-900" "border" "border" "borderColor" "border-ui-neutral-300"
+      ) }}
     </div>
-
   </div>
 </section>
 
