@@ -20,5 +20,5 @@
     <span class="w-5 h-5 shrink-0" aria-hidden="true">{{ partial "icon.html" $icon }}</span>
     <span class="text-xs font-bold uppercase tracking-wide">{{ $label }}</span>
   </span>
-  {{ with $note }}<span class="text-sm text-neutral-600 leading-snug {{ cond $start "" "max-w-64" }}">{{ . }}</span>{{ end }}
+  {{ with $note }}<span class="text-sm text-ui-neutral-600 leading-snug {{ cond $start "" "max-w-64" }}">{{ . }}</span>{{ end }}
 </div>
