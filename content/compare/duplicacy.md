@@ -20,8 +20,7 @@ secondary_cta_url: "/download/"
 verdict:
   "Duplicacy is built around lock-free deduplication: many computers back up
   into one storage and share chunks, with no lock and no chunk database. It is
-  source available, not open source. The CLI is free for personal use and $50
-  per computer per year for commercial backups, and the paid Web Edition adds a
+  source available, not open source. The CLI is free for personal use and needs a paid licence per computer for commercial backups, and the paid Web Edition adds a
   scheduler and a dashboard. Plakar also deduplicates across every host that
   writes to a store. It is ISC licensed, encrypts by default, and adds
   application-aware sources (VMs, databases, Kubernetes) and restore into any
@@ -31,8 +30,7 @@ verdict:
 highlights:
   - title: "Open source, not source available"
     text:
-      "The Duplicacy CLI source is on GitHub under its own licence: free for
-      personal use, $50 per computer per year for commercial backups. Plakar and
+      "The Duplicacy CLI source is on GitHub under its own licence: free for personal use, a paid licence per computer for commercial backups. Plakar and
       its Kloset engine are ISC, free for any use. Six connectors are closed
       source, free in Plakar Community."
   - title: "Sources beyond files"
@@ -364,13 +362,10 @@ sections:
     competitor_text:
       "Duplicacy's CLI source is on GitHub under the Duplicacy licence, which is
       not an open source licence. It is free for personal use and for a
-      commercial trial. Commercial backups need a CLI licence at $50 per
-      computer per year, and the CLI does not check for one. Restore, check,
+      commercial trial. Commercial backups need a paid CLI licence for each computer, and the CLI does not check for one. Restore, check,
       copy and prune never need a licence, and you may modify and redistribute
       the code under the same terms. The GitHub repository holds the CLI only.
-      The Web Edition costs $20 for a first personal computer and $10 for each
-      additional one in the first year ($5 and $2 in later years), or $50 per
-      commercial computer per year."
+      The Web Edition is licensed per computer, for personal or commercial use."
     plakar_text:
       "Plakar and its Kloset engine are ISC, free for any use, personal or
       commercial. Six connectors (VSS, SQL Server, Active Directory, VMware,
@@ -380,8 +375,7 @@ sections:
       product with a free plan, writes the same stores, so open source Plakar
       can always read them."
     bullets:
-      - "Duplicacy CLI: free for personal use, $50 per computer per year for
-        commercial backups"
+      - "Duplicacy CLI: free for personal use, a paid licence per computer for commercial backups"
       - "Duplicacy Web Edition: paid, with a 30-day trial; restore, check, copy
         and prune need no licence"
       - "Plakar: ISC engine and format, six closed connectors free in Plakar
@@ -466,8 +460,7 @@ faq:
   - q: "Is Duplicacy open source?"
     a:
       "No. The CLI source is on GitHub under the Duplicacy licence. It is free
-      for personal use and a commercial trial; commercial backups need a licence
-      at $50 per computer per year. Restore, check, copy and prune are free for
+      for personal use and a commercial trial; commercial backups need a paid licence for each computer. Restore, check, copy and prune are free for
       everyone, and you may modify and redistribute the code under the same
       terms. That makes it source available, not open source. The GitHub
       repository holds the CLI, not the Web Edition."
@@ -510,7 +503,7 @@ sources:
     url: "https://github.com/gilbertchen/duplicacy"
   - label: "Duplicacy licence"
     url: "https://github.com/gilbertchen/duplicacy/blob/master/LICENSE.md"
-  - label: "Duplicacy licences and prices"
+  - label: "Duplicacy licences"
     url: "https://duplicacy.com/buy.html"
   - label: "Duplicacy Web Edition download (1.8.3, 30-day trial)"
     url: "https://duplicacy.com/download.html"
