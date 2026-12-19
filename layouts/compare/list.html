@@ -129,7 +129,7 @@
           <li>
             <a href="{{ .RelPermalink }}" class="group bg-white p-5 rounded-2xl border border-neutral-200 shadow-sm flex items-start justify-between gap-4 hover:border-primary-500 hover:shadow-md transition">
               <span class="flex flex-col gap-1">
-                <span class="font-bold text-neutral-900">{{ .Title }}</span>
+                <span class="font-bold text-neutral-900">{{ .LinkTitle }}</span>
                 <span class="text-sm text-neutral-600">{{ .Params.summary | default .Description }}</span>
               </span>
               <span class="w-5 h-5 mt-1 shrink-0 text-primary-600 transition-transform group-hover:translate-x-1" aria-hidden="true">{{ partial "icon.html" "ri/arrow-right-line" }}</span>

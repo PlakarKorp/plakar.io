@@ -22,7 +22,7 @@ Last verified {{ $p.verified }}. Status values: Yes = native and documented, Par
 {{ range .rows -}}
 | {{ .capability }} |{{ range .cells }} {{ title . }} |{{ end }}
 {{ end }}
-Full comparisons:{{ range .columns }}{{ with $section.GetPage (printf "/compare/%s" .slug) }} [{{ .Title }}]({{ .Permalink }}index.md){{ end }}{{ end }}
+Full comparisons:{{ range .columns }}{{ with $section.GetPage (printf "/compare/%s" .slug) }} [{{ .LinkTitle }}]({{ .Permalink }}index.md){{ end }}{{ end }}
 {{ end }}
 {{ with $p.matrix_note }}{{ . }}{{ end }}
 {{ with $p.questions }}
@@ -37,7 +37,7 @@ Full comparisons:{{ range .columns }}{{ with $section.GetPage (printf "/compare/
 {{ end }}
 ## All comparisons
 {{ range $pages }}
-- [{{ .Title }}]({{ .Permalink }}index.md): {{ .Params.summary | default .Description }}
+- [{{ .LinkTitle }}]({{ .Permalink }}index.md): {{ .Params.summary | default .Description }}
 {{- end }}
 {{ with $p.proof }}
 ## Proof
