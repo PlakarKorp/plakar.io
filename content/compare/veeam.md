@@ -275,9 +275,9 @@ table:
           {
             status: "partial",
             note:
-              "Notion (beta) and IMAP mailboxes. Microsoft 365 coming soon. The
-              Google Drive, OneDrive, Dropbox and iCloud connectors are in
-              Plakar Community. No SharePoint or Salesforce connector.",
+              "Notion and IMAP mailboxes. Microsoft 365 coming soon. The Google
+              Drive, OneDrive, Dropbox and iCloud connectors are in Plakar
+              Community. No SharePoint or Salesforce connector.",
           }
         competitor:
           {

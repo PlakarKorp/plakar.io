@@ -248,9 +248,9 @@ table:
           {
             status: "partial",
             note:
-              "Notion (beta) and IMAP mailboxes. Microsoft 365 coming soon. The
-              Google Drive, OneDrive, Dropbox and iCloud connectors are in
-              Plakar Community. No SharePoint or Salesforce connector.",
+              "Notion and IMAP mailboxes. Microsoft 365 coming soon. The Google
+              Drive, OneDrive, Dropbox and iCloud connectors are in Plakar
+              Community. No SharePoint or Salesforce connector.",
           }
         competitor:
           {
@@ -485,8 +485,8 @@ faq:
     a:
       "Not Hyper-V, and Microsoft 365 is coming soon. Plakar Control Plane
       supports VMware vSphere, Proxmox VE, OpenStack and KubeVirt as
-      hypervisors, and Notion (beta) and IMAP mailboxes as SaaS sources.
-      Commvault covers both today."
+      hypervisors, with Notion and IMAP mailboxes as SaaS sources. Commvault
+      covers both today."
 sources:
   - label: "Commvault 11.46 Innovation Release, new features newsletter"
     url: "https://documentation.commvault.com/11.46/software/newsletter_for_new_features_in_innovation_release_11_46.html"
