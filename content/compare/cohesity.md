@@ -242,8 +242,7 @@ table:
             status: "yes",
             note:
               "Windows (VSS), Linux, AIX, Solaris and HP-UX agents. Active
-              Directory with forest recovery; Entra ID and Okta as SaaS
-              sources.",
+              Directory with forest recovery; Entra ID and Okta as SaaS sources.",
           }
       - capability: "SaaS apps and cloud drives"
         plakar:

@@ -274,6 +274,5 @@ faq:
       "Each page compares a specific Plakar version with a specific version of
       the other tool, using that vendor's own documentation, release notes and
       announcements. Every page shows the date it was last checked and lists its
-      sources. If something is wrong or out of date, tell us and we will fix
-      it."
+      sources. If something is wrong or out of date, tell us and we will fix it."
 ---

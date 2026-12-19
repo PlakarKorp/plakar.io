@@ -195,8 +195,7 @@ table:
             note:
               "PostgreSQL, MySQL/MariaDB, MongoDB and etcd are open connectors.
               SQL Server and Oracle (single-instance CDB through RMAN, every PDB
-              included, no RAC) are closed source and free in Plakar
-              Community.",
+              included, no RAC) are closed source and free in Plakar Community.",
           }
         competitor:
           {

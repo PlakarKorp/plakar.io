@@ -176,8 +176,7 @@ table:
             note:
               "AES-256-CTR with HMAC-SHA256 or BLAKE2b, chosen at init. Keys
               stay on the client (keyfile) or in the repo under your passphrase
-              (repokey); the server sees ciphertext. AEAD modes in the 2.0
-              beta.",
+              (repokey); the server sees ciphertext. AEAD modes in the 2.0 beta.",
           }
       - capability: "Change the passphrase"
         plakar:
@@ -355,8 +354,7 @@ table:
             status: "yes",
             note:
               "Go SDK for connectors, JSON output, and a local HTTP API behind
-              plakar ui. No remote management API without Plakar Control
-              Plane.",
+              plakar ui. No remote management API without Plakar Control Plane.",
           }
         competitor:
           {
@@ -569,8 +567,7 @@ faq:
       "Borg 2.0 cannot open 1.x repositories directly. The migration path is
       borg transfer from a 1.x repository into a new 2.0 repository, which takes
       time and space. As of December 2026, 2.0 is still in beta, and the legacy
-      crypto code needed to read 1.x repositories is planned for removal in
-      2.1."
+      crypto code needed to read 1.x repositories is planned for removal in 2.1."
   - q: "How mature is Plakar compared with Borg?"
     a:
       "Plakar's repository dates from March 2021 and version 1.0 shipped in May

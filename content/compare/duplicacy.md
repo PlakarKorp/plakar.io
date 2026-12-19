@@ -3,8 +3,7 @@ title: "Plakar vs Duplicacy"
 slug: "duplicacy"
 description:
   "Plakar vs Duplicacy: open source Plakar compared with Duplicacy CLI 3.3.1 and
-  Web Edition 1.8.3. Lock-free dedup, licensing and sources, with dated
-  sources."
+  Web Edition 1.8.3. Lock-free dedup, licensing and sources, with dated sources."
 summary:
   "Duplicacy shares one storage across computers without locks; Plakar is open
   source, encrypts by default and adds application-aware sources."
@@ -20,9 +19,10 @@ secondary_cta_url: "/download/"
 verdict:
   "Duplicacy is built around lock-free deduplication: many computers back up
   into one storage and share chunks, with no lock and no chunk database. It is
-  source available, not open source. The CLI is free for personal use and needs a paid licence per computer for commercial backups, and the paid Web Edition adds a
-  scheduler and a dashboard. Plakar also deduplicates across every host that
-  writes to a store. It is ISC licensed, encrypts by default, and adds
+  source available, not open source. The CLI is free for personal use and needs
+  a paid licence per computer for commercial backups, and the paid Web Edition
+  adds a scheduler and a dashboard. Plakar also deduplicates across every host
+  that writes to a store. It is ISC licensed, encrypts by default, and adds
   application-aware sources (VMs, databases, Kubernetes) and restore into any
   destination. Pick Duplicacy to back up files from several computers into one
   cloud storage with a GUI. Pick Plakar when your sources are not just files, or
@@ -30,8 +30,9 @@ verdict:
 highlights:
   - title: "Open source, not source available"
     text:
-      "The Duplicacy CLI source is on GitHub under its own licence: free for personal use, a paid licence per computer for commercial backups. Plakar and
-      its Kloset engine are ISC, free for any use. Six connectors are closed
+      "The Duplicacy CLI source is on GitHub under its own licence: free for
+      personal use, a paid licence per computer for commercial backups. Plakar
+      and its Kloset engine are ISC, free for any use. Six connectors are closed
       source, free in Plakar Community."
   - title: "Sources beyond files"
     text:
@@ -362,10 +363,11 @@ sections:
     competitor_text:
       "Duplicacy's CLI source is on GitHub under the Duplicacy licence, which is
       not an open source licence. It is free for personal use and for a
-      commercial trial. Commercial backups need a paid CLI licence for each computer, and the CLI does not check for one. Restore, check,
-      copy and prune never need a licence, and you may modify and redistribute
-      the code under the same terms. The GitHub repository holds the CLI only.
-      The Web Edition is licensed per computer, for personal or commercial use."
+      commercial trial. Commercial backups need a paid CLI licence for each
+      computer, and the CLI does not check for one. Restore, check, copy and
+      prune never need a licence, and you may modify and redistribute the code
+      under the same terms. The GitHub repository holds the CLI only. The Web
+      Edition is licensed per computer, for personal or commercial use."
     plakar_text:
       "Plakar and its Kloset engine are ISC, free for any use, personal or
       commercial. Six connectors (VSS, SQL Server, Active Directory, VMware,
@@ -375,7 +377,8 @@ sections:
       product with a free plan, writes the same stores, so open source Plakar
       can always read them."
     bullets:
-      - "Duplicacy CLI: free for personal use, a paid licence per computer for commercial backups"
+      - "Duplicacy CLI: free for personal use, a paid licence per computer for
+        commercial backups"
       - "Duplicacy Web Edition: paid, with a 30-day trial; restore, check, copy
         and prune need no licence"
       - "Plakar: ISC engine and format, six closed connectors free in Plakar
@@ -460,7 +463,8 @@ faq:
   - q: "Is Duplicacy open source?"
     a:
       "No. The CLI source is on GitHub under the Duplicacy licence. It is free
-      for personal use and a commercial trial; commercial backups need a paid licence for each computer. Restore, check, copy and prune are free for
+      for personal use and a commercial trial; commercial backups need a paid
+      licence for each computer. Restore, check, copy and prune are free for
       everyone, and you may modify and redistribute the code under the same
       terms. That makes it source available, not open source. The GitHub
       repository holds the CLI, not the Web Edition."

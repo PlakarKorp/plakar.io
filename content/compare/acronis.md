@@ -522,7 +522,8 @@ sources:
     url: "https://www.acronis.com/en/support/documentation/AcronisCyberProtect_17/appliance.html"
   - label: "Acronis Cyber Protect 17, editions and licensing"
     url: "https://www.acronis.com/en/support/documentation/AcronisCyberProtect_17/editions-and-licensing.html"
-  - label: "Acronis Cyber Protect 17, backup format and in-archive deduplication"
+  - label:
+      "Acronis Cyber Protect 17, backup format and in-archive deduplication"
     url: "https://www.acronis.com/en/support/documentation/AcronisCyberProtect_17/backup-format-acp.html"
   - label: "Acronis Cyber Protect 17, the tibxread tool"
     url: "https://www.acronis.com/en/support/documentation/AcronisCyberProtect_17/tool-tibxread-for-getting-backed-up-data.html"
@@ -572,7 +573,8 @@ sources:
     url: "https://www.acronis.com/en/support/documentation/AcronisCyberProtect_17/validation-acp.html"
   - label: "Acronis Cyber Protect 17, mounting volumes from a backup"
     url: "https://www.acronis.com/en/support/documentation/AcronisCyberProtect_17/mounting-volumes-from-backup.html"
-  - label: "Acronis Cyber Protect 17, actions with protection plans (JSON export)"
+  - label:
+      "Acronis Cyber Protect 17, actions with protection plans (JSON export)"
     url: "https://www.acronis.com/en/support/documentation/AcronisCyberProtect_17/actions-with-protection-plans.html"
   - label: "Acronis Cyber Protect command-line reference, acrocmd"
     url: "https://www.acronis.com/en/support/documentation/AcronisCyberProtect_16_Command_Line_Reference/command-line-utility-overview.html"
@@ -588,7 +590,8 @@ sources:
     url: "https://www.acronis.com/en/support/documentation/CyberProtectionService/protecting-mysql-mariadb-data.html"
   - label: "Acronis Cyber Protect Cloud, S3-compatible backup locations"
     url: "https://www.acronis.com/en/support/documentation/CyberProtectionService/protecting-s3-public-clouds.html"
-  - label: "Acronis Cyber Protect Cloud, validation plans (screenshot validation)"
+  - label:
+      "Acronis Cyber Protect Cloud, validation plans (screenshot validation)"
     url: "https://www.acronis.com/en/support/documentation/CyberProtectionService/creating-validation-plan.html"
   - label: "Acronis Management Portal, user accounts and tenants"
     url: "https://www.acronis.com/en/support/documentation/ManagementPortal/user-accounts-and-tenants.html"
@@ -598,7 +601,8 @@ sources:
     url: "https://www.acronis.com/en/support/documentation/ManagementPortal/audit-log.html"
   - label: "Acronis Management Portal, API clients"
     url: "https://www.acronis.com/en/support/documentation/ManagementPortal/managing-api-clients.html"
-  - label: "Acronis Cyber Protect Cloud 24.03, Microsoft Entra ID single sign-on"
+  - label:
+      "Acronis Cyber Protect Cloud 24.03, Microsoft Entra ID single sign-on"
     url: "https://www.acronis.com/en-us/support/updates/changes.html?p=44426"
   - label: "Acronis GitHub organization (Cyber Platform API samples)"
     url: "https://github.com/acronis"

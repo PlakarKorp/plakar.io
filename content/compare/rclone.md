@@ -428,8 +428,7 @@ sections:
       remote as a drive), serve (http, webdav, sftp, s3, restic and more) and
       bisync have no equivalent in plakar. The project has more than 61,000
       GitHub stars, more than a thousand contributors, a full-time maintainer
-      and monthly patch releases. Its docs label experimental features
-      honestly."
+      and monthly patch releases. Its docs label experimental features honestly."
     plakar_text:
       "Plakar's community is far smaller (about 2,500 stars), there is no
       third-party reader for the Kloset format, six connectors are closed
@@ -452,8 +451,7 @@ choose_plakar:
     cleaned up by hand or by script."
   - "You want encryption on by default where the storage provider sees no names,
     sizes or structure."
-  - "You back up VMs, Kubernetes, databases or Windows with VSS, not only
-    files."
+  - "You back up VMs, Kubernetes, databases or Windows with VSS, not only files."
   - "You want to verify a backup in place and browse it in a UI without
     restoring it."
 faq:

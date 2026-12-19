@@ -109,8 +109,7 @@ table:
             status: "yes",
             note:
               "Whole cluster, one namespace or a label selector, with resource
-              status. Browse and diff snapshots, restore a single resource
-              kind.",
+              status. Browse and diff snapshots, restore a single resource kind.",
           }
         competitor:
           {

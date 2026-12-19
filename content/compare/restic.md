@@ -122,8 +122,7 @@ table:
           {
             status: "yes",
             note:
-              "zstd on format v2, with off, fastest, auto, better and max
-              modes.",
+              "zstd on format v2, with off, fastest, auto, better and max modes.",
           }
       - capability: "Encryption with keys you hold"
         plakar:
@@ -131,8 +130,7 @@ table:
             status: "yes",
             note:
               "AES-256-GCM-SIV, Argon2id key derivation, on by default.
-              Independent cryptographic audit in 2025. Storage never sees
-              keys.",
+              Independent cryptographic audit in 2025. Storage never sees keys.",
           }
         competitor:
           {
@@ -414,8 +412,7 @@ table:
             status: "yes",
             note:
               "restic check for structure, check --read-data or
-              --read-data-subset for full or sampled content. Repair tools
-              too.",
+              --read-data-subset for full or sampled content. Repair tools too.",
           }
       - capability: "Browse a backup without restoring"
         plakar:
