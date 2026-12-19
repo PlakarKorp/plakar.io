@@ -43,6 +43,10 @@ links:
     label: AWS Secrets Manager secret provider
     url: /docs/control-plane/secret-providers/aws/
     icon: ri/book-open-line
+  - type: custom
+    label: "Solution: Backup outside AWS for S3 and RDS"
+    url: /solutions/aws/
+    icon: ri/cloud-line
 
 related:
   - s3
