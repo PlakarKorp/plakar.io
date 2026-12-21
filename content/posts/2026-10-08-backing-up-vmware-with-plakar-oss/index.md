@@ -70,19 +70,32 @@ plakar at /var/backups backup "@myvm"
 
 Each source is one VM, and you find its instance UUID with a tool like govc,
 make sure to pick the vCenter UUID. There is one protocol, `vmware`, and it
-reads the disks in `nbd` transport mode by default. See the
+picks how to read the disks for you. See the
 [VMware integration docs](/docs/community/main/integrations/vmware/), the
 [guide to logging in to Plakar](/docs/community/main/guides/logging-in-to-plakar/),
 and the
 [guide to managing packages](/docs/community/main/guides/managing-packages/).
 
-## Two ways to read the disks
+## Three ways to read the disks
 
-Plakar can read the disks in two ways, set with the `transport_mode` option. The
-default is `nbd`: Plakar reads the raw disk from the ESXi host. The alternative
-is `nfchttp`: vSphere exports each disk as a compressed, stream-optimized VMDK
-file that travels over your production network, and it only needs network access
-to your vCenter. Pick the transport that fits your network.
+_Updated December 2026 for VMware v1.1.4._
+
+Plakar reads the disks in one of three ways, set with the `transport_mode`
+option. You rarely need to set it: the default, `auto`, uses `hotadd` when it
+can and falls back to `nbd` otherwise.
+
+- **`hotadd`** (beta): when Plakar runs in a Linux VM managed by the same
+  vCenter, it attaches the disks of the snapshot to itself and reads them as
+  local disks. No disk data crosses your network, and restores write the disks
+  the same way.
+- **`nbd`**: Plakar reads the raw disk from the ESXi host.
+- **`nfchttp`**: vSphere exports each disk as a compressed, stream-optimized
+  VMDK file that travels over your production network, and it only needs network
+  access to your vCenter.
+
+Check the
+[hot-add prerequisites](/docs/community/main/integrations/vmware/#hot-add-prerequisites)
+before relying on it.
 
 ## How it works
 
@@ -96,8 +109,6 @@ when the backup ends.
 ![How VMware backup works: vCenter, Plakar with the vmware package, and a Kloset store](2026-10-05_diagram_vmware-backup-flow.png)
 
 ## Backing up and restoring
-
-<!-- TODO video: backup and restore. One short terminal recording (about 30 seconds). First, `plakar at /var/backups backup "@myvm"`, with the VM still running in a second pane. Then, `plakar at /var/backups restore -to "@myvm-restore" <snapshot_id>`, ending on the new VM in vSphere. Recorder: Paul. -->
 
 Restore goes both ways. Put the disks back on the same VM, or create a new VM
 from the backup. You can even bring it back with its network disconnected, to
