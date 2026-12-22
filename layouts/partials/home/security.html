@@ -22,11 +22,21 @@
         {{ end }}
       </dl>
       <p class="mt-9 font-bold">Don't take a chipmunk's word for it:</p>
-      <p class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
-        <a href="/posts/2025-02-28/audit-of-plakar-cryptography/" class="home-link">Independent cryptography audit</a>
-        <a href="/legal/threat-model/" class="home-link">Threat model</a>
-        <a href="{{ site.Params.github.plakar }}" target="_blank" rel="noopener" class="home-link">Source code</a>
-      </p>
+      <ul class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {{ range (slice
+          (dict "icon" "ri/shield-check-line" "t" "ISO/IEC 27001:2022" "d" "Plakar SAS is certified")
+          (dict "icon" "ri/key-2-line" "t" "Cryptography audit" "d" "Independent, published in full" "href" "/posts/2025-02-28/audit-of-plakar-cryptography/")
+          (dict "icon" "ri/file-lock-line" "t" "Threat model" "d" "What we guarantee, and what we don't" "href" "/legal/threat-model/")
+        ) }}
+          <li class="home-card p-4 flex gap-3">
+            <span class="w-6 h-6 shrink-0">{{ partial "icon.html" .icon }}</span>
+            <span class="text-sm">
+              {{ if .href }}<a href="{{ .href }}" class="home-link">{{ .t }}</a>{{ else }}<span class="font-bold">{{ .t }}</span>{{ end }}
+              <span class="block mt-1 text-ui-neutral-700">{{ .d }}</span>
+            </span>
+          </li>
+        {{ end }}
+      </ul>
     </div>
   </div>
 </section>
