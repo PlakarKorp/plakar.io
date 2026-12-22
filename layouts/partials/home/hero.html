@@ -45,8 +45,17 @@
       </div>
 
       <div class="lg:col-span-7">
-        <div class="home-stage relative rounded-3xl p-3 pb-28 sm:p-6 sm:pb-32 lg:pl-28 lg:pb-5 xl:pl-36">
-          {{ partial "home/demo.html" . }}
+        <div class="home-stage relative rounded-3xl p-3 pt-16 pb-28 sm:p-6 sm:pt-16 sm:pb-32 lg:pl-28 lg:pb-5 xl:pl-36">
+          <div class="relative">
+            <div class="home-parade" aria-hidden="true">
+              {{ range slice "backup-done" "shopping" "dance" }}
+                <span class="home-walker">
+                  {{ partial "components/image.html" (dict "resource" (resources.Get (printf "img/nestor/%s.png" .)) "widths" (slice 160) "eager" true "class" "h-full w-auto") }}
+                </span>
+              {{ end }}
+            </div>
+            {{ partial "home/demo.html" . }}
+          </div>
           <div class="absolute bottom-0 left-4 lg:-left-6 w-28 sm:w-32 lg:w-40 xl:w-48 z-30 pointer-events-none">
             {{ partial "components/image.html" (dict "resource" $nestor "alt" "Nestor, Plakar's chipmunk mascot, steering a ship's wheel with Chunky the nut" "widths" (slice 420) "eager" true "class" "w-full h-auto block") }}
           </div>
