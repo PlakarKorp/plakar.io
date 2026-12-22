@@ -3,51 +3,45 @@
 
 <section class="home-hero section-light-1">
   <div class="px-4 md:px-10 max-w-350 mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <h1 class="text-[2.6rem] sm:text-6xl xl:text-[3.9rem] font-bold tracking-tight leading-none text-balance">
+      Backup for people who've had to restore.
+    </h1>
+    <p class="mt-4 lg:mt-5 text-lg leading-relaxed text-ui-neutral-700 max-w-3xl">
+      Encrypted, deduplicated snapshots of your databases, VMs, clusters and SaaS data, on storage you own. Open source at the core, with a control plane for the whole estate.
+    </p>
 
-      <div class="lg:col-span-5">
-        <h1 class="text-5xl sm:text-6xl lg:text-[3.4rem] xl:text-[4rem] font-bold tracking-tight leading-none text-balance">
-          Backup for people who've had to restore.
-        </h1>
-        <p class="mt-6 text-lg leading-relaxed text-ui-neutral-700 max-w-lg">
-          Plakar takes encrypted, deduplicated snapshots of your databases, VMs, clusters and SaaS data, and keeps them on storage you own. The engine is open source. The control plane is there for when you have more than a few machines to look after.
-        </p>
-        <div class="mt-7 flex flex-col gap-3">
-          {{ partial "home/install-command.html" . }}
-          <div class="flex flex-wrap gap-3">
-            {{ partial "home/agent-button.html" . }}
-            <a href="#" class="book-a-demo-modal-open home-button bg-primary-500 text-neutral-50 border-primary-500 hover:bg-primary-600">Book a demo</a>
-          </div>
-          <p class="text-sm text-ui-neutral-600">
-            Not on a Mac? <a href="/download/" class="home-link">Linux, Windows and BSD packages</a>
-          </p>
-        </div>
+    <div class="mt-6 flex flex-col lg:flex-row lg:items-center gap-3">
+      {{ partial "home/install-command.html" . }}
+      <div class="flex gap-2 sm:gap-3">
+        {{ partial "home/agent-button.html" . }}
+        <a href="#" class="book-a-demo-modal-open home-button bg-primary-500 text-neutral-50 border-primary-500 hover:bg-primary-600">Book a demo</a>
       </div>
-
-      <div class="lg:col-span-7">
-        <div class="home-stage relative rounded-3xl p-3 pb-28 sm:p-6 sm:pb-32 lg:pl-28 lg:pb-6 xl:pl-36">
-          {{ partial "home/demo.html" . }}
-          <div class="absolute bottom-0 left-4 lg:-left-6 w-28 sm:w-32 lg:w-40 xl:w-48 z-30 pointer-events-none">
-            {{ partial "components/image.html" (dict "resource" $nestor "alt" "Nestor, Plakar's chipmunk mascot, steering a ship's wheel with Chunky the nut" "widths" (slice 420) "eager" true "class" "w-full h-auto block") }}
-          </div>
-          <p class="lg:hidden absolute bottom-8 left-36 sm:left-44 right-4 text-sm font-medium text-neutral-900">Nestor has the wheel. You have the keys.</p>
-        </div>
-      </div>
+      <a href="/download/" class="home-link hidden xl:block text-sm ml-3">Linux, Windows, BSD</a>
     </div>
 
-    <div class="mt-10 lg:mt-8 py-6 border-t border-ui-neutral-200 flex flex-wrap items-center gap-x-8 gap-y-5 text-sm text-ui-neutral-600">
+    <div class="mt-6 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-3 text-sm text-ui-neutral-600">
       <span>In production at</span>
-      <a href="/customers/alan/" aria-label="Read how Alan uses Plakar">
-        {{ partial "components/image.html" (dict "resource" $alan "alt" "Alan" "widths" (slice 300) "eager" true "class" "h-8 w-auto") }}
+      <a href="/customers/alan/" aria-label="Read how Alan uses Plakar" class="mr-4 lg:mr-10">
+        {{ partial "components/image.html" (dict "resource" $alan "alt" "Alan" "widths" (slice 300) "eager" true "class" "h-7 w-auto") }}
       </a>
-      <span class="lg:ml-auto">Member of</span>
+      <span class="max-sm:hidden">Member of</span>
       {{ range (slice
-        (dict "src" "img/community/cncf-member-silver-color.png" "alt" "Cloud Native Computing Foundation, silver member" "class" "h-8")
-        (dict "src" "img/community/lf-member-level-silver.png" "alt" "The Linux Foundation, silver member" "class" "h-11")
-        (dict "src" "img/community/sylva-logo.png" "alt" "Sylva" "class" "h-10")
+        (dict "src" "img/community/cncf-member-silver-color.png" "alt" "Cloud Native Computing Foundation, silver member" "class" "h-7")
+        (dict "src" "img/community/lf-member-level-silver.png" "alt" "The Linux Foundation, silver member" "class" "h-9 max-sm:hidden")
+        (dict "src" "img/community/sylva-logo.png" "alt" "Sylva" "class" "h-9 max-sm:hidden")
       ) }}
         {{ partial "components/image.html" (dict "resource" (resources.Get .src) "alt" .alt "widths" (slice 300) "eager" true "class" (printf "%s w-auto dark:bg-white dark:rounded dark:p-1" .class)) }}
       {{ end }}
+    </div>
+
+    <div class="home-stage mt-6 rounded-3xl p-3 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
+      <div class="lg:col-span-3 flex lg:flex-col items-center lg:items-start gap-4 lg:justify-between">
+        {{ partial "components/image.html" (dict "resource" $nestor "alt" "Nestor, Plakar's chipmunk mascot, steering a ship's wheel with Chunky the nut" "widths" (slice 560) "eager" true "class" "w-24 sm:w-32 lg:w-full lg:max-w-68 h-auto block lg:-mt-6") }}
+        <p class="text-lg lg:text-2xl font-bold leading-tight text-neutral-900">Nestor has the wheel. You have the keys.</p>
+      </div>
+      <div class="lg:col-span-9 min-w-0">
+        {{ partial "home/demo.html" . }}
+      </div>
     </div>
   </div>
 </section>
