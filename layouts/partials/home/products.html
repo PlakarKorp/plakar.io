@@ -41,8 +41,12 @@
 
       <article class="home-card lg:col-span-12 grid grid-cols-1 lg:grid-cols-12">
         <div class="p-6 lg:p-8 lg:col-span-7">
-          <h3 class="text-2xl font-bold">Backups as code</h3>
-          <p class="mt-3 text-ui-neutral-700 leading-relaxed max-w-2xl">Declare stores, sources and schedules for Control Plane in the tools your team already uses, and review a backup change like any other pull request.</p>
+          <h3 class="text-2xl font-bold">Build your own backup service</h3>
+          <p class="mt-3 text-ui-neutral-700 leading-relaxed max-w-2xl">Everything Control Plane does goes through its API. Put backup behind your own portal, with an isolated organization and a quota for each team or client. Or declare it in code, and review a backup change like any other pull request.</p>
+          <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/docs/control-plane/access-control/organizations/" class="home-link">How organizations work</a>
+            <a href="/solutions/resilience-as-code/" class="home-link">Resilience as Code</a>
+          </p>
           <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8">
             {{ range (slice
               (dict "name" "Terraform provider" "href" "/docs/control-plane/infrastructure-as-code/terraform/")
