@@ -33,9 +33,12 @@
     </div>
 
     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm text-ui-neutral-600">
-      <span class="max-sm:w-full">In production at</span>
+      <span class="max-sm:w-full">Trusted by</span>
       {{ range (slice
         (dict "src" "img/general/alan-logo.png" "alt" "Alan" "class" "h-7" "href" "/customers/alan/")
+        (dict "src" "img/partners/ovhcloud.png" "alt" "OVHcloud" "class" "h-5")
+        (dict "src" "img/partners/scaleway.png" "alt" "Scaleway" "class" "h-5")
+        (dict "src" "img/partners/factorfx.png" "alt" "FactorFX" "class" "h-6")
       ) }}
         {{ $logo := partial "components/image.html" (dict "resource" (resources.Get .src) "alt" .alt "widths" (slice 300) "eager" true "class" (printf "%s w-auto dark:brightness-0 dark:invert" .class)) }}
         {{ if .href }}<a href="{{ .href }}" aria-label="Read how {{ .alt }} uses Plakar">{{ $logo }}</a>{{ else }}{{ $logo }}{{ end }}
