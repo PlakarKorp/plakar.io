@@ -1658,7 +1658,7 @@ html.dark .logo-tile {
 
 /* Home page. Fixed colours, not ui-*, wherever Nestor stands: his black outline needs a light ground in dark mode too. */
 .home-hero {
-  padding-top: 7rem;
+  padding-top: 6rem;
 }
 
 #announcement:not([hidden]) ~ #site-header {
@@ -1666,16 +1666,16 @@ html.dark .logo-tile {
 }
 
 #announcement:not([hidden]) ~ main .home-hero {
-  padding-top: 9rem;
+  padding-top: 8rem;
 }
 
 @media (min-width: 64rem) {
   .home-hero {
-    padding-top: 8.5rem;
+    padding-top: 7.75rem;
   }
 
   #announcement:not([hidden]) ~ main .home-hero {
-    padding-top: 10.5rem;
+    padding-top: 9.75rem;
   }
 }
 
