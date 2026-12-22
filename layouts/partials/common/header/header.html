@@ -1,5 +1,8 @@
 {{ if strings.HasPrefix .RelPermalink "/docs" }}
   {{ partial "common/header/header-docs.html" . }}
 {{ else }}
+  {{ if .IsHome }}
+    {{ partial "common/header/announcement.html" . }}
+  {{ end }}
   {{ partial "common/header/header-corporate.html" . }}
 {{ end }}

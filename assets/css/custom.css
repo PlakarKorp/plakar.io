@@ -1661,6 +1661,23 @@ html.dark .logo-tile {
   padding-top: 7.5rem;
 }
 
+#announcement:not([hidden]) ~ #site-header {
+  top: 3.25rem;
+}
+
+#announcement:not([hidden]) ~ main .home-hero {
+  padding-top: 9.5rem;
+}
+
+.home-sticker {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.125rem;
+  border-radius: 9999px;
+  background-color: rgb(var(--color-neutral-50));
+}
+
 .home-stage {
   background-color: rgb(var(--color-secondary-100));
 }
