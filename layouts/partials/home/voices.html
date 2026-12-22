@@ -1,0 +1,29 @@
+<section class="section-light-2 py-16 lg:py-24">
+  <div class="px-4 md:px-10 max-w-350 mx-auto">
+    <h2 class="home-h2 max-w-3xl">Kind words from people who'd know.</h2>
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-10">
+      {{ range (slice
+        (dict "quote" "Finally a pragmatic, modern replacement for TAR. It is called PTAR, and it looks dope." "name" "Solomon Hykes" "title" "Founder, Docker" "photo" "img/general/solomon-hykes.jpg")
+        (dict "quote" "Plakar's architecture replicates a lot of the infrastructure Apple built for iCloud Backup: chunking and encryption client-side." "name" "Olivier Bonnet" "title" "VP Engineering, Datadog (ex-Apple iCloud Backup)" "photo" "img/general/olivier-bonnet.jpg")
+        (dict "quote" "Plakar deduplicates and encrypts at the source so your cloud provider never sees your keys. And the snapshot model has no chain dependencies. You can delete any backup without breaking the others." "name" "Bret Fisher" "title" "DevOps & Docker Talk" "href" "https://twitter.com/BretFisher/status/2036114857536131375")
+      ) }}
+        <figure class="border-t-2 border-ui-neutral-900 pt-5 flex flex-col gap-6">
+          <blockquote class="text-xl leading-relaxed font-medium flex-1">&ldquo;{{ .quote }}&rdquo;</blockquote>
+          <figcaption class="flex items-center gap-3">
+            {{ with .photo }}
+              {{ partial "components/image.html" (dict "resource" (resources.Get .) "widths" (slice 96) "class" "w-11 h-11 rounded-full object-cover") }}
+            {{ end }}
+            <div>
+              {{ if .href }}
+                <a href="{{ .href }}" target="_blank" rel="noopener" class="home-link">{{ .name }}</a>
+              {{ else }}
+                <span class="block font-bold">{{ .name }}</span>
+              {{ end }}
+              <span class="block text-sm text-ui-neutral-600">{{ .title }}</span>
+            </div>
+          </figcaption>
+        </figure>
+      {{ end }}
+    </div>
+  </div>
+</section>

@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.removeChild(ta);
       }
       btn.classList.add("is-copied");
-      if (label) label.textContent = "Copied";
+      if (label) label.textContent = btn.dataset.clipDone || "Copied";
       setTimeout(() => {
         btn.classList.remove("is-copied");
         if (label && previous !== null) label.textContent = previous;
