@@ -12,9 +12,8 @@ Kloset store backend. Store data is encoded as OCI artifacts and pushed to the
 registry. Backups can then be hosted alongside container images and use the
 distribution, replication and access controls of the registry.
 
-Supported registries include Docker Hub, Amazon ECR, Google Artifact Registry,
-Azure Container Registry, GitHub Container Registry, and self-hosted registries
-such as Harbor.
+Any registry that implements the OCI Distribution Specification and allows
+deletes can hold a store.
 
 The integration includes one connector:
 
@@ -241,15 +240,16 @@ $ plakar at "@ghcr" create
 ## Limitations and scope
 
 The integration targets the OCI Distribution Specification and works with any
-compliant registry implementation.
+compliant registry implementation that allows deletes.
 
 Garbage collection behaviour is registry-specific and may affect stored data.
 Some registries enforce rate limits on pushes and pulls, which can affect
 performance with large repositories.
 
 Use dedicated repository namespaces for backup data to avoid mixing it with
-container images. Enable immutability and retention policies on the registry
-when available.
+container images. Do not apply immutability or retention rules to the backup
+repository: immutability can block the deletes Plakar needs, and a retention
+rule can remove objects a snapshot still needs.
 
 ## See also
 
