@@ -9,8 +9,9 @@ aliases:
 
 # Billing
 
-Plakar Control Plane is available under three plans designed to fit different
-needs and organization sizes.
+Plakar Control Plane is available under two plans, Free and Enterprise.
+Startups, nonprofits and open source contributors can apply to a dedicated
+program.
 
 ## Free Plan
 
@@ -19,18 +20,25 @@ Plane. It supports up to 500GB of managed data, making it well suited for small
 configurations, personal use, or evaluating the platform before committing to a
 larger deployment.
 
-## Community Plan
+## Programs
 
-The Community plan is available for organizations that qualify under one of the
-following:
+Each program is granted on request. If you think your organization qualifies,
+write to `sales@plakar.io`.
 
-- Non-profit organizations
-- Startups under 3 years old and pre-Series A
-- Organizations operating in war zones that require assistance
-- Eligible contributors or community members
+### Plakar for Startups
 
-If you think your organization qualifies, reach out to us at `sales@plakar.io`
-and we will get back to you.
+For startups under 3 years old and pre-Series A.
+
+### Plakar for Nonprofits
+
+For non-profit organizations.
+
+### Plakar for Open Source
+
+For eligible contributors and community members.
+
+Organizations operating in war zones that require assistance can also write to
+`sales@plakar.io`.
 
 ## Enterprise Plan
 
