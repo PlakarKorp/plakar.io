@@ -36,14 +36,6 @@
           {{ $logo := partial "components/image.html" (dict "resource" (resources.Get .src) "alt" .alt "widths" (slice 300) "eager" true "class" (printf "%s w-auto dark:brightness-0 dark:invert" .class)) }}
           {{ if .href }}<a href="{{ .href }}" aria-label="Read how {{ .alt }} uses Plakar">{{ $logo }}</a>{{ else }}{{ $logo }}{{ end }}
         {{ end }}
-        <span class="max-sm:hidden lg:ml-auto">Member of</span>
-        {{ range (slice
-          (dict "src" "img/community/cncf-member-silver-color.png" "alt" "Cloud Native Computing Foundation, silver member" "class" "h-7")
-          (dict "src" "img/community/lf-member-level-silver.png" "alt" "The Linux Foundation, silver member" "class" "h-9")
-          (dict "src" "img/community/sylva-logo.png" "alt" "Sylva" "class" "h-9")
-        ) }}
-          {{ partial "components/image.html" (dict "resource" (resources.Get .src) "alt" .alt "widths" (slice 300) "eager" true "class" (printf "%s w-auto max-sm:hidden dark:bg-white dark:rounded dark:p-1" .class)) }}
-        {{ end }}
       </div>
 
       <div class="lg:col-span-7">

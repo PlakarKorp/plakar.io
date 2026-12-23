@@ -38,6 +38,16 @@
           </li>
         {{ end }}
       </ul>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ui-neutral-600">
+        <span>Member of</span>
+        {{ range (slice
+          (dict "src" "img/community/cncf-member-silver-color.png" "alt" "Cloud Native Computing Foundation, silver member" "class" "h-8")
+          (dict "src" "img/community/lf-member-level-silver.png" "alt" "The Linux Foundation, silver member" "class" "h-10")
+          (dict "src" "img/community/sylva-logo.png" "alt" "Sylva" "class" "h-10")
+        ) }}
+          {{ partial "components/image.html" (dict "resource" (resources.Get .src) "alt" .alt "widths" (slice 300) "class" (printf "%s w-auto dark:bg-white dark:rounded dark:p-1" .class)) }}
+        {{ end }}
+      </div>
     </div>
   </div>
 </section>
