@@ -131,6 +131,28 @@ Each Plakar integration has a landing page that explains what it backs up and th
 - [Windows VSS](https://www.plakar.io/integrations/vss/index.md): Protect Windows Server workloads like Active Directory and SQL Server against accidental deletion, ransomware, and configuration mistakes. Plakar captures a consistent, point-in-time snapshot of a live Windows system and restores it with confidence, without taking anything offline.
 - [WebDAV](https://www.plakar.io/integrations/webdav/index.md): Protect your WebDAV remotes against data loss and accidental deletion. Plakar provides encrypted, deduplicated snapshots of any WebDAV-compatible service, restorable to any environment.
 
+## Compare Plakar with other backup tools
+
+Dated, sourced comparisons. Each page lists the versions compared, the vendor documentation it relies on, where the other tool is stronger, and a FAQ. Index: [Compare](https://www.plakar.io/compare/index.md).
+
+Plakar Control Plane vs enterprise platforms:
+
+- [Plakar vs Veeam](https://www.plakar.io/compare/veeam/index.md)
+- [Plakar vs Rubrik](https://www.plakar.io/compare/rubrik/index.md)
+- [Plakar vs Cohesity](https://www.plakar.io/compare/cohesity/index.md)
+- [Plakar vs Commvault](https://www.plakar.io/compare/commvault/index.md)
+- [Plakar vs Acronis](https://www.plakar.io/compare/acronis/index.md)
+
+Plakar vs open source tools:
+
+- [Plakar vs restic](https://www.plakar.io/compare/restic/index.md)
+- [Plakar vs BorgBackup](https://www.plakar.io/compare/borg/index.md)
+- [Plakar vs Kopia](https://www.plakar.io/compare/kopia/index.md)
+- [Plakar vs Duplicati](https://www.plakar.io/compare/duplicati/index.md)
+- [Plakar vs Duplicacy](https://www.plakar.io/compare/duplicacy/index.md)
+- [Plakar vs rclone](https://www.plakar.io/compare/rclone/index.md)
+- [Plakar vs Velero](https://www.plakar.io/compare/velero/index.md)
+
 ## Plakar Community Docs
 
 Plakar Community version is open-source and free to use. Documentation is versioned to match releases. Replace the version segment in any `/docs/community/` URL to switch versions. Only use these four version identifiers. No others exist.
