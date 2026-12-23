@@ -1,0 +1,67 @@
+{{ $photo := resources.Get "img/general/pierrick-gicquelais.png" }}
+
+<section class="section-dark-1 mt-16 lg:mt-24 py-16 lg:py-24">
+  <div class="px-4 md:px-10 max-w-350 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    <div>
+      <h2 class="home-h2">Alan backs up 20 TB of health data outside AWS.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-neutral-300 max-w-xl">
+        The health insurer covers more than a million members. Its recovery copy lives in France, on a second provider, encrypted with keys only Alan holds.
+      </p>
+      <figure class="mt-10 border-l-4 border-secondary-500 pl-6">
+        <blockquote class="text-xl leading-relaxed font-medium">&ldquo;We hit a wall on our largest database, shared what we measured, and Plakar shipped parallel dumps in under two weeks. That is the kind of partner we want for the long term.&rdquo;</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3">
+          {{ partial "components/image.html" (dict "resource" $photo "widths" (slice 96) "class" "w-12 h-12 rounded-full object-cover") }}
+          <div>
+            <span class="block font-bold">Pierrick Gicquelais</span>
+            <span class="block text-sm text-neutral-400">Lead Infrastructure &amp; AI Platform, Alan</span>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div>
+      <dl class="flex flex-col gap-8">
+        <div>
+          <dt class="text-neutral-300">The main PostgreSQL database</dt>
+          <dd>
+            <span class="block text-5xl lg:text-6xl font-bold tracking-tight mt-1 mb-3">~20 TB</span>
+            <span class="block h-10 w-full rounded-md bg-neutral-700"></span>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-neutral-300">Thirty daily backups of it, in a Plakar store</dt>
+          <dd>
+            <span class="block text-5xl lg:text-6xl font-bold tracking-tight mt-1 mb-3 text-secondary-500">5.4 TB</span>
+            <span class="block h-10 w-[27%] rounded-md bg-secondary-500"></span>
+          </dd>
+        </div>
+      </dl>
+      <a href="/customers/alan/" class="home-button mt-10 bg-neutral-50 text-neutral-900 border-neutral-50 hover:bg-neutral-200">Read Alan's story</a>
+    </div>
+  </div>
+
+  <div class="px-4 md:px-10 max-w-350 mx-auto mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
+    {{ range (slice
+      (dict "quote" "Finally a pragmatic, modern replacement for TAR. It is called PTAR, and it looks dope." "name" "Solomon Hykes" "title" "Founder, Docker" "photo" "img/general/solomon-hykes.jpg")
+      (dict "quote" "Plakar's architecture replicates a lot of the infrastructure Apple built for iCloud Backup: chunking and encryption client-side." "name" "Olivier Bonnet" "title" "VP Engineering, Datadog (ex-Apple iCloud Backup)" "photo" "img/general/olivier-bonnet.jpg")
+      (dict "quote" "Plakar deduplicates and encrypts at the source so your cloud provider never sees your keys." "name" "Bret Fisher" "title" "DevOps & Docker Talk" "href" "https://twitter.com/BretFisher/status/2036114857536131375")
+    ) }}
+      <figure class="border-t border-neutral-700 pt-5 flex flex-col gap-4">
+        <blockquote class="leading-relaxed text-neutral-200 flex-1">&ldquo;{{ .quote }}&rdquo;</blockquote>
+        <figcaption class="flex items-center gap-3 text-sm">
+          {{ with .photo }}
+            {{ partial "components/image.html" (dict "resource" (resources.Get .) "widths" (slice 96) "class" "w-10 h-10 rounded-full object-cover") }}
+          {{ end }}
+          <div>
+            {{ if .href }}
+              <a href="{{ .href }}" target="_blank" rel="noopener" class="font-bold underline underline-offset-4">{{ .name }}</a>
+            {{ else }}
+              <span class="block font-bold">{{ .name }}</span>
+            {{ end }}
+            <span class="block text-neutral-400">{{ .title }}</span>
+          </div>
+        </figcaption>
+      </figure>
+    {{ end }}
+  </div>
+</section>

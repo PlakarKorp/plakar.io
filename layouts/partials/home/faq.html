@@ -1,0 +1,41 @@
+{{ $questions := slice
+  (dict "q" "Is Plakar really open source?" "a" "Yes. The engine and the command line are on GitHub under the ISC license: use them, change them, ship them. Control Plane is our commercial product, built on top of that engine." "link" "Read the code" "href" "https://github.com/PlakarKorp/plakar")
+  (dict "q" "What does it cost?" "a" "Plakar is free. Control Plane is free up to 500 GB of managed data. Above that, the Enterprise plan is priced on consumption and includes premium support. Non-profits and young startups can apply for the Community plan." "link" "Compare the plans" "href" "/docs/control-plane/intro/billing/")
+  (dict "q" "What does Control Plane add to the open-source version?" "a" "A view of the whole estate. It finds what nobody is backing up, runs schedules and checks from one web interface, and adds roles, SLA policies and an audit log. For a few machines, the command line is plenty." "link" "See Control Plane" "href" "/solutions/control-plane/")
+  (dict "q" "Is it a SaaS? Where does my data go?" "a" "Nowhere you didn't choose. Control Plane is a virtual appliance you run in your own environment. It reports consumption for billing, never backup data. With an air-gapped license, it doesn't contact us at all." "link" "How enrollment works" "href" "/docs/control-plane/intro/enrollment/")
+  (dict "q" "How long does it take to get started?" "a" "Three commands: install Plakar, create a store, take a backup. Then restore something, because that's the part that counts." "link" "Take your first backup" "href" "/docs/community/v1.1.0/quickstart/first-backup/")
+  (dict "q" "Do I have to replace my current backup tool?" "a" "No. Start with one workload it handles badly, or with a second copy at another provider. Keep the rest where it is until you have a reason to move it." "link" "Browse the integrations" "href" "/integrations/")
+  (dict "q" "What happens to my backups if we part ways?" "a" "You keep them. They sit on your storage, under your keys, in an open format with a public SDK. You can restore them, or export them to tar or zip. Nestor will be sad, but he'll cope." "link" "About strategic autonomy" "href" "/solutions/strategic-autonomy/")
+}}
+{{ $entities := slice }}
+{{ range $questions }}
+  {{ $entities = $entities | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}
+{{ end }}
+
+<section class="section-dark-1 py-16 lg:py-24">
+  <div class="px-4 md:px-10 max-w-350 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+    <div class="lg:col-span-4">
+      <h2 class="home-h2">Any questions?</h2>
+      <p class="mt-5 text-lg leading-relaxed text-neutral-300">Nestor's cheeks are full, so we answered these for him.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#" class="book-a-demo-modal-open home-button bg-neutral-50 text-neutral-900 border-neutral-50 hover:bg-neutral-200">Talk to us</a>
+        <a href="/discord/" class="home-button text-neutral-50 border-neutral-500 hover:bg-neutral-800">Ask on Discord</a>
+      </div>
+    </div>
+    <div class="lg:col-span-8 border-b border-neutral-700">
+      {{ range $i, $item := $questions }}
+        <details name="home-faq" class="group border-t border-neutral-700" {{ if eq $i 0 }}open{{ end }}>
+          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-neutral-300 hover:text-neutral-50 group-open:text-neutral-50">
+            <h3 class="text-xl lg:text-2xl font-semibold">{{ .q }}</h3>
+            <span class="w-6 h-6 shrink-0 transition-transform group-open:rotate-180">{{ partial "icon.html" "ri/arrow-down-s-line" }}</span>
+          </summary>
+          <div class="pb-6 pr-12 max-w-2xl leading-relaxed text-neutral-300">
+            <p>{{ .a }}</p>
+            <a href="{{ .href }}" class="mt-3 inline-block font-semibold text-neutral-50 underline decoration-2 decoration-secondary-500 underline-offset-4">{{ .link }}</a>
+          </div>
+        </details>
+      {{ end }}
+    </div>
+  </div>
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $entities | jsonify | safeJS }}</script>
+</section>

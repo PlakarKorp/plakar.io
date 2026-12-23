@@ -1,0 +1,47 @@
+{{ $shelves := slice
+  (dict "name" "Databases and directories" "items" (slice "postgres" "mysql" "mongodb" "mssql" "sqlite" "etcd" "ldap"))
+  (dict "name" "Machines and clusters" "items" (slice "vmware" "proxmox" "openstack" "kubernetes" "openshift" "vss" "fs"))
+  (dict "name" "Clouds and storage" "items" (slice "aws" "gcp" "s3" "azblob" "ovhcloud" "scaleway" "minio"))
+  (dict "name" "SaaS and shared files" "items" (slice "notion" "googledrive" "onedrive" "dropbox" "imap" "sftp"))
+}}
+
+<section class="section-light-2 py-16 lg:py-24">
+  <div class="px-4 md:px-10 max-w-350 mx-auto">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <h2 class="home-h2">Here's what fits in the Kloset.</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ui-neutral-700">Kloset is our storage engine, named by people who take storage seriously and spelling less so. Everything below goes in encrypted, and each chunk is stored once.</p>
+      </div>
+      <a href="/integrations/" class="home-button shrink-0 self-start lg:self-auto bg-ui-white text-ui-neutral-900 border-ui-neutral-900 hover:bg-ui-neutral-200">All integrations</a>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-10">
+      {{ range $i, $shelf := $shelves }}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-3 lg:items-end">
+          <h3 class="lg:col-span-2 font-bold lg:pb-2">{{ .name }}</h3>
+          <div class="home-shelf lg:col-span-10">
+            <ul class="flex gap-3 overflow-x-auto px-3 lg:px-5">
+              {{ range .items }}
+                {{ $page := site.GetPage (printf "/integrations/%s" .) }}
+                {{ if not $page }}{{ errorf "homepage: integration %q not found" . }}{{ end }}
+                <li class="shrink-0 w-26 lg:w-auto lg:flex-1">
+                  <a href="{{ $page.RelPermalink }}" class="home-jar">
+                    <span class="w-10 h-10">{{ partial "logo.html" (dict "src" (printf "img/integrations/%s.png" .)) }}</span>
+                    <span class="text-xs font-medium text-center leading-tight">{{ $page.Title }}</span>
+                  </a>
+                </li>
+              {{ end }}
+              {{ if eq $i (sub (len $shelves) 1) }}
+                <li class="shrink-0 w-26 lg:w-auto lg:flex-1">
+                  <a href="/contact/" class="home-jar home-jar--empty">
+                    <span class="text-xs font-medium text-center leading-tight">Room for one more. What's missing?</span>
+                  </a>
+                </li>
+              {{ end }}
+            </ul>
+          </div>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>

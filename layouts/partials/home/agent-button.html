@@ -1,0 +1,6 @@
+<!-- JS: assets/js/main/solutions-landing.js -->
+{{ $prompt := "Set up Plakar backups for me. Start by reading https://www.plakar.io/llms.txt, then the installation and quickstart pages it links to. Before you run anything, ask me what to back up and where to store it. Never ask me to paste a passphrase or a key in this chat. Once Plakar is installed, take a first backup, run a check on it, and restore it to a temporary folder to prove it works." }}
+<button type="button" data-clip="{{ $prompt }}" data-clip-done="Prompt copied" class="home-button bg-ui-white text-ui-neutral-900 border-ui-neutral-900 hover:bg-ui-neutral-200">
+  <span class="w-5 h-5 shrink-0">{{ partial "icon.html" "ri/file-copy-line" }}</span>
+  <span class="landing-copy__label" aria-live="polite">Onboard your agent</span>
+</button>

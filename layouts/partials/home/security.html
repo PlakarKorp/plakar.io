@@ -1,0 +1,53 @@
+{{ $nestor := resources.Get "img/nestor/backup-done.png" }}
+
+<section class="section-light-1 py-16 lg:py-24">
+  <div class="px-4 md:px-10 max-w-350 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <div class="home-stage lg:col-span-5 rounded-3xl pt-10 px-10 flex justify-center">
+      {{ partial "components/image.html" (dict "resource" $nestor "alt" "Nestor dressed as an acorn, walking with Chunky" "class" "w-64 lg:w-80 h-auto block") }}
+    </div>
+    <div class="lg:col-span-7">
+      <h2 class="home-h2">Even Nestor can't read your backups.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-ui-neutral-700 max-w-2xl">And he'd love to. Data is encrypted on your side, before it leaves, with keys we never see. Your storage provider holds opaque blobs. So would anyone who broke in.</p>
+      <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
+        {{ range (slice
+          (dict "t" "Tampering shows" "d" "Every stored object is authenticated. If a byte changes, Plakar rejects it instead of restoring it.")
+          (dict "t" "No chain to break" "d" "Each snapshot restores by itself. Delete or lose one and the others don't notice.")
+          (dict "t" "Locked when you need it" "d" "On storage with object lock, snapshots can't be overwritten or deleted during the retention period.")
+          (dict "t" "Checked without a restore" "d" "Verify a whole snapshot offline, against your own store, without calling us.")
+        ) }}
+          <div class="border-t-2 border-ui-neutral-900 pt-3">
+            <dt class="font-bold">{{ .t }}</dt>
+            <dd class="mt-1 text-ui-neutral-700 leading-relaxed">{{ .d }}</dd>
+          </div>
+        {{ end }}
+      </dl>
+      <p class="mt-9 font-bold">Don't take a chipmunk's word for it:</p>
+      <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {{ range (slice
+          (dict "icon" "ri/shield-check-line" "t" "ISO/IEC 27001:2022" "d" "Plakar SAS is certified")
+          (dict "icon" "ri/shield-check-line" "t" "SOC 2" "d" "Controls examined by an independent auditor")
+          (dict "icon" "ri/key-2-line" "t" "Cryptography audit" "d" "Independent, published in full" "href" "/posts/2025-02-28/audit-of-plakar-cryptography/")
+          (dict "icon" "ri/file-lock-line" "t" "Threat model" "d" "What we guarantee, and what we don't" "href" "/legal/threat-model/")
+        ) }}
+          <li class="home-card p-4 flex gap-3">
+            <span class="w-6 h-6 shrink-0">{{ partial "icon.html" .icon }}</span>
+            <span class="text-sm">
+              {{ if .href }}<a href="{{ .href }}" class="home-link">{{ .t }}</a>{{ else }}<span class="font-bold">{{ .t }}</span>{{ end }}
+              <span class="block mt-1 text-ui-neutral-700">{{ .d }}</span>
+            </span>
+          </li>
+        {{ end }}
+      </ul>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ui-neutral-600">
+        <span>Member of</span>
+        {{ range (slice
+          (dict "src" "img/community/cncf-member-silver-color.png" "alt" "Cloud Native Computing Foundation, silver member" "class" "h-8")
+          (dict "src" "img/community/lf-member-level-silver.png" "alt" "The Linux Foundation, silver member" "class" "h-10")
+          (dict "src" "img/community/sylva-logo.png" "alt" "Sylva" "class" "h-10")
+        ) }}
+          {{ partial "components/image.html" (dict "resource" (resources.Get .src) "alt" .alt "widths" (slice 300) "class" (printf "%s w-auto dark:bg-white dark:rounded dark:p-1" .class)) }}
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
