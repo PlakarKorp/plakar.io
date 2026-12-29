@@ -1,0 +1,102 @@
+name: Publish Image
+
+# Builds the website image from a version tag:
+#
+#   vX.Y.Z-rc.N  preview config, for staging
+#   vX.Y.Z       production config; the commit must already carry an rc tag
+#
+# publish-site.yml and publish-preview.yml still feed the machines serving
+# gh-pages and gh-pages-preview.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-image-${{ github.ref_name }}
+
+env:
+  IMAGE: registry.plakar.io/website/plakar.io
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          submodules: recursive
+
+      - name: Select the site config
+        run: |
+          case "$GITHUB_REF_NAME" in
+          *-rc.*) echo "HUGO_ENVIRONMENT=preview" >> "$GITHUB_ENV" ;;
+          *)
+            git ls-remote origin "refs/tags/$GITHUB_REF_NAME-rc.*" | grep -q "^$GITHUB_SHA" || {
+              echo "::error::no $GITHUB_REF_NAME-rc.N tag on $GITHUB_SHA"
+              exit 1
+            }
+            echo "HUGO_ENVIRONMENT=production" >> "$GITHUB_ENV"
+            ;;
+          esac
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: ".node-version"
+          cache: "npm"
+
+      - name: Read Hugo version
+        id: hugo
+        run: echo "version=$(cat .hugo-version)" >> "$GITHUB_OUTPUT"
+
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
+        with:
+          hugo-version: ${{ steps.hugo.outputs.version }}
+          extended: true
+
+      - name: Install Blowfish dependencies
+        run: npm install
+        working-directory: themes/blowfish
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Cache Hugo resources
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: resources/_gen
+          key: hugo-resources-v1-${{ github.ref_name }}-${{ hashFiles('assets/**', 'content/**', 'layouts/**') }}
+          restore-keys: |
+            hugo-resources-v1-main-
+
+      - name: Build site
+        run: npm run build
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to Harbor
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: registry.plakar.io
+          username: ${{ secrets.HARBOR_PROD_USER }}
+          password: ${{ secrets.HARBOR_PROD_API_KEY }}
+
+      # The cache is what keeps the media layer identical from one tag to the
+      # next. It lives in the registry: GitHub's is not shared between tags.
+      - name: Build and push image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.ref_name }}
+          cache-from: type=registry,ref=${{ env.IMAGE }}:buildcache
+          cache-to: type=registry,ref=${{ env.IMAGE }}:buildcache
