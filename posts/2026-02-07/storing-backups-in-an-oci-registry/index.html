@@ -30,7 +30,7 @@
     
   
   
-    <meta name="description" content="After a podcast discussion, we implemented an OCI registry storage backend. This article discusses the concept and showcases our proof of concept.">
+    <meta name="description" content="After a podcast discussion, we implemented an OCI registry storage backend. This article discusses the concept and showcases our proof of concept. Updated in December 2026: the integration is now stable.">
   
   
     <meta name="keywords" content="integration,storage,oci,">
@@ -70,12 +70,12 @@
   <meta property="og:url" content="https://www.plakar.io/posts/2026-02-07/storing-backups-in-an-oci-registry/">
   <meta property="og:site_name" content="Plakar | The Open Standard for Backup and Restore">
   <meta property="og:title" content="Storing backups in an OCI registry">
-  <meta property="og:description" content="After a podcast discussion, we implemented an OCI registry storage backend. This article discusses the concept and showcases our proof of concept.">
+  <meta property="og:description" content="After a podcast discussion, we implemented an OCI registry storage backend. This article discusses the concept and showcases our proof of concept. Updated in December 2026: the integration is now stable.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-02-07T20:00:00+01:00">
-    <meta property="article:modified_time" content="2026-12-23T23:32:32+01:00">
+    <meta property="article:modified_time" content="2026-12-29T14:50:10+01:00">
     <meta property="article:tag" content="Integration">
     <meta property="article:tag" content="Storage">
     <meta property="article:tag" content="Oci">
@@ -85,7 +85,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.plakar.io/posts/2026-02-07/storing-backups-in-an-oci-registry/featured.png">
   <meta name="twitter:title" content="Storing backups in an OCI registry">
-  <meta name="twitter:description" content="After a podcast discussion, we implemented an OCI registry storage backend. This article discusses the concept and showcases our proof of concept.">
+  <meta name="twitter:description" content="After a podcast discussion, we implemented an OCI registry storage backend. This article discusses the concept and showcases our proof of concept. Updated in December 2026: the integration is now stable.">
 
   
   
@@ -238,12 +238,12 @@
     "dateCreated": "2026-02-07T20:00:00\u002b01:00",
     "datePublished": "2026-02-07T20:00:00\u002b01:00",
     
-    "dateModified": "2026-12-23T23:32:32\u002b01:00",
+    "dateModified": "2026-12-29T14:50:10\u002b01:00",
     
     "keywords": ["integration","storage","oci"],
     
     "mainEntityOfPage": "https://www.plakar.io/posts/2026-02-07/storing-backups-in-an-oci-registry/",
-    "wordCount":  1175 
+    "wordCount":  1345 
   }]
   </script>
 
@@ -2225,12 +2225,12 @@
             <span>•</span>
           
         
-        <span>1175 words</span>
+        <span>1345 words</span>
         <span>•</span>
         <span>February 7, 2026</span>
         
           <span>•</span>
-          <span>6 min read</span>
+          <span>7 min read</span>
         
       </div>
 
@@ -2281,7 +2281,7 @@
   <nav class="toc docs-font text-sm">
     <p class="text-xs font-semibold text-ui-neutral-400 uppercase tracking-wide mb-3">On this page</p>
     <div class="toc-content text-ui-neutral-600">
-      <ul><li><a href="#first-of-all-what-is-an-oci-registry">First of all, what is an OCI Registry?</a><ul><li><a href="#from-container-images-to-general-artifacts">From container images to general artifacts</a></li><li><a href="#content-addressed-and-immutable-by-design">Content-addressed and immutable by design</a></li><li><a href="#why-oci-registries-in-our-context-">Why OCI registries in our context ?</a></li></ul></li><li><a href="#how-does-it-tie-to-plakar-">How does it tie to Plakar ?</a><ul><li><a href="#installing-the-oci-registry-integration">Installing the OCI registry integration</a></li><li><a href="#launching-a-registry-container">Launching a registry container</a></li><li><a href="#using-plakar-with-the-registry-container">Using Plakar with the registry container</a></li></ul></li><li><a href="#limitations">Limitations</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
+      <ul><li><a href="#first-of-all-what-is-an-oci-registry">First of all, what is an OCI Registry?</a><ul><li><a href="#from-container-images-to-general-artifacts">From container images to general artifacts</a></li><li><a href="#content-addressed-and-immutable-by-design">Content-addressed and immutable by design</a></li><li><a href="#why-oci-registries-in-our-context-">Why OCI registries in our context ?</a></li></ul></li><li><a href="#how-does-it-tie-to-plakar-">How does it tie to Plakar ?</a><ul><li><a href="#installing-the-oci-registry-integration">Installing the OCI registry integration</a></li><li><a href="#launching-a-registry-container">Launching a registry container</a></li><li><a href="#using-plakar-with-the-registry-container">Using Plakar with the registry container</a></li></ul></li><li><a href="#ten-months-later-the-half-hour-hack-is-stable">Ten months later: the half-hour hack is stable</a></li><li><a href="#conclusion">Conclusion</a></li></ul>
     </div>
 
     
@@ -2393,8 +2393,9 @@
 <blockquote><p>After a podcast suggestion, we built an <strong>OCI registry storage backend for
 Plakar</strong>&hellip; and it took ~30 minutes. OCI registries (the tech behind Docker
 Hub) are content-addressed, immutable artifact stores, which map surprisingly
-well to Plakar’s packfile model. It’s now available in beta
-(<code>plakar pkg add oci</code>), fully working and testable.</p>
+well to Plakar’s packfile model. Update, December 2026: it is now stable in
+Plakar Community (<code>plakar pkg add oci</code>), with registry authentication.
+<a href="/posts/2026-02-07/storing-backups-in-an-oci-registry/#ten-months-later-the-half-hour-hack-is-stable" >See what changed</a>.</p>
 </blockquote><p>Three weeks ago, Julien and I were invited by
 <a href="https://www.youtube.com/@BretFisher"  target="_blank" rel="noreferrer">Bret Fisher</a> on his podcast,
 <a href="https://www.youtube.com/playlist?list=PLX0bTycx8m-UhIXY2c4-7AXaEokaTdn6S"  target="_blank" rel="noreferrer">Cloud Native DevOps and Docker Talk</a>.</p>
@@ -2574,23 +2575,10 @@ manifests being used to locate the blob by MAC.</p>
     </button>
   
 </h3>
-<p>At the time of this writing, the OCI registry integration has been
-<a href="https://github.com/PlakarKorp/integration-oci"  target="_blank" rel="noreferrer">committed to a public repository</a>
-and is <strong>only available for plakar v1.1.0-beta</strong>.</p>
-<p>To test it, you first need to install our latest beta of plakar:</p>
-<div class="highlight-wrapper codeblock">
-  <div class="codeblock-title">
-    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
-</span></span>
-    <span class="codeblock-label">Shell</span>
-    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
-      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
-</span></span>
-      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
-</span></span>
-    </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">$ go install github.com/PlakarKorp/plakar@v1.1.0-beta.4</span></span></code></pre></div></div>
-<p>You can their either use our prebuilt package by authenticating to our platform:</p>
+<p>The integration is open source, in
+<a href="https://github.com/PlakarKorp/integrations/tree/main/oci"  target="_blank" rel="noreferrer">PlakarKorp/integrations</a>,
+and stable since v1.1.0. <a href="https://plakar.io/download/"  target="_blank" rel="noreferrer">Download Plakar</a>, then
+install the pre-built package, which needs a free Plakar account:</p>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
     <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
@@ -2603,39 +2591,7 @@ and is <strong>only available for plakar v1.1.0-beta</strong>.</p>
 </span></span>
     </button>
   </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">$ plakar login
-</span></span><span class="line"><span class="cl"><span class="o">[</span>...<span class="o">]</span>
 </span></span><span class="line"><span class="cl">$ plakar pkg add oci</span></span></code></pre></div></div>
-<p>Or build the integration yourself&hellip;</p>
-<div class="highlight-wrapper codeblock">
-  <div class="codeblock-title">
-    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
-</span></span>
-    <span class="codeblock-label">Shell</span>
-    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
-      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
-</span></span>
-      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
-</span></span>
-    </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">$ plakar pkg build oci
-</span></span><span class="line"><span class="cl"><span class="nf">/usr/bin/make</span> -C /var/folders/9x/9k0f6mc10sbd0_kfx63__fvc0000gn/T/build-oci-v1.1.0-beta.4-510526837
-</span></span><span class="line"><span class="cl">48317f2d: OK ✓ /
-</span></span><span class="line"><span class="cl">48317f2d: OK ✓ /manifest.yaml
-</span></span><span class="line"><span class="cl">48317f2d: OK ✓ /ociStorage
-</span></span><span class="line"><span class="cl"><span class="nf">Plugin</span> created successfully: oci_v1.1.0-beta.4_darwin_arm64.ptar</span></span></code></pre></div></div>
-<p>&hellip; and install the resulting ptar:</p>
-<div class="highlight-wrapper codeblock">
-  <div class="codeblock-title">
-    <span class="codeblock-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM12 15H18V17H12V15ZM8.66685 12L5.83842 9.17157L7.25264 7.75736L11.4953 12L7.25264 16.2426L5.83842 14.8284L8.66685 12Z"></path></svg>
-</span></span>
-    <span class="codeblock-label">Shell</span>
-    <button type="button" class="codeblock-copy" aria-label="Copy" title="Copy">
-      <span class="codeblock-copy-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"></path></svg>
-</span></span>
-      <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
-</span></span>
-    </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">$ plakar pkg add ./oci_v1.1.0-beta.4_darwin_arm64.ptar</span></span></code></pre></div></div>
 <p>That&rsquo;s it, you&rsquo;re good to go !</p>
 
 
@@ -2654,6 +2610,10 @@ and is <strong>only available for plakar v1.1.0-beta</strong>.</p>
     </button>
   
 </h3>
+<p><em>This walkthrough is the January proof of concept, against a local test
+registry. To connect Plakar v1.1.0 to your own registry over TLS, with
+authentication, follow the
+<a href="https://plakar.io/docs/community/main/integrations/oci/"  target="_blank" rel="noreferrer">OCI docs</a>.</em></p>
 <p>The easiest way to test is to simply start a docker container for the OCI
 registry.</p>
 <p>This can be done with this simple command, which will run the container and bind
@@ -2758,7 +2718,7 @@ generated with <code>openssl rand -hex 32</code>:</p>
       <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
 </span></span>
     </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">$ ./plakar at oci://localhost:5134/helloworld cat d61:LICENSE
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">$ plakar at oci://localhost:5000/helloworld cat d61:LICENSE
 </span></span><span class="line"><span class="cl"><span class="nf">Copyright</span> <span class="o">(</span>c<span class="o">)</span> <span class="m">2021</span> Gilles Chehade &lt;gilles@poolp.org&gt;
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="nf">Permission</span> to use, copy, modify, and distribute this software <span class="k">for</span> any
@@ -2799,11 +2759,11 @@ generated with <code>openssl rand -hex 32</code>:</p>
     data-zoom-src="/posts/2026-02-07/storing-backups-in-an-oci-registry/oci-registry_hu_d8c6aa707d062677.webp"></figure>
 
 
-<h2 id="limitations" class="group pr-8">Limitations
+<h2 id="ten-months-later-the-half-hour-hack-is-stable" class="group pr-8">Ten months later: the half-hour hack is stable
     <button
       type="button"
       class="heading-anchor not-prose cursor-default inline-flex items-center justify-center align-middle w-6 h-6 -mr-8 rounded-md opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 text-ui-neutral-500 hover:bg-ui-neutral-200/70 focus-visible:bg-ui-neutral-200/70"
-      data-anchor="limitations"
+      data-anchor="ten-months-later-the-half-hour-hack-is-stable"
       aria-label="Copy link to this section"
       title="Copy link to this section"
       data-pagefind-ignore>
@@ -2814,10 +2774,51 @@ generated with <code>openssl rand -hex 32</code>:</p>
     </button>
   
 </h2>
-<p>This is the first iteration of the integration. It is not production-ready and
-currently lacks some important features, such as authentication.</p>
-<p>The goal was to build a functional proof of concept first, it will now need
-polishing and hardening before real-world use.</p>
+<p><em>Update, December 17, 2026.</em></p>
+<p>The proof of concept above had no authentication and was not meant for
+production. In November, we moved the connector to our integration SDK and
+finished the job. Quentin closed the security issues, ran QA and tagged v1.1.0
+stable on December 3. It ships in Plakar Community (OSS), next to the
+<a href="https://plakar.io/integrations/s3/"  target="_blank" rel="noreferrer">S3</a>,
+<a href="https://plakar.io/integrations/sftp/"  target="_blank" rel="noreferrer">SFTP</a>,
+<a href="https://plakar.io/integrations/minio/"  target="_blank" rel="noreferrer">MinIO</a>,
+<a href="https://plakar.io/integrations/azblob/"  target="_blank" rel="noreferrer">Azure Blob Storage</a> and
+<a href="https://plakar.io/integrations/gcs/"  target="_blank" rel="noreferrer">Google Cloud Storage</a> stores.</p>
+<p>What changed since February:</p>
+<ul>
+<li>It authenticates, with a username and password (or an access token), a static
+bearer token, or the registry&rsquo;s token service.</li>
+<li>Credentials only go to the registry host and its token service. Downloads
+follow redirects to a CDN or object store without them, and uploads stay on
+the registry host unless you allow otherwise.</li>
+<li>Every object of the store (configuration, packfiles, states, locks) is its own
+tagged manifest with one layer, so deleting one never takes another with it.
+Tag listings follow pagination.</li>
+<li>Stores are encrypted by default (AES-256-GCM-SIV). Plakar chunks, deduplicates
+and encrypts before anything leaves your machine, so the registry holds data
+it cannot read.</li>
+</ul>
+<figure><img
+    class="my-0 rounded-md"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="auto"
+    alt="Plakar chunks, deduplicates and encrypts data on your machine, then pushes each object of the store to an OCI registry over HTTPS as a tagged manifest with one layer. A restore fetches the manifest, then reads the layer with range requests."
+    width="1600"
+    height="900"
+    src="/posts/2026-02-07/storing-backups-in-an-oci-registry/oci-architecture_hu_5a7b32e42430cea1.webp"
+    srcset="/posts/2026-02-07/storing-backups-in-an-oci-registry/oci-architecture_hu_5a7b32e42430cea1.webp 400w, /posts/2026-02-07/storing-backups-in-an-oci-registry/oci-architecture_hu_36c75a3306fefbd9.webp 800w, /posts/2026-02-07/storing-backups-in-an-oci-registry/oci-architecture_hu_7ae0c6ebf5982059.webp 1200w"
+    sizes="(min-width: 768px) 50vw, 65vw"
+    data-zoom-src="/posts/2026-02-07/storing-backups-in-an-oci-registry/oci-architecture_hu_7ae0c6ebf5982059.webp"></figure>
+<p>One requirement: the registry must allow deletes. A deleted manifest keeps its
+blob until the registry&rsquo;s garbage collection runs.</p>
+<p>CI tests every change against the reference <code>registry</code> image. Running Harbor,
+zot or ECR? Tell us how it goes on <a href="https://discord.gg/uuegtnF2Q5"  target="_blank" rel="noreferrer">Discord</a>. The
+<a href="https://plakar.io/integrations/oci/"  target="_blank" rel="noreferrer">integration page</a> has the short version,
+the <a href="https://plakar.io/docs/community/main/integrations/oci/"  target="_blank" rel="noreferrer">OCI docs</a> have
+every option, and the
+<a href="https://plakar.io/posts/2025-04-29/kloset-the-immutable-data-store/"  target="_blank" rel="noreferrer">Kloset post</a>
+explains the storage layer that made a half-hour prototype possible.</p>
 
 
 <h2 id="conclusion" class="group pr-8">Conclusion
