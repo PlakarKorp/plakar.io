@@ -2,7 +2,7 @@ name: Publish Image
 
 # Builds the website image from a version tag:
 #
-#   vX.Y.Z-rc.N  preview config, for staging
+#   vX.Y.Z-rc.N  preview config, deployed to staging
 #   vX.Y.Z       production config; the commit must already carry an rc tag
 #
 # publish-site.yml and publish-preview.yml still feed the machines serving
@@ -100,3 +100,49 @@ jobs:
           tags: ${{ env.IMAGE }}:${{ github.ref_name }}
           cache-from: type=registry,ref=${{ env.IMAGE }}:buildcache
           cache-to: type=registry,ref=${{ env.IMAGE }}:buildcache
+
+  deploy-staging:
+    needs: build
+    if: contains(github.ref_name, '-rc.')
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://www.stg.plakar.io
+    permissions:
+      id-token: write
+    concurrency:
+      group: deploy-staging
+
+    steps:
+      # The cluster trusts GitHub's token for this environment, and only lets it
+      # change the website deployment. See the website chart in
+      # PlakarIAC/infrastructure.
+      - name: Log in to the cluster
+        env:
+          KUBE_SERVER: ${{ vars.KUBE_SERVER }}
+          KUBE_CA: ${{ vars.KUBE_CA }}
+        run: |
+          umask 077
+          token=$(printf 'header = "Authorization: Bearer %s"\n' "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" |
+            curl -sSf -K - "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=plakar-staging" | jq -er .value)
+          echo "::add-mask::$token"
+          cat > "$RUNNER_TEMP/kubeconfig" <<EOF
+          apiVersion: v1
+          kind: Config
+          clusters:
+            - name: staging
+              cluster: {server: "$KUBE_SERVER", certificate-authority-data: "$KUBE_CA"}
+          users:
+            - name: github
+              user: {token: "$token"}
+          contexts:
+            - name: staging
+              context: {cluster: staging, user: github, namespace: website}
+          current-context: staging
+          EOF
+          echo "KUBECONFIG=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+
+      - name: Deploy
+        run: |
+          kubectl set image deployment/website "caddy=$IMAGE:$GITHUB_REF_NAME"
+          kubectl rollout status deployment/website --timeout=3m
