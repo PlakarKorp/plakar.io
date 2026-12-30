@@ -79,6 +79,9 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Record the version
+        run: echo "$GITHUB_REF_NAME" > public/version.txt
+
       - name: Set up Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
@@ -101,48 +104,24 @@ jobs:
           cache-from: type=registry,ref=${{ env.IMAGE }}:buildcache
           cache-to: type=registry,ref=${{ env.IMAGE }}:buildcache
 
-  deploy-staging:
+  # The staging cluster looks for new rc tags by itself, every two minutes: see
+  # the website chart in PlakarIAC/infrastructure.
+  check-staging:
     needs: build
     if: contains(github.ref_name, '-rc.')
     runs-on: ubuntu-latest
-    environment:
-      name: staging
-      url: https://www.stg.plakar.io
-    permissions:
-      id-token: write
-    concurrency:
-      group: deploy-staging
+    permissions: {}
 
     steps:
-      # The cluster trusts GitHub's token for this environment, and only lets it
-      # change the website deployment. See the website chart in
-      # PlakarIAC/infrastructure.
-      - name: Log in to the cluster
-        env:
-          KUBE_SERVER: ${{ vars.KUBE_SERVER }}
-          KUBE_CA: ${{ vars.KUBE_CA }}
+      - name: Wait for staging to serve this tag
         run: |
-          umask 077
-          token=$(printf 'header = "Authorization: Bearer %s"\n' "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" |
-            curl -sSf -K - "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=plakar-staging" | jq -er .value)
-          echo "::add-mask::$token"
-          cat > "$RUNNER_TEMP/kubeconfig" <<EOF
-          apiVersion: v1
-          kind: Config
-          clusters:
-            - name: staging
-              cluster: {server: "$KUBE_SERVER", certificate-authority-data: "$KUBE_CA"}
-          users:
-            - name: github
-              user: {token: "$token"}
-          contexts:
-            - name: staging
-              context: {cluster: staging, user: github, namespace: website}
-          current-context: staging
-          EOF
-          echo "KUBECONFIG=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
-
-      - name: Deploy
-        run: |
-          kubectl set image deployment/website "caddy=$IMAGE:$GITHUB_REF_NAME"
-          kubectl rollout status deployment/website --timeout=3m
+          served=0
+          for _ in $(seq 60); do
+            version=$(curl -sf --max-time 5 https://www.stg.plakar.io/version.txt || true)
+            if [ "$version" = "$GITHUB_REF_NAME" ]; then served=$((served + 1)); else served=0; fi
+            # Both replicas answer during a rollout.
+            if [ "$served" -ge 5 ]; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::staging does not serve $GITHUB_REF_NAME"
+          exit 1
