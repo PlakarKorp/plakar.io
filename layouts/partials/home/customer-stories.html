@@ -1,0 +1,72 @@
+{{ $c := partial "home/classes.html" . }}
+{{ $wrap := $c.wrap }}
+{{ $eyebrow := $c.eyebrow }}
+{{ $h2 := $c.h2 }}
+{{ $link := $c.link }}
+
+{{ $stories := sort (where site.RegularPages "Section" "customers") "Date" "desc" }}
+{{ $cardHover := "group/card overflow-hidden rounded-2xl border border-ui-neutral-200 bg-ui-neutral-50 hover:border-ui-neutral-300 transition-colors" }}
+{{ $readMore := "inline-flex items-center gap-1.5 font-medium text-ui-primary-600" }}
+{{ $arrow := "block w-4 h-4 group-hover/card:translate-x-0.5 transition-transform" }}
+
+{{ with $stories }}
+<section class="py-24 lg:py-36 border-t border-ui-neutral-200">
+  <div class="{{ $wrap }}">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="flex flex-col gap-6">
+        <h2 class="{{ $eyebrow }}"><span class="w-1.5 h-1.5 rounded-full bg-ui-primary-500"></span>Customer stories</h2>
+        <p class="{{ $h2 }} max-w-3xl">Used in production by teams like yours.</p>
+      </div>
+      <a href="/customers/" class="{{ $link }} shrink-0 md:pb-2">
+        All customer stories <span class="block w-4 h-4 group-hover:translate-x-0.5 transition-transform">{{ partial "icon.html" "ri/arrow-right-line" }}</span>
+      </a>
+    </div>
+
+    <!-- Featured: the newest story, its figures on the right -->
+    {{ with index $stories 0 }}
+      {{ $logo := resources.Get (.Params.logo | default "") }}
+      <a href="{{ .RelPermalink }}" class="{{ $cardHover }} mt-14 grid lg:grid-cols-[1.3fr_1fr]">
+        <div class="flex flex-col justify-center gap-5 p-6 lg:p-12">
+          {{ with $logo }}
+            {{ partial "components/image.html" (dict "resource" . "alt" $.Params.customer "class" "h-7 w-auto self-start" "widths" (slice 160 320)) }}
+          {{ end }}
+          <p class="text-2xl lg:text-4xl font-medium tracking-tight leading-tight text-ui-neutral-900">{{ .Title }}</p>
+          <p class="text-lg text-ui-neutral-600">{{ .Description }}</p>
+          <span class="{{ $readMore }} mt-2">
+            Read the story <span class="{{ $arrow }}">{{ partial "icon.html" "ri/arrow-right-line" }}</span>
+          </span>
+        </div>
+        {{ with .Params.stats }}
+          <dl class="flex flex-col justify-center divide-y divide-ui-neutral-200 px-6 lg:px-12 border-t lg:border-t-0 lg:border-l border-ui-neutral-200 bg-ui-neutral-100/40">
+            {{ range first 3 . }}
+              <div class="flex flex-col gap-1 py-6">
+                <dt class="order-2 text-sm text-ui-neutral-500">{{ .label }}</dt>
+                <dd class="order-1 home-heading font-medium tracking-tight text-3xl lg:text-4xl">{{ .value }}</dd>
+              </div>
+            {{ end }}
+          </dl>
+        {{ end }}
+      </a>
+    {{ end }}
+
+    <!-- More stories -->
+    {{ with first 3 (after 1 $stories) }}
+      <div class="mt-4 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {{ range . }}
+          {{ $logo := resources.Get (.Params.logo | default "") }}
+          <a href="{{ .RelPermalink }}" class="{{ $cardHover }} flex flex-col gap-4 p-6 lg:p-8">
+            {{ with $logo }}
+              {{ partial "components/image.html" (dict "resource" . "alt" "" "class" "h-6 w-auto self-start" "widths" (slice 160 320)) }}
+            {{ end }}
+            <p class="text-lg font-semibold text-ui-neutral-900">{{ .Title }}</p>
+            <p class="flex-1 text-ui-neutral-600">{{ .Description }}</p>
+            <span class="{{ $readMore }}">
+              Read the story <span class="{{ $arrow }}">{{ partial "icon.html" "ri/arrow-right-line" }}</span>
+            </span>
+          </a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
