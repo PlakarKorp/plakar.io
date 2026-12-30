@@ -106,7 +106,7 @@
 
 - [Google Cloud Storage](https://www.plakar.io/integrations/gcs/index.md): Protect your Google Cloud Storage buckets against accidental deletion, ransomware, and misconfiguration. Plakar provides immutable, encrypted snapshots for GCS, restorable across any provider or environment.
 
-- [OCI Registry](https://www.plakar.io/integrations/oci/index.md): Use your existing container registry infrastructure to store Plakar backups. Plakar encodes repository data as native OCI artifacts, giving you immutable, encrypted snapshots with registry-native replication and access controls.
+- [OCI Registry](https://www.plakar.io/integrations/oci/index.md): Use the container registry you already run to store Plakar backups. Plakar pushes its store to the registry as OCI artifacts, deduplicated and encrypted by default, behind the registry's own authentication.
 
 - [Kubernetes](https://www.plakar.io/integrations/kubernetes/index.md): Free, open-source Kubernetes backup: objects, PVC data and KubeVirt VMs in encrypted snapshots. Restore a deleted namespace, one kind or a single object.
 

@@ -75,7 +75,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-07-17T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-12-30T00:51:24+01:00">
+    <meta property="article:modified_time" content="2026-12-11T13:57:41-08:00">
     <meta property="article:tag" content="Integration">
     <meta property="article:tag" content="Postgresql">
     <meta property="article:tag" content="Database">
@@ -224,12 +224,12 @@
     "dateCreated": "2026-07-17T00:00:00\u002b00:00",
     "datePublished": "2026-07-17T00:00:00\u002b00:00",
     
-    "dateModified": "2026-12-30T00:51:24\u002b01:00",
+    "dateModified": "2026-12-11T13:57:41-08:00",
     
     "keywords": ["integration","postgresql","database"],
     
     "mainEntityOfPage": "https://www.plakar.io/posts/2026-07-17/portable-backups-for-managed-postgres-with-pgdump-and-plakar/",
-    "wordCount":  2277 
+    "wordCount":  2289 
   }]
   </script>
 
@@ -2211,7 +2211,7 @@
             <span>•</span>
           
         
-        <span>2277 words</span>
+        <span>2289 words</span>
         <span>•</span>
         <span>July 17, 2026</span>
         
@@ -2612,13 +2612,14 @@ replays the dump through pg_restore and psql into any database you choose.</li>
 history for, and say roughly 2 GB of it changes on any given day. Now, since
 pg_dump does not write the data of the indexes itself and skips the dead rows,
 let us assume that the dump comes out to about 30 GB for our 100 GB database.</p>
-<p>Assuming that you use LZ4 yourself (the decompression algorithm Plakar uses)
-with the cron script to keep full copies, every run writes all 15 GB and sixty
-of them come to about 900 GB sitting in your bucket, with each additional day of
-retention costing you another 15 GB. Native deduplication with Plakar would
-write the first backup at 15 GB, but then only store the chunks that actually
-changed on the following days. With 2 GB of daily churn that comes to a few
-hundred megabytes a day, so sixty days of history lands you near 35 GB in total.</p>
+<p>Assuming that you use LZ4 yourself (the compression algorithm Plakar uses) with
+the cron script to keep full copies, every run writes the whole compressed dump,
+about 15 GB, and sixty of them come to about 900 GB sitting in your bucket, with
+each additional day of retention costing you another 15 GB. Native deduplication
+with Plakar would write the first backup at 15 GB, but then only store the
+chunks that actually changed on the following days. With 2 GB of daily churn
+that comes to a few hundred megabytes a day, so sixty days of history lands you
+near 35 GB in total.</p>
 <p>At S3&rsquo;s standard rate of about
 $0.023 per GB per month, that is the difference
 between paying roughly $21 a
@@ -2659,12 +2660,13 @@ to avoid a &ldquo;server version mismatch&rdquo; error.</p>
 <p>Also, on Supabase, Neon, Xata, and Prisma Postgres you usually do not get a true
 superuser. Backing up an entire cluster including its roles can require
 permissions the platform will not give you, and on restricted managed services
-the Plakar integration automatically falls back to -–no-role-passwords. The
+the Plakar integration automatically falls back to <code>--no-role-passwords</code>. The
 backup operation still does complete, but the roles come back without their
 passwords set, so you would set those yourself after restoring with Plakar.</p>
 <p>Now, let&rsquo;s get started with the process of backing up via Plakar:</p>
 <ol>
-<li>Install the Plakar&rsquo;s Postgres integration:</li>
+<li>Log in, which prebuilt integrations require, then install Plakar&rsquo;s Postgres
+integration:</li>
 </ol>
 <div class="highlight-wrapper codeblock">
   <div class="codeblock-title">
@@ -2677,7 +2679,8 @@ passwords set, so you would set those yourself after restoring with Plakar.</p>
       <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
 </span></span>
     </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">plakar pkg add postgresql</span></span></code></pre></div></div>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">plakar login
+</span></span><span class="line"><span class="cl">plakar pkg add postgresql</span></span></code></pre></div></div>
 <ol start="2">
 <li>Point Plakar at the database with the connection string of your live
 database, but with one edit. Since some platforms give you a connection
@@ -2790,10 +2793,10 @@ with the following command:</p>
       <span class="codeblock-copied-icon"><span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
 </span></span>
     </button>
-  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">plakar store add my-s3-store \\
-</span></span><span class="line"><span class="cl">  location=s3://s3.region.amazonaws.com/my-bucket \\
-</span></span><span class="line"><span class="cl">  access_key=YOUR_ACCESS_KEY_ID \\
-</span></span><span class="line"><span class="cl">  secret_access_key=YOUR_SECRET_ACCESS_KEY \\
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">plakar store add my-s3-store \
+</span></span><span class="line"><span class="cl">  location=s3://s3.region.amazonaws.com/my-bucket \
+</span></span><span class="line"><span class="cl">  access_key=YOUR_ACCESS_KEY_ID \
+</span></span><span class="line"><span class="cl">  secret_access_key=YOUR_SECRET_ACCESS_KEY \
 </span></span><span class="line"><span class="cl">  use_tls=true</span></span></code></pre></div></div>
 <p>Then, create a store on S3, and back up your Postgres into it:</p>
 <div class="highlight-wrapper codeblock">
