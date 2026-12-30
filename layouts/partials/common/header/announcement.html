@@ -1,0 +1,24 @@
+{{ $nestorRocket := resources.Get "img/nestor/nestor-rocket.png" }}
+{{ $nestorDance := resources.Get "img/nestor/dance.png" }}
+
+{{ with site.Data.announcement }}
+  <aside id="announcement" data-id="{{ .id }}" aria-label="Announcement" class="fixed inset-x-0 top-0 z-50 h-10 bg-neutral-900 text-neutral-50 text-sm">
+    <div class="h-full max-w-350 mx-auto pl-4 pr-12 flex items-center justify-center gap-4 sm:gap-6">
+      <span class="home-sticker -rotate-6">
+        {{ partial "components/image.html" (dict "resource" $nestorRocket "widths" (slice 96) "eager" true "class" "w-full h-full object-contain") }}
+      </span>
+      {{ range $i, $link := .links }}
+        <a href="{{ .url }}" class="truncate font-medium underline decoration-neutral-600 underline-offset-4 hover:decoration-secondary-500 {{ if $i }}hidden md:block{{ end }}">{{ .label }}</a>
+      {{ end }}
+      <span class="home-sticker rotate-6 max-sm:hidden">
+        {{ partial "components/image.html" (dict "resource" $nestorDance "widths" (slice 96) "eager" true "class" "w-full h-full object-contain") }}
+      </span>
+    </div>
+    <button type="button" id="announcement-close" aria-label="Close announcement" class="absolute right-2 top-1 w-8 h-8 p-1.5 rounded-md text-neutral-400 hover:text-neutral-50 hover:bg-neutral-800">
+      {{ partial "icon.html" "ri/close-line" }}
+    </button>
+  </aside>
+  {{ with resources.Get "js/announcement.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
+{{ end }}

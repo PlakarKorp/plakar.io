@@ -186,27 +186,6 @@ table.Nm {
   margin: 0;
 }
 
-/* Rotating headline: needs overflow+height trick and cubic-bezier transition */
-.hv2-rotate {
-  display: inline-block;
-  position: relative;
-  overflow: hidden;
-  height: 1.08em;
-  vertical-align: bottom;
-}
-
-.hv2-rotate-inner {
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.hv2-rotate-inner span {
-  display: block;
-  line-height: 1.08;
-  white-space: nowrap;
-}
-
 /* Expand panel: max-height animation */
 .hv2-d-expand {
   max-height: 0;
@@ -1675,4 +1654,136 @@ html.dark .technology-illustration [stroke="rgb(82,76,255)"] {
 html.dark .logo-tile {
   background-color: #fff;
   padding: 0.375rem;
+}
+
+/* Home page. Fixed colours, not ui-*, wherever Nestor stands: his black outline needs a light ground in dark mode too. */
+.home-hero {
+  padding-top: 6rem;
+}
+
+#announcement:not([hidden]) ~ #site-header {
+  top: 3.25rem;
+}
+
+#announcement:not([hidden]) ~ main .home-hero {
+  padding-top: 8rem;
+}
+
+@media (min-width: 64rem) {
+  .home-hero {
+    padding-top: 7.75rem;
+  }
+
+  #announcement:not([hidden]) ~ main .home-hero {
+    padding-top: 9.75rem;
+  }
+}
+
+.home-sticker {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.125rem;
+  border-radius: 9999px;
+  background-color: rgb(var(--color-neutral-50));
+}
+
+.home-stage {
+  background-color: rgb(var(--color-secondary-100));
+}
+
+.home-h2 {
+  font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 clamp(0.75rem, 3vw, 1.25rem);
+  border-width: 1.5px;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.home-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--ui-secondary-500));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.home-link:hover {
+  color: rgb(var(--ui-primary-600));
+}
+
+.home-card {
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: rgb(var(--ui-neutral-100));
+}
+
+/* A plank on two brackets. */
+.home-shelf {
+  position: relative;
+  border-bottom: 5px solid rgb(var(--ui-neutral-900));
+  margin-bottom: 0.875rem;
+}
+
+.home-shelf::before,
+.home-shelf::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 5px);
+  width: 5px;
+  height: 0.875rem;
+  background-color: rgb(var(--ui-neutral-900));
+}
+
+.home-shelf::before {
+  left: 2.5rem;
+}
+
+.home-shelf::after {
+  right: 2.5rem;
+}
+
+.home-jar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  height: 7rem;
+  padding: 0.5rem;
+  border: 1.5px solid rgb(var(--color-neutral-900));
+  border-bottom: 0;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background-color: rgb(var(--color-neutral-50));
+  color: rgb(var(--color-neutral-900));
+  transition: background-color 0.15s ease;
+}
+
+.home-jar:hover {
+  background-color: rgb(var(--color-secondary-100));
+}
+
+.home-jar--empty {
+  border-style: dashed;
+  border-color: rgb(var(--ui-neutral-500));
+  background-color: transparent;
+  color: inherit;
+}
+
+.home-jar--empty:hover {
+  color: rgb(var(--color-neutral-900));
 }

@@ -1,0 +1,80 @@
+{{ $dashboard := resources.Get "img/general/control-plane-dashboard.jpg" }}
+
+<section class="section-light-1 py-16 lg:py-24">
+  <div class="px-4 md:px-10 max-w-350 mx-auto">
+    <h2 class="home-h2 max-w-3xl">Start with the command line. Add the rest when you need it.</h2>
+
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <article class="home-card lg:col-span-5 flex flex-col">
+        <div class="p-6 lg:p-8 flex-1">
+          <h3 class="text-2xl font-bold">Plakar</h3>
+          <p class="mt-3 text-ui-neutral-700 leading-relaxed">The open-source engine. One binary that takes the snapshot, encrypts it, stores each chunk once, checks it and restores it. No server to run.</p>
+          <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/docs/community/v1.1.0/quickstart/first-backup/" class="home-link">Take your first backup</a>
+            <a href="/plakar-community/" class="home-link">About Plakar Community</a>
+          </p>
+        </div>
+        <pre class="bg-neutral-900 text-neutral-50 p-6 lg:p-8 text-[13px] leading-loose overflow-x-auto"><code><span class="text-neutral-500"># a place to keep things</span>
+<span class="text-secondary-500">$</span> plakar at ~/backups create
+<span class="text-neutral-500"># keep something</span>
+<span class="text-secondary-500">$</span> plakar at ~/backups backup ~/Documents
+<span class="text-neutral-500"># make sure it's really in there</span>
+<span class="text-secondary-500">$</span> plakar at ~/backups check
+<span class="text-neutral-500"># get it back</span>
+<span class="text-secondary-500">$</span> plakar at ~/backups restore -to ~/restored</code></pre>
+      </article>
+
+      <article class="home-card lg:col-span-7 flex flex-col">
+        <div class="p-6 lg:p-8">
+          <h3 class="text-2xl font-bold">Plakar Control Plane</h3>
+          <p class="mt-3 text-ui-neutral-700 leading-relaxed max-w-2xl">Takes inventory of your infrastructure and shows what nobody is backing up. Schedule, check and restore from one place, with SLA policies, roles and an audit log. You host it, and there is a free plan.</p>
+          <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/solutions/control-plane/" class="home-link">See Control Plane</a>
+            <a href="/docs/control-plane/intro/installation/" class="home-link">Install it</a>
+          </p>
+        </div>
+        <div class="mt-auto pl-6 lg:pl-8 overflow-hidden">
+          {{ partial "components/image.html" (dict "resource" $dashboard "alt" "Plakar Control Plane dashboard" "class" "w-full h-72 lg:h-80 object-cover object-top-left rounded-tl-xl border-l border-t border-ui-neutral-300") }}
+        </div>
+      </article>
+
+      <article class="home-card lg:col-span-12 grid grid-cols-1 lg:grid-cols-12">
+        <div class="p-6 lg:p-8 lg:col-span-7">
+          <h3 class="text-2xl font-bold">Build your own backup service</h3>
+          <p class="mt-3 text-ui-neutral-700 leading-relaxed max-w-2xl">Everything Control Plane does goes through its API. Put backup behind your own portal, with an isolated organization and a quota for each team or client. Or declare it in code, and review a backup change like any other pull request.</p>
+          <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/docs/control-plane/access-control/organizations/" class="home-link">How organizations work</a>
+            <a href="/solutions/resilience-as-code/" class="home-link">Resilience as Code</a>
+          </p>
+          <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+            {{ range (slice
+              (dict "name" "Terraform provider" "href" "/docs/control-plane/infrastructure-as-code/terraform/")
+              (dict "name" "Kubernetes Operator" "href" "/docs/control-plane/infrastructure-as-code/kubernetes-operator/")
+              (dict "name" "Ansible collection" "href" "/docs/control-plane/infrastructure-as-code/ansible/")
+              (dict "name" "HTTP API" "href" "/docs/control-plane/references/openapi/")
+            ) }}
+              <li class="border-t border-ui-neutral-300">
+                <a href="{{ .href }}" class="group flex items-center justify-between py-4 font-semibold hover:text-ui-primary-600">
+                  {{ .name }}
+                  <span class="w-5 h-5 transition-transform group-hover:translate-x-1">{{ partial "icon.html" "ri/arrow-right-line" }}</span>
+                </a>
+              </li>
+            {{ end }}
+          </ul>
+        </div>
+        <pre class="lg:col-span-5 bg-neutral-900 text-neutral-50 p-6 lg:p-8 text-[13px] leading-relaxed overflow-x-auto"><code><span class="text-secondary-400">resource</span> "plakar_schedule" "nightly" {
+  name      = "Nightly database backup"
+  type      = "backup"
+  origin_id = data.plakar_connector.db.id
+  target_id = plakar_store.offsite.id
+  labels    = ["nightly"]
+
+  <span class="text-secondary-400">rule</span> {
+    periodicity = 86400
+  }
+}</code></pre>
+      </article>
+    </div>
+  </div>
+</section>

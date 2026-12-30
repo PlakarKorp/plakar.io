@@ -1,0 +1,17 @@
+{{ $nestor := resources.Get "img/nestor/dance.png" }}
+
+<section class="home-stage pt-16 lg:pt-10">
+  <div class="px-4 md:px-10 max-w-350 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-7 lg:pb-10">
+      <h2 class="text-6xl sm:text-7xl xl:text-8xl font-bold tracking-tight leading-none text-neutral-900">Protect your nuts.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-neutral-800 max-w-xl">You read the whole page, so Nestor is throwing a small party. By nuts we mean your databases, your VMs, your clusters, and the one spreadsheet finance can't live without.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/docs/community/v1.1.0/quickstart/first-backup/" class="home-button bg-neutral-900 text-neutral-50 border-neutral-900 hover:bg-neutral-700">Take your first backup</a>
+        <a href="#" class="book-a-demo-modal-open home-button bg-white text-neutral-900 border-neutral-900 hover:bg-neutral-100">Book a demo</a>
+      </div>
+    </div>
+    <div class="lg:col-span-5 flex justify-center">
+      {{ partial "components/image.html" (dict "resource" $nestor "alt" "Nestor shaking maracas under falling confetti, with Chunky laughing beside him" "class" "w-72 lg:w-110 h-auto block") }}
+    </div>
+  </div>
+</section>
